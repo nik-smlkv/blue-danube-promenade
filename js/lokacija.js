@@ -1,10 +1,10 @@
 /* Blue Danube Promenade — 02 · Lokacija
    Scroll story on a live MapLibre map: Beograd → Altina → kvart (PGD footprints).
    MapLibre GL + OpenFreeMap tiles are loaded only when the section approaches the viewport. */
-const ML_VER = '4.7.1';
-const ML_JS = `https://unpkg.com/maplibre-gl@${ML_VER}/dist/maplibre-gl.js`;
-const ML_CSS = `https://unpkg.com/maplibre-gl@${ML_VER}/dist/maplibre-gl.css`;
+const ML_JS = new URL('../vendor/maplibre/maplibre-gl.js?v=4.7.1', import.meta.url).href;
+const ML_CSS = new URL('../vendor/maplibre/maplibre-gl.css?v=4.7.1', import.meta.url).href;
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const MAP_TIMEOUT = 15000;
 
 const RU = document.documentElement.lang.startsWith('ru');
 const T = RU ? {
@@ -58,11 +58,42 @@ function loadLib() {
   return new Promise((res, rej) => {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ML_CSS; document.head.appendChild(l);
     const s = document.createElement('script'); s.src = ML_JS; s.async = true;
-    s.onload = () => (window.maplibregl ? res(window.maplibregl) : rej(new Error('maplibre missing')));
-    s.onerror = () => rej(new Error('maplibre load failed'));
+    const timeout = setTimeout(() => rej(new Error('MapLibre timed out')), MAP_TIMEOUT);
+    s.onload = () => {
+      clearTimeout(timeout);
+      if (window.maplibregl) res(window.maplibregl);
+      else rej(new Error('MapLibre did not initialize'));
+    };
+    s.onerror = () => {
+      clearTimeout(timeout);
+      rej(new Error('MapLibre failed to load'));
+    };
     document.head.appendChild(s);
-    setTimeout(() => rej(new Error('maplibre timeout')), 15000);
   });
+}
+
+async function loadMapJSON(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(MAP_TIMEOUT) });
+  if (!response.ok) throw new Error(`Map request failed (${response.status}): ${url}`);
+  return response.json();
+}
+
+async function waitForBasemap(map) {
+  let timeout;
+  try {
+    await Promise.race([
+      map.once('load'),
+      new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error('Map timed out')), MAP_TIMEOUT);
+      }),
+    ]);
+    // MapLibre can fire load even when all the vector tiles failed.
+    if (!map.queryRenderedFeatures().some((feature) => feature.source === 'openmaptiles')) {
+      throw new Error('OpenFreeMap returned no visible map features');
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function restyle(style) {
@@ -102,29 +133,33 @@ const circle = ([lng, lat], m, n = 96) => {
 const bboxOf = (pts) => pts.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
 
 async function boot(root, mapEl) {
-  let ml, style, D;
+  let ml, style, D, map;
   try {
     [ml, style, D] = await Promise.all([
       loadLib(),
-      fetch(STYLE).then((r) => { if (!r.ok) throw new Error('style'); return r.json(); }),
-      fetch(new URL('../data/lokacija.json?v=3', import.meta.url)).then((r) => r.json()),
+      loadMapJSON(STYLE),
+      loadMapJSON(new URL('../data/lokacija.json?v=3', import.meta.url)),
     ]);
-  } catch (e) {
-    console.warn('[lokacija]', e); root.classList.add('is-offline'); return;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    map = new ml.Map({
+      container: mapEl, style: restyle(style), center: D.block, zoom: 11.2, attributionControl: false,
+      // One finger scrolls the page. Two fingers pan or zoom the map.
+      scrollZoom: false, cooperativeGestures: touch, touchZoomRotate: touch, touchPitch: false, doubleClickZoom: !touch,
+      pitchWithRotate: !touch, dragRotate: !touch, maxPitch: 65, fadeDuration: 0,
+      locale: { 'CooperativeGesturesHandler.MobileHelpText': T.coop.MobileHelpText },
+    });
+    if (touch) map.touchZoomRotate.disableRotation();
+    await waitForBasemap(map);
+  } catch (error) {
+    root.classList.add('is-offline');
+    map?.remove();
+    console.warn('[lokacija]', error);
+    return;
   }
   const font = (style.layers.find((l) => l.layout && l.layout['text-font']) || {}).layout?.['text-font'] || ['Noto Sans Regular'];
-  const touch = matchMedia('(pointer: coarse)').matches;
-  const map = new ml.Map({
-    container: mapEl, style: restyle(style), center: D.block, zoom: 11.2, attributionControl: false,
-    // no gesture overlay: the wheel always scrolls the page, zoom via +/−; on phones the map doesn't capture swipes
-    scrollZoom: false, dragPan: !touch, touchZoomRotate: false, touchPitch: false, doubleClickZoom: !touch,
-    pitchWithRotate: !touch, dragRotate: !touch, maxPitch: 65, fadeDuration: 0,
-  });
   map.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'PGD Lakat krivina' }), 'bottom-right');
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
   window.__lok = map;
-
-  await new Promise((r) => map.on('load', r));
   root.classList.add('is-ready');
 
   /* ---------- sources & layers ---------- */
@@ -410,10 +445,7 @@ async function boot(root, mapEl) {
     routeAnim = requestAnimationFrame(tick);
   };
   const highlight = (id) => {
-    active = id;
-    op('lk-route', 'line-opacity', 1);
-    if (map.getLayer('lk-route')) map.setPaintProperty('lk-route', 'line-width', id ? ['case', ['==', ['get', 'id'], id], 5.5, 2.5] : 3.5);
-    op('lk-route', 'line-opacity', 1);
+    op('lk-route', 'line-width', id ? ['case', ['==', ['get', 'id'], id], 5.5, 2.5] : 3.5);
     dests.forEach((d) => d.el.classList.toggle('is-active', d.id === id));
     root.querySelectorAll('[data-lok-dest]').forEach((b) => b.classList.toggle('is-active', b.dataset.lokDest === id));
   };
@@ -470,7 +502,8 @@ async function boot(root, mapEl) {
     if (s === step && !instant) return;
     const prev = step; step = s; root.dataset.step = String(s);
     go(s, instant);
-    drawRoutes(s === 1); show(dests, s === 1); if (s !== 1) highlight(null);
+    drawRoutes(s === 1); show(dests, s === 1);
+    if (s !== 1) { active = null; highlight(null); }
     op('lk-iso', 'line-opacity', s === 2 ? 0.55 : 0); show(isoL, s === 2);
     pin.el.classList.toggle('is-on', s === 1 || s === 2);
     if (s === 3 && prev !== 3) done = 'built';
@@ -480,10 +513,11 @@ async function boot(root, mapEl) {
   /* ---------- UI ---------- */
   root.querySelectorAll('[data-lok-dest]').forEach((b) => {
     b.addEventListener('mouseenter', () => step === 1 && highlight(b.dataset.lokDest));
-    b.addEventListener('mouseleave', () => step === 1 && highlight(null));
+    b.addEventListener('mouseleave', () => step === 1 && highlight(active));
     b.addEventListener('click', () => {
       const d = D.dest.find((x) => x.id === b.dataset.lokDest); if (!d || step !== 1) return;
-      highlight(active === d.id ? null : d.id);
+      active = active === d.id ? null : d.id;
+      highlight(active);
       if (active) { const bb = bboxOf([D.block, d.ll, ...(D.routes[d.id] || [])]); map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: pad(), duration: RM ? 0 : 1200, maxZoom: 13.5 }); } else go(1);
     });
   });

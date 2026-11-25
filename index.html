@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="img/intro/facade-day.webp" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/intro/facade-day-m.webp" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv58">
+<link rel="stylesheet" href="styles.css?v=kv59">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -319,7 +319,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <section class="chapter ch-lok light" id="lokacija" aria-labelledby="lok-title" data-chapter data-step="1">
   <div class="lok-stage">
     <div class="lok-map" role="region" aria-label="Mapa lokacije"></div>
-    <div class="lok-offline"><p>Mapa trenutno nije dostupna. Kompleks je na adresi Ratarski put 18, Altina, Zemun.</p><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=44.85053,20.37300" target="_blank" rel="noopener">Otvori u Google mapama</a></div>
     <button type="button" class="lok-reset" data-lok-reset>Vrati prikaz</button>
     <ol class="lok-prog" aria-hidden="true"><li></li><li></li></ol>
   </div>
@@ -329,6 +328,10 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
         <p class="eyebrow"><span class="num">02</span> Lokacija</p>
         <h2 id="lok-title" class="h2 lok-h2">Altina, Zemun.<br>Grad na dohvat ruke</h2>
         <h3 class="lok-h3">Do grada za 15 minuta</h3>
+        <div class="lok-offline">
+          <p class="body">Mapa trenutno nije dostupna. Kompleks je na adresi Ratarski put 18, Altina, Zemun.</p>
+          <a class="btn btn-ink" href="https://www.openstreetmap.org/?mlat=44.8508175&amp;mlon=20.372246#map=16/44.8508175/20.372246" target="_blank" rel="noopener">Otvori u OpenStreetMap-u</a>
+        </div>
         <p class="body">Kompleks je na obodu naselja Altina, uz magistralu T6 i auto-put Beograd — Novi Sad. Kliknite na cilj da vidite rutu.</p>
         <ul class="lok-dests"><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 7</b> min · 3,9 km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom Nikola Tesla</span><span class="lok-d-v"><b>≈ 12</b> min · 11,4 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Trg Republike</span><span class="lok-d-v"><b>≈ 15</b> min · 11,8 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
         <p class="lok-note">Automobilom, bez gužve — procena prema rutama OpenStreetMap. U špicu je vreme duže; tačne podatke potvrđuje prodajni tim.</p>
@@ -558,6 +561,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module" src="js/kvart.js?v=kv47"></script>
 <script>import('./js/katalog.js?v=k4').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
-<script>import('./js/lokacija.js?v=l21').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
+<script>import('./js/lokacija.js?v=l22').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>

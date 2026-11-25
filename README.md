@@ -40,13 +40,12 @@ gzip on; gzip_types text/css application/javascript text/javascript application/
 
 Сайт обращается к сторонним доменам — их нужно разрешить в CSP, если она включена:
 - `cdn.jsdelivr.net` — GSAP 3.12.5, ScrollTrigger, Lenis 1.1.13 (плавная прокрутка и анимации; без них сайт работает, но без плавности);
-- `unpkg.com` — библиотека карты в блоке «Локация»;
 - `tiles.openfreemap.org` — подложка карты;
 - `fonts.googleapis.com`, `fonts.gstatic.com` — шрифт Montserrat 600;
 - `images.unsplash.com` — 9 фотографий-иллюстраций интерьеров в галерее (стоковые, не проекта). Перед запуском лучше заменить
   их своими фото или скачать и положить локально — внешние ссылки могут перестать работать.
 
-Three.js r170 лежит локально в `vendor/three`, шрифты — в `fonts/`.
+Three.js r170 лежит локально в `vendor/three`, MapLibre GL JS 4.7.1 — в `vendor/maplibre`, шрифты — в `fonts/`.
 
 ## Что нужно доделать при выкладке
 

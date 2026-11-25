@@ -1422,11 +1422,10 @@ html.kv-lock, html.kv-lock body { overflow: hidden; overscroll-behavior: none; }
 .lok-map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px -6px rgba(30, 40, 52, 0.3); }
 .lok-map .maplibregl-ctrl-attrib { font-size: 10px; background: rgba(251, 248, 242, 0.8); }
 .lok-map .maplibregl-cooperative-gesture-screen { font-family: var(--font-body); background: rgba(30, 40, 52, 0.55); }
-.lok-offline { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 16px; text-align: center; padding: 0 24px; z-index: 1;
-  background: url(model/sat_far.webp) center / cover; }
-.lok-offline::before { content: ''; position: absolute; inset: 0; background: rgba(241, 235, 225, 0.82); }
-.lok-offline > * { position: relative; max-width: 36ch; }
-.ch-lok.is-offline .lok-offline { display: grid; }
+.lok-offline { display: none; }
+.lok-offline .btn { margin-top: 12px; }
+.ch-lok.is-offline .lok-offline { display: block; }
+.ch-lok.is-offline .lok-map { background: linear-gradient(rgba(241, 235, 225, 0.65), rgba(241, 235, 225, 0.65)), url(model/sat_far.webp) center / cover; }
 .ch-lok.is-offline .lok-reset, .ch-lok.is-offline .lok-prog { display: none; }
 
 /* markers */
