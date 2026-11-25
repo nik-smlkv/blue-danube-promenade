@@ -9,7 +9,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createLook } from './kvart-look.js?v=kv10';
+import { createLook } from './kvart-look.js?v=lk16';
+import { buildLife } from './kvart-life.js?v=lf2';
 
 const root = document.querySelector('[data-kvart]');
 if (root) init(root);
@@ -20,21 +21,21 @@ function init(root) {
   const T = SR ? {
     lam: (n) => `Lamela ${n}`,
     cta: (n, c) => `Pogledajte ${c} ${plural(c, ['stan', 'stana', 'stanova'])} u lameli ${n}`,
-    lamTitle: 'Izaberite lamelu na modelu.', lamText: 'Lamele 5 i 6 su u fokusu prodaje – stanovi do 40 m².',
+    lamTitle: 'Izaberite lamelu na modelu.', lamText: 'Lamele 5 i 6 su u prodaji — 303 stana, od 30 do 111 m².',
     focus: 'U fokusu prodaje', loading: (p) => `Učitavanje 3D modela${p ? ` · ${p} %` : '…'}`, fail: '3D model nije moguće prikazati u ovom pregledaču.',
     roads: [['S126 · planirana ulica', 46, -86], ['T6 · magistrala', 140, 30], ['S133 · Ratarski put', -96, -18]],
     area: ['Altina', -250, 40], site: 'Blue Danube Promenade',
     dirs: [['Centar Beograda', 0.856, 0.517], ['Zemun', 0.961, 0.276], ['Aerodrom „Nikola Tesla“', -0.81, 0.586]],
     pass: 'Pasaž', court: 'Unutrašnje dvorište', annex: 'Aneks · lokali', ground: 'Lokali u prizemlju',
   } : {
-    lam: (n) => `Секция ${n}`,
-    cta: (n, c) => `Смотреть ${c} ${plural(c, ['квартиру', 'квартиры', 'квартир'])} в секции ${n}`,
-    lamTitle: 'Выберите секцию на модели.', lamText: 'Секции 5 и 6 — в фокусе продаж, квартиры до 40 м².',
+    lam: (n) => `Ламелла ${n}`,
+    cta: (n, c) => `Смотреть ${c} ${plural(c, ['квартиру', 'квартиры', 'квартир'])} в ламелле ${n}`,
+    lamTitle: 'Выберите ламеллу на модели.', lamText: 'Ламеллы 5 и 6 в продаже — 303 квартиры, от 30 до 111 м².',
     focus: 'В фокусе продаж', loading: (p) => `Загружаем 3D-модель${p ? ` · ${p} %` : '…'}`, fail: 'В этом браузере 3D-модель недоступна.',
-    roads: [['С126 · планируемая улица', 46, -86], ['Т6 · магистраль', 140, 30], ['С133 · Ратарски пут', -96, -18]],
+    roads: [['S126 · планируемая улица', 46, -86], ['T6 · магистраль', 140, 30], ['S133 · Ратарски-пут', -96, -18]],
     area: ['Алтина', -250, 40], site: 'Blue Danube Promenade',
     dirs: [['Центр Белграда', 0.856, 0.517], ['Земун', 0.961, 0.276], ['Аэропорт «Никола Тесла»', -0.81, 0.586]],
-    pass: 'Пассаж', court: 'Внутренний двор', annex: 'Анекс · помещения', ground: 'Помещения на первом этаже',
+    pass: 'Пассаж', court: 'Внутренний двор', annex: 'Анекс · помещения', ground: 'Помещения на приземном этаже',
   };
   const INFO = SR ? {
     1: 'Duž ulice S126 · 18,5 × 57 m · 167 stanova, 10 lokala', 2: 'Duž ulice S126 · 49 × 20 m · 181 stan, 14 lokala',
@@ -42,9 +43,9 @@ function init(root) {
     5: 'Duž magistrale T6 · 17 × 40 m · 120 stanova, 5 lokala', 6: 'Duž interne saobraćajnice · 19 × 62,5 m · 183 stana, 12 lokala',
     7: 'Duž interne saobraćajnice · 19 × 51 m · 174 stana, 15 lokala', 8: 'Sa otklonom u odnosu na Ratarski put · 19 × 46,5 m · 146 stanova',
   } : {
-    1: 'Вдоль улицы С126 · 18,5 × 57 м · 167 квартир, 10 помещений', 2: 'Вдоль улицы С126 · 49 × 20 м · 181 квартира, 14 помещений',
-    3: 'Вдоль улицы С126 · 57,5 × 20 м · 183 квартиры, 12 помещений', 4: 'Вдоль магистрали Т6 · 19 × 45 м · 137 квартир, 7 помещений',
-    5: 'Вдоль магистрали Т6 · 17 × 40 м · 120 квартир, 5 помещений', 6: 'Вдоль внутреннего проезда · 19 × 62,5 м · 183 квартиры, 12 помещений',
+    1: 'Вдоль улицы S126 · 18,5 × 57 м · 167 квартир, 10 помещений', 2: 'Вдоль улицы S126 · 49 × 20 м · 181 квартира, 14 помещений',
+    3: 'Вдоль улицы S126 · 57,5 × 20 м · 183 квартиры, 12 помещений', 4: 'Вдоль магистрали T6 · 19 × 45 м · 137 квартир, 7 помещений',
+    5: 'Вдоль магистрали T6 · 17 × 40 м · 120 квартир, 5 помещений', 6: 'Вдоль внутреннего проезда · 19 × 62,5 м · 183 квартиры, 12 помещений',
     7: 'Вдоль внутреннего проезда · 19 × 51 м · 174 квартиры, 15 помещений', 8: 'Под углом к Ратарскому пути · 19 × 46,5 м · 146 квартир',
   };
   const FOCUS = [5, 6];
@@ -55,6 +56,7 @@ function init(root) {
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
   const stage = $('.kv-stage');
+  if (/^#tour=/.test(location.hash)) setTimeout(() => stage.scrollIntoView({ block: 'start' }), 600);
   const status = $('.kv-status');
   const pinsEl = $('.kv-pins');
   const tabs = $$('.kv-tabs [role="tab"]');
@@ -109,7 +111,7 @@ function init(root) {
     });
   });
   lamBtns.forEach((b) => b.addEventListener('click', () => selectLam(+b.dataset.kvLam === lamSel ? 0 : +b.dataset.kvLam)));
-  let nightTarget = EVENING;
+  let nightTarget = 0; // the block opens in daylight
   modeBtns.forEach((b) => b.addEventListener('click', () => {
     nightTarget = b.dataset.kvMode === 'night' ? EVENING : 0;
     modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -117,6 +119,14 @@ function init(root) {
     if (api) api.setNight(nightTarget);
   }));
   zoomBtns.forEach((b) => b.addEventListener('click', () => { if (api) api.zoom(b.dataset.kvZoom === 'in' ? 0.78 : 1.28); }));
+  $$('[data-kv-book]').forEach((bt) => bt.addEventListener('click', async () => {
+    if (!api) {
+      bt.setAttribute('aria-busy', 'true'); stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      for (let i = 0; i < 600 && !api; i++) await new Promise((r) => setTimeout(r, 100));
+      bt.removeAttribute('aria-busy'); if (!api) return;
+    }
+    api.openBook(+(bt.dataset.kvBook || 5) || 5);
+  }));
   const aptBtn = $('[data-kv-apt]');
   if (aptBtn) aptBtn.addEventListener('click', async () => {
     if (!api) { // the block may not have started yet: start it and wait for the first frame
@@ -134,7 +144,9 @@ function init(root) {
     if (es.some((e) => e.isIntersecting) && !started) { started = true; io.disconnect(); start().catch(fail); }
   }, { rootMargin: '150% 0px' });
   io.observe(root);
-  function fail(e) { console.warn('[kvart]', e); status.textContent = T.fail; status.hidden = false; root.classList.add('is-failed'); }
+  // block 02 (map) borrows the model: let it start the 3D early if the visitor jumped past block 01
+  window.__kvStart = () => { if (!started) { started = true; io.disconnect(); start().catch(fail); } };
+  function fail(e) { if (window.__bdProg) { window.__bdProg('model', 1); window.__bdProg('kv', 1); } console.warn('[kvart]', e); status.textContent = T.fail; status.hidden = false; root.classList.add('is-failed'); }
 
   async function start() {
     let dirty = true, nightReady = false;
@@ -156,7 +168,7 @@ function init(root) {
     const skyCv = document.createElement('canvas'); skyCv.width = 4; skyCv.height = 256;
     const skyTex = new THREE.CanvasTexture(skyCv); skyTex.colorSpace = THREE.SRGBColorSpace;
     scene.background = skyTex;
-    const fog = new THREE.Fog(0xeee7da, 650, 3000); scene.fog = fog;
+    const fog = new THREE.Fog(0xeee7da, 520, 2300); scene.fog = fog;
     const mixHex = (a, b, k) => '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join('');
     const paintSky = (k) => {
       const c = skyCv.getContext('2d'); const g = c.createLinearGradient(0, 0, 0, 256);
@@ -177,7 +189,8 @@ function init(root) {
     controls.autoRotateSpeed = 0.3;
 
     const look = createLook({ renderer, scene, camera, COARSE, texUrl: (f) => new URL('../model/tex/' + f, import.meta.url).href });
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(4000, 64), new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: 1 }));
+    addEventListener('kv:windows', () => { dirty = true; });
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(4000, 64), new THREE.MeshStandardMaterial({ color: 0xebe5d8, roughness: 1 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -4.5; ground.receiveShadow = look.HQ; scene.add(ground);
 
     // satellite ground + surrounding buildings (Esri World Imagery, © OpenStreetMap)
@@ -187,7 +200,7 @@ function init(root) {
     const satMats = [];
     const satTex = (f) => texLoader.loadAsync(new URL('../model/' + f, import.meta.url).href).then((t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; });
-    Promise.all([satTex('sat_near.webp'), satTex('sat_far.webp'), dataP]).then(([near, far, d]) => {
+    Promise.all([satTex('sat_near_s.webp?v=2'), satTex('sat_far_s.webp?v=2'), dataP]).then(([near, far, d]) => {
       const mk = (geo, tex, y) => {
         const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 }); satMats.push(m);
         const g = new THREE.Mesh(geo, m); g.rotation.x = -Math.PI / 2; g.position.y = y; g.receiveShadow = look.HQ; scene.add(g);
@@ -293,13 +306,14 @@ function init(root) {
         const { done, value } = await rd.read(); if (done) break;
         chunks.push(value); got[i] += value.length;
         const T0 = tot.reduce((a, b) => a + b, 0);
+        if (T0 && window.__bdProg) window.__bdProg('model', got.reduce((a, b) => a + b, 0) / T0);
         if (T0) status.textContent = T.loading(Math.min(99, Math.round((got.reduce((a, b) => a + b, 0) / T0) * 100)));
       }
       const out = new Uint8Array(got[i]); let o = 0; chunks.forEach((c) => { out.set(c, o); o += c.length; }); return out;
     }));
     const model = new THREE.Group();
     for (const b of bufs) { const g = await loader.parseAsync(b.buffer, new URL('../model/', import.meta.url).href); model.add(g.scene); }
-    look.applyModel(model, { court: court.p });
+    look.applyModel(model, { court: [court.p, data.band.hole] }); // everything inside the ground-floor ring is courtyard
     scene.add(model);
     { // re-seat the courtyard highlight on the detailed deck (the grid heights came from the coarse model)
       model.updateMatrixWorld(true); const decks = []; model.traverse((o) => { if (o.name === 'courtyard') decks.push(o); });
@@ -350,7 +364,7 @@ function init(root) {
         else if (layer === 'pregled') { f = hov ? 0.1 : 0; e = hov ? 0.5 : 0; }
         bars[n].fill.target = f; bars[n].edges.target = e;
       }
-      courtF.target = layer === 'dvoriste' ? 0.45 : 0; courtL.target = layer === 'dvoriste' ? 0.9 : 0;
+      courtF.target = layer === 'dvoriste' ? 0.1 : 0; courtL.target = layer === 'dvoriste' ? 0.9 : 0;
       const g = layer === 'prizemlje';
       bandF.target = g ? 0.5 : 0; bandE.target = g ? 0.85 : 0; annexF.target = g ? 0.55 : 0;
       dirty = true;
@@ -408,6 +422,10 @@ function init(root) {
 
     /* ---------- day / evening ---------- */
     const nightHooks = new Set(), frameHooks = new Set();
+    // courtyard landscaping + street life (instanced, built after the model so it can sit on the decks)
+    buildLife({ scene, model, look, data, COARSE, url: new URL('../model/life.json?v=1', import.meta.url).href })
+      .then((L) => { nightHooks.add((kk) => L.setNight(kk)); L.setNight(night); dirty = true; window.__kvLife = L; })
+      .catch((e) => console.warn('[kvart] life', e));
     function applyNight(kk) {
       paintSky(kk);
       look.setNight(kk);
@@ -429,7 +447,7 @@ function init(root) {
     const LIM = { minD: controls.minDistance, maxD: controls.maxDistance, minP: controls.minPolarAngle, maxP: controls.maxPolarAngle };
     controls.keyPanSpeed = 18; // arrow keys pan, only while the free view is open
     controls.addEventListener('change', () => {
-      if (!free || root.classList.contains('is-apt')) return;
+      if (!free || root.classList.contains('is-apt') || root.classList.contains('is-book')) return;
       const t = controls.target;
       const cx = THREE.MathUtils.clamp(t.x, CEN.x - BOUND, CEN.x + BOUND), cz = THREE.MathUtils.clamp(t.z, CEN.z - BOUND, CEN.z + BOUND), cy = THREE.MathUtils.clamp(t.y, EYE, 90);
       if (cx !== t.x || cz !== t.z || cy !== t.y) { const d = new THREE.Vector3(cx - t.x, cy - t.y, cz - t.z); t.add(d); camera.position.add(d); }
@@ -468,7 +486,7 @@ function init(root) {
     if (freeBtn) freeBtn.addEventListener('click', () => setFree(!free));
     freeBar.querySelector('[data-kv-free-exit]').addEventListener('click', () => setFree(false));
     freeBar.querySelector('[data-kv-free-reset]').addEventListener('click', () => { flyTo(PRESET.pregled(), 1.2); wake(); });
-    window.addEventListener('keydown', (e) => { if (free && e.key === 'Escape' && !root.classList.contains('is-apt')) setFree(false); });
+    window.addEventListener('keydown', (e) => { if (free && e.key === 'Escape' && !root.classList.contains('is-apt') || root.classList.contains('is-book')) setFree(false); });
     canvas.addEventListener('pointerdown', () => { if (free) wake(); });
 
     // double click / double tap: glide to the point under the cursor and orbit around it
@@ -485,10 +503,10 @@ function init(root) {
       const d = camera.position.clone().sub(controls.target); const len = Math.min(d.length(), 70);
       flyTo({ t, p: t.clone().addScaledVector(d.normalize(), len) }, 1.0);
     };
-    canvas.addEventListener('dblclick', (e) => { if (free && !root.classList.contains('is-apt')) focusAt(e.clientX, e.clientY); });
+    canvas.addEventListener('dblclick', (e) => { if (free && !root.classList.contains('is-apt') || root.classList.contains('is-book')) focusAt(e.clientX, e.clientY); });
     let lastTap = 0, lastXY = [0, 0];
     canvas.addEventListener('pointerup', (e) => {
-      if (!free || e.pointerType !== 'touch' || root.classList.contains('is-apt')) return;
+      if (!free || e.pointerType !== 'touch' || root.classList.contains('is-apt') || root.classList.contains('is-book')) return;
       const now = performance.now();
       if (now - lastTap < 320 && Math.hypot(e.clientX - lastXY[0], e.clientY - lastXY[1]) < 30) { focusAt(e.clientX, e.clientY); lastTap = 0; }
       else { lastTap = now; lastXY = [e.clientX, e.clientY]; }
@@ -570,27 +588,46 @@ function init(root) {
         if (L.dir) L.el.style.setProperty('--kv-rot', `${(Math.atan2(y - cy, x - cx) * 180 / Math.PI + 45).toFixed(1)}deg`);
       }
       look.render(false);
-      if (first) { first = false; status.hidden = true; root.classList.add('is-ready'); if (inView) root.classList.add('is-live'); }
+      if (first) { first = false; status.hidden = true; root.classList.add('is-ready'); if (inView) root.classList.add('is-live');
+        // a direct link to a flat's tour: …/ru.html#tour=L5-1
+        const tm = location.hash.match(/^#tour=([\w-]+)/); if (tm) setTimeout(() => { stage.scrollIntoView({ block: 'start' }); api.openApt(tm[1].toUpperCase()); }, 300); }
     });
 
     // apartment tour (loaded on demand): gets the live scene and the free-view switch
     let tour = null;
-    const openApt = async () => {
+    // openApt('L5-1') → the tour of that flat's layout (data/tours/index.json); no id = the showcase flat L5-5
+    const openApt = async (id = 'L5-5') => {
+      if (book && book.mode !== 'off') book.close();
+      const { createAptTour, tourIndex } = await import('./kvart-apt.js?v=b5');
+      const u = (await tourIndex()).units[id] || { type: 'l5-5' };
+      if (tour && tour.type !== u.type) { tour.destroy(); tour = null; }
       if (!tour) {
-        const { createAptTour } = await import('./kvart-apt.js?v=a16');
-        tour = createAptTour({ THREE, scene, camera, controls, renderer, look, model, canvas, stage, root, ground, SR, RM, COARSE,
-          setFree, flyTo, fly, frameHooks, nightHooks, getNight: () => night, markDirty: () => { dirty = true; }, PRESET, layer: () => layer });
+        tour = await createAptTour({ THREE, scene, camera, controls, renderer, look, model, canvas, stage, root, ground, SR, RM, COARSE,
+          setFree, flyTo, fly, frameHooks, nightHooks, getNight: () => night, markDirty: () => { dirty = true; }, PRESET, layer: () => layer }, { type: u.type, floor: u.floor });
       }
       setFree(true); tour.open();
     };
+    let book = null;
+    const openBook = async (l = 5) => {
+      if (tour && tour.mode !== 'off') tour.close();
+      if (!book) {
+        const { createBooking } = await import('./kvart-book.js?v=d10');
+        book = createBooking({ THREE, scene, camera, controls, renderer, canvas, stage, root, SR, data, setFree, flyTo, fly, frameHooks, markDirty: () => { dirty = true; } });
+      }
+      setFree(true); book.open(l);
+    };
+    const openBookApt = async (id) => {
+      await openBook(+id.slice(1).split('-')[0]); await book.showApt(id);
+    };
     api = {
-      applyLayer, selectLam: (n) => selectLamella(n), zoom, openApt,
+      applyLayer, selectLam: (n) => selectLamella(n), zoom, openApt, openBook, openBookApt,
       setNight: (kk) => { nightTarget = kk; if (RM) { night = kk; applyNight(kk); } },
     };
     applyLayer(layer, { keepLam: true });
     if (lamSel) selectLamella(lamSel);
     // the opening view should equal the intro's last frame: no fly-in on first show
     if (layer === 'pregled') { fly.t = 1; camera.position.copy(start0.p); controls.target.copy(start0.t); }
-    window.__kv = { scene, camera, controls, renderer, api, flyTo, PRESET, data, fly, look, setFree, markDirty: () => { dirty = true; }, get tour() { return tour; } };
+    if (window.__bdProg) { window.__bdProg('model', 1); window.__bdProg('kv', 1); }
+    window.__kv = { scene, camera, controls, renderer, model, api, flyTo, PRESET, data, fly, look, setFree, markDirty: () => { dirty = true; }, get tour() { return tour; }, get book() { return book; } };
   }
 }

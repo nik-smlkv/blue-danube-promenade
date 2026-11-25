@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue Danube Promenade — квартиры до 40 м² в секциях 5 и 6 · Земун, Белград</title>
-<meta name="description" content="Blue Danube Promenade — жилое здание из 8 секций вокруг внутреннего двора на краю района Алтина, Земун, Белград. В фокусе продаж: секции 5 и 6, квартиры до 40 м² с исходными планировками.">
+<title>Blue Danube Promenade — квартиры в ламеллах 5 и 6 · Алтина, Земун, Белград</title>
+<meta name="description" content="Blue Danube Promenade — жилое здание из 8 ламелл вокруг внутреннего двора на краю района Алтина, Земун, Белград. В продаже: ламеллы 5 и 6 — 303 квартиры, от студий до четырёхкомнатных, с планировками и 3D.">
 <meta name="theme-color" content="#0e131b">
 <link rel="alternate" hreflang="sr-Latn" href="index.html">
 <link rel="alternate" hreflang="ru" href="ru.html">
@@ -13,27 +13,143 @@
 <link rel="preload" as="image" href="img/intro/facade-day.webp" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/intro/facade-day-m.webp" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv8">
+<link rel="stylesheet" href="styles.css?v=kv58">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== PRELOADER — logo builds with the real loading progress (page, fonts, intro frames, 3D model) ===== */
+html.bd-loading, html.bd-loading body { overflow: hidden; }
+#bd-preloader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #0d1e42 0%, #08162f 60%, #061127 100%); transition: opacity .8s ease, visibility .8s ease; }
+#bd-preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#bd-preloader svg { width: min(72vw, 640px); height: auto; overflow: visible; }
+#bd-preloader .bd-ripple { fill: none; stroke: #1e40af; stroke-width: 2; opacity: 0; animation: bd-ripple 3.2s ease-out .6s infinite; transform-origin: 1217px 595px; }
+#bd-preloader .bd-ripple.r2 { animation-delay: 2.2s; }
+@keyframes bd-ripple { 0% { opacity: .35; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+#bd-preloader .bd-loop { fill: none; stroke: url(#bd-blue); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#bd-preloader .bd-stem { fill: url(#bd-blue); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
+#bd-preloader .bd-sheen { transform: translateX(-900px); }
+#bd-preloader.is-done .bd-sheen { animation: bd-sheen 1.1s ease-in-out forwards; }
+@keyframes bd-sheen { to { transform: translateX(900px); } }
+#bd-preloader .bd-title { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #fff; }
+#bd-preloader .bd-title tspan { opacity: 0; }
+#bd-preloader .bd-sub { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #2246b8; opacity: 0; }
+#bd-preloader .bd-track { stroke: rgba(34, 70, 184, .25); stroke-width: 3; stroke-linecap: round; }
+#bd-preloader .bd-progress { fill: none; stroke: #3b62d6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 1000; }
+#bd-preloader .bd-pct { font: 600 44px/1 Montserrat, Arial, sans-serif; fill: rgba(255, 255, 255, .55); letter-spacing: 4px; }
+@media (prefers-reduced-motion: reduce) { #bd-preloader .bd-ripple { animation: none; } #bd-preloader.is-done .bd-sheen { animation: none; } }
+</style>
 </head>
 <body>
+<!-- PRELOADER: the logo is drawn as the site actually loads; hides when everything (incl. the 3D model) is ready -->
+<div id="bd-preloader" role="progressbar" aria-label="Загрузка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="380 220 1760 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="bd-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16308f"/><stop offset="1" stop-color="#1b3fa6"/></linearGradient>
+      <linearGradient id="bd-sheen-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#9fb6ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="bd-mark-mask"><path d="M1505 595C1505 669.5 1444.5 730 1370 730C1295 730 1250 660 1217.5 595C1185 530 1140 460 1065 460C990.5 460 930 520.5 930 595C930 669.5 990.5 730 1065 730C1140 730 1185 660 1217.5 595C1250 530 1295 460 1370 460C1444.5 460 1505 520.5 1505 595Z" fill="none" stroke="#fff" stroke-width="74"/><rect x="893" y="321" width="74" height="274" fill="#fff"/><polygon points="1468,329 1542,260 1542,595 1468,595" fill="#fff"/></mask>
+    </defs>
+    <circle class="bd-ripple" cx="1217" cy="595" r="260"/><circle class="bd-ripple r2" cx="1217" cy="595" r="260"/>
+    <rect class="bd-stem b" x="893" y="321" width="74" height="274"/>
+    <polygon class="bd-stem d" points="1468,329 1542,260 1542,595 1468,595"/>
+    <path class="bd-loop" pathLength="1" d="M1505 595C1505 669.5 1444.5 730 1370 730C1295 730 1250 660 1217.5 595C1185 530 1140 460 1065 460C990.5 460 930 520.5 930 595C930 669.5 990.5 730 1065 730C1140 730 1185 660 1217.5 595C1250 530 1295 460 1370 460C1444.5 460 1505 520.5 1505 595Z"/>
+    <g mask="url(#bd-mark-mask)"><rect class="bd-sheen" x="800" y="240" width="260" height="520" fill="url(#bd-sheen-grad)"/></g>
+    <text class="bd-title" x="1236" y="1020" font-size="196" text-anchor="middle" letter-spacing="14"><tspan>B</tspan><tspan>L</tspan><tspan>U</tspan><tspan>E</tspan><tspan> D</tspan><tspan>A</tspan><tspan>N</tspan><tspan>U</tspan><tspan>B</tspan><tspan>E</tspan></text>
+    <text class="bd-sub" x="1240" y="1166" font-size="96" text-anchor="middle" letter-spacing="62">PROMENADE</text>
+    <line class="bd-track" x1="1010" y1="1250" x2="1470" y2="1250"/>
+    <line class="bd-progress" x1="1010" y1="1250" x2="1470" y2="1250"/>
+    <text class="bd-pct" x="1240" y="1300" text-anchor="middle">0%</text>
+  </svg>
+</div>
+<script>
+(function () {
+  /* Progress = weighted parts. Parts report 0..1 through window.__bdProg(key, value).
+     dom/load/fonts come from the browser; intro = first scroll sequence; model = 3D bytes; kv = 3D scene ready. */
+  var W = { dom: .1, load: .15, fonts: .05, intro: .2, model: .4, kv: .1 };
+  var P = { dom: 0, load: 0, fonts: 0, intro: 0, model: 0, kv: 0 };
+  var el = document.getElementById('bd-preloader'), html = document.documentElement;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAX_WAIT = 20000, MIN_SHOW = 1600, t0 = Date.now(), shown = 0, done = false, raf = 0, last = 0;
+  html.classList.add('bd-loading');
+  var q = function (s) { return el.querySelector(s); };
+  var loop = q('.bd-loop'), stems = el.querySelectorAll('.bd-stem'), letters = el.querySelectorAll('.bd-title tspan'), sub = q('.bd-sub'), bar = q('.bd-progress'), pct = q('.bd-pct');
+  var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
+  var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+  window.__bdProg = function (k, v) { if (k in P && v > P[k]) P[k] = Math.min(1, v); };
+  function target() { var t = 0; for (var k in W) t += W[k] * P[k]; return t > .999 ? 1 : t; }
+  function paint(p) {
+    loop.style.strokeDashoffset = String(1 - ease(seg(p, 0, .5)));
+    loop.style.strokeWidth = String(6 + 68 * ease(seg(p, .45, .62)));
+    stems[0].style.transform = 'scaleY(' + ease(seg(p, .6, .74)) + ')';
+    stems[1].style.transform = 'scaleY(' + ease(seg(p, .66, .8)) + ')';
+    for (var i = 0; i < letters.length; i++) letters[i].style.opacity = String(seg(p, .78 + i * .014, .8 + i * .014));
+    sub.style.opacity = String(seg(p, .93, 1));
+    bar.style.strokeDasharray = (460 * p).toFixed(1) + ' 1000';
+    var n = Math.round(p * 100); pct.textContent = n + '%'; el.setAttribute('aria-valuenow', String(n));
+  }
+  function tick(now) {
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .016; last = now;
+    var tg = target(), late = Date.now() - t0 > MAX_WAIT;
+    if (late) tg = 1;
+    // follow the real progress smoothly; never run ahead of it, never go back
+    var speed = RM ? 1 : (tg >= 1 ? 2.2 : 1.6);
+    shown = Math.min(tg, shown + Math.max((tg - shown) * Math.min(1, dt * speed), dt * .04));
+    if (tg >= 1 && 1 - shown < .004) shown = 1;
+    paint(shown);
+    if (shown >= 1 && Date.now() - t0 >= MIN_SHOW) return finish();
+    raf = requestAnimationFrame(tick);
+  }
+  function finish() {
+    if (done) return; done = true; el.classList.add('is-done');
+    setTimeout(function () {
+      el.classList.add('is-hidden'); html.classList.remove('bd-loading');
+      if (window.__lenis) window.__lenis.start();
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(function () { el.remove(); }, 900);
+    }, RM ? 0 : 700);
+  }
+  // browser parts
+  if (document.readyState !== 'loading') P.dom = 1; else document.addEventListener('DOMContentLoaded', function () { P.dom = 1; });
+  if (document.readyState === 'complete') P.load = 1; else window.addEventListener('load', function () { P.load = 1; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { P.fonts = 1; }); else P.fonts = 1;
+  // load-time creep for the page part (images/fonts in flight)
+  var creep = setInterval(function () { if (P.load < 1) P.load = Math.max(P.load, Math.min(.9, P.load + .05)); else clearInterval(creep); }, 250);
+  // pages without the intro / 3D block: those parts count as done
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.querySelector('[data-intro]')) P.intro = 1;
+    if (!document.getElementById('kvart')) { P.model = 1; P.kv = 1; return; }
+    // start the 3D block right away, so the model is in memory before the visitor scrolls to it
+    var n = 0; (function kick() { if (window.__kvStart) window.__kvStart(); else if (n++ < 100) setTimeout(kick, 100); else { P.model = 1; P.kv = 1; } })();
+  });
+  // the intro only streams frames after the load event: give it a moment, then don't wait for the whole sequence
+  window.addEventListener('load', function () { setTimeout(function () { if (P.intro < .35) P.intro = Math.max(P.intro, .35); }, 6000); });
+  window.__bdProg('intro', 0);
+  raf = requestAnimationFrame(tick);
+})();
+</script>
 <a class="skip" href="#stanovi">Перейти к подбору квартир</a>
 
 <header class="site-header" id="top">
   <a class="wordmark" href="#intro" aria-label="Blue Danube Promenade — в начало" lang="en"><img class="wm-logo" src="img/brand/logo-bd-ink.webp" width="103" height="58" alt="Blue Danube Promenade"></a>
   <nav class="main-nav" aria-label="Основная навигация">
     <a href="#kvart">Квартал</a>
-    <a href="#arhitektura">Архитектура</a>
-    <a href="#partner">Первый этаж</a>
-    <a href="#dvor">Двор</a>
+    <a href="#lokacija">Локация</a><a href="#dvoriste">Двор</a><a href="#lokali">Коммерция</a>
     <a href="#stanovi">Квартиры</a>
+    <a href="#enterijer">Интерьеры</a>
   </nav>
   <div class="header-right">
     <nav class="lang-switch" aria-label="Язык страницы">
       <a href="index.html" hreflang="sr-Latn" lang="sr-Latn" title="Srpski (latinica)"><span class="sr">Srpski: </span>SR</a><span class="sep" aria-hidden="true">/</span><a href="ru.html" hreflang="ru" aria-current="page" title="Русский"><span class="sr">Русский: </span>RU</a>
     </nav>
-    <a class="btn btn-cta" href="#stanovi" data-cta><span class="long">Подобрать квартиру</span><span class="short">Квартиры</span></a>
+    <div class="cta-wrap">
+      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Подобрать квартиру</span><span class="short">Квартиры</span></a>
+      <div class="cta-menu" id="cta-menu" hidden>
+        <a href="#stanovi" data-pick="filter"><span><b>Подбор по параметрам</b><small>Комнаты, площадь, этаж, стороны света</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        <a href="#kvart" data-pick="3d"><span><b>Визуальный выбор</b><small>Ламелла → этаж → квартира, в 3D-модели</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -41,10 +157,11 @@
   <ol>
     <li><a href="#intro" data-label="Начало"><span class="sr">Начало</span></a></li>
     <li><a href="#kvart" data-label="Квартал"><span class="sr">Квартал</span></a></li>
-    <li><a href="#arhitektura" data-label="Архитектура"><span class="sr">Архитектура</span></a></li>
-    <li><a href="#partner" data-label="Первый этаж"><span class="sr">Первый этаж</span></a></li>
-    <li><a href="#dvor" data-label="Двор"><span class="sr">Двор</span></a></li>
+    <li><a href="#lokacija" data-label="Локация"><span class="sr">Локация</span></a></li>
+    <li><a href="#dvoriste" data-label="Двор"><span class="sr">Двор</span></a></li>
+    <li><a href="#lokali" data-label="Коммерция"><span class="sr">Коммерция</span></a></li>
     <li><a href="#stanovi" data-label="Подбор квартир"><span class="sr">Подбор квартир</span></a></li>
+    <li><a href="#enterijer" data-label="Интерьеры"><span class="sr">Интерьеры</span></a></li>
     <li><a href="#zayavka" data-label="Заявка"><span class="sr">Заявка</span></a></li>
   </ol>
 </nav>
@@ -67,9 +184,9 @@
         <img data-src="img/intro/facade-night.webp" width="1600" height="900" alt="" decoding="async">
       </picture>
       <canvas class="intro-canvas"></canvas>
-      <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp"><img data-src="img/intro/morning-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
-      <div class="intro-scene" data-scene="1"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/day-m.webp"><img data-src="img/intro/day-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
-      <div class="intro-scene" data-scene="2"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/evening-m.webp"><img data-src="img/intro/evening-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp?v=2"><img data-src="img/intro/morning-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="1"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/day-m.webp?v=2"><img data-src="img/intro/day-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="2"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/evening-m.webp?v=2"><img data-src="img/intro/evening-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
       <div class="intro-scene intro-final" data-scene="3"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/pull-m/048.webp"><img data-src="img/intro/pull-d/048.webp" width="1152" height="648" alt="" decoding="async"></picture></div>
       <div class="intro-veil"></div>
     </div>
@@ -77,7 +194,7 @@
     <div class="intro-step is-on" data-step="0">
       <p class="eyebrow">Blue Danube Promenade · Земун, Белград</p>
       <h1 id="hero-title" class="intro-title">Ваш город в городе.</h1>
-      <p class="intro-sub">Восемь секций вокруг общего двора. Дома, коммерческие помещения и променад — в одном месте.</p>
+      <p class="intro-sub">Восемь ламелл вокруг общего двора. Дома, коммерческие помещения и променад — в одном месте.</p>
     </div>
     <div class="intro-step intro-card" data-step="1">
       <p class="intro-kicker">Когда наступает вечер</p>
@@ -89,8 +206,8 @@
     </div>
     <div class="intro-step intro-card" data-step="3">
       <p class="intro-kicker">День</p>
-      <p class="intro-line">Кофе, покупки и дела — на первом этаже, в паре шагов от двери.</p>
-      <p class="intro-note">Планируемые коммерческие помещения на первом этаже комплекса.</p>
+      <p class="intro-line">Кофе, покупки и дела — на приземном этаже, в паре шагов от двери.</p>
+      <p class="intro-note">Планируемые коммерческие помещения на приземном этаже комплекса.</p>
     </div>
     <div class="intro-step intro-card" data-step="4">
       <p class="intro-kicker">Вечер</p>
@@ -99,23 +216,23 @@
     <div class="intro-step intro-card intro-end" data-step="5">
       <p class="intro-kicker">Blue Danube Promenade</p>
       <h2 class="intro-h2">Всё это — по одному адресу.</h2>
-      <p class="intro-line">Восемь секций, общий двор и коммерческие помещения на первом этаже.</p>
-      <p class="offer-pill"><span class="offer-kicker">В фокусе продаж</span><span class="offer-main">Секции 5 и 6 · Квартиры до 40&nbsp;м²</span></p>
+      <p class="intro-line">Восемь ламелл, общий двор и коммерческие помещения на приземном этаже.</p>
+      <p class="offer-pill"><span class="offer-kicker">В продаже</span><span class="offer-main">Ламеллы 5 и 6 · 303 квартиры · 30–111&nbsp;м²</span></p>
       <a class="btn btn-cta btn-hero" href="#stanovi">Смотреть квартиры <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
     </div>
 
     <ol class="intro-day" aria-label="День в комплексе">
       <li data-day="2">Утро</li><li data-day="3">День</li><li data-day="4">Вечер</li>
     </ol>
-    <p class="intro-cap" data-v="Визуализация на основе 3D-модели" data-i="Иллюстрация">Визуализация на основе 3D-модели</p>
+    <p class="intro-cap" data-v="" data-i="Иллюстрация" hidden></p>
     <div class="intro-hint" aria-hidden="true"><span>Листайте</span><i></i></div>
     <a class="intro-skip" href="#kvart">Пропустить вступление</a>
     <div class="intro-bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
-<!-- 1 · КВАРТАЛ — интерактивная 3D-модель: обзор, окружение, секции, двор, первый этаж -->
-<section class="chapter kv is-night" id="kvart" aria-labelledby="kv-title" data-chapter data-kvart>
+<!-- 1 · КВАРТАЛ — интерактивная 3D-модель: обзор, окружение, ламеллы, двор, приземный этаж -->
+<section class="chapter kv" id="kvart" aria-labelledby="kv-title" data-chapter data-kvart>
   <div class="kv-stage">
     <picture class="kv-poster" aria-hidden="true">
       <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/orb-m/097.webp" type="image/webp">
@@ -126,8 +243,8 @@
     <p class="kv-status" role="status" hidden></p>
     <div class="kv-tools">
       <div class="kv-seg" role="group" aria-label="Освещение">
-        <button type="button" data-kv-mode="day" aria-pressed="false">День</button>
-        <button type="button" data-kv-mode="night" aria-pressed="true">Вечер</button>
+        <button type="button" data-kv-mode="day" aria-pressed="true">День</button>
+        <button type="button" data-kv-mode="night" aria-pressed="false">Вечер</button>
       </div>
       <div class="kv-seg kv-zoom" role="group" aria-label="Масштаб модели">
         <button type="button" data-kv-zoom="in" aria-label="Приблизить">+</button>
@@ -138,7 +255,7 @@
       </div>
     </div>
     <button type="button" class="kv-touch" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5V3h4.5M17 7.5V3h-4.5M3 12.5V17h4.5M17 12.5V17h-4.5"/><circle cx="10" cy="10" r="2.2"/></svg> Открыть 3D-модель</button>
-    <p class="kv-hint" aria-hidden="true">Тяните, чтобы вращать · клик по секции</p>
+    <p class="kv-hint" aria-hidden="true">Тяните, чтобы вращать · клик по ламелле</p>
     <div class="kv-freebar" hidden>
       <p class="kv-freehint" data-mouse><b>Левая кнопка</b> вращать <i></i> <b>Правая кнопка / Shift</b> сдвигать <i></i> <b>Колесо</b> приближать <i></i> <b>Двойной клик</b> к точке <i></i> <b>Esc</b> выход</p>
       <p class="kv-freehint" data-touch><b>1 палец</b> вращать <i></i> <b>2 пальца</b> сдвиг и масштаб <i></i> <b>Двойной тап</b> к точке</p>
@@ -155,224 +272,203 @@
     <div class="kv-tabs" role="tablist" aria-label="Что показать на модели">
       <button type="button" role="tab" id="kv-tab-pregled" data-layer="pregled" aria-selected="true" aria-controls="kv-info-pregled">Обзор</button>
       <button type="button" role="tab" id="kv-tab-okruzenje" data-layer="okruzenje" aria-selected="false" aria-controls="kv-info-okruzenje" tabindex="-1">Окружение</button>
-      <button type="button" role="tab" id="kv-tab-lamele" data-layer="lamele" aria-selected="false" aria-controls="kv-info-lamele" tabindex="-1">Секции</button>
+      <button type="button" role="tab" id="kv-tab-lamele" data-layer="lamele" aria-selected="false" aria-controls="kv-info-lamele" tabindex="-1">Ламеллы</button>
       <button type="button" role="tab" id="kv-tab-dvoriste" data-layer="dvoriste" aria-selected="false" aria-controls="kv-info-dvoriste" tabindex="-1">Двор</button>
-      <button type="button" role="tab" id="kv-tab-prizemlje" data-layer="prizemlje" aria-selected="false" aria-controls="kv-info-prizemlje" tabindex="-1">Первый этаж</button>
+      <button type="button" role="tab" id="kv-tab-prizemlje" data-layer="prizemlje" aria-selected="false" aria-controls="kv-info-prizemlje" tabindex="-1">Приземный этаж</button>
     </div>
     <div class="kv-info" id="kv-info-pregled" role="tabpanel" aria-labelledby="kv-tab-pregled" data-info="pregled">
-      <p class="kv-lede">Восемь секций сомкнуты в закрытый городской квартал вокруг общего двора — на краю района Алтина в Земуне.</p>
-      <p class="kv-meta">П + 9 + ПС · до 36,5 м</p>
+      <p class="kv-lede">Восемь ламелл сомкнуты в закрытый городской квартал вокруг общего двора — на краю района Алтина в Земуне.</p>
+      <p class="kv-meta">P + 9 + Ps · до 36,4 м</p>
     </div>
     <div class="kv-info" id="kv-info-okruzenje" role="tabpanel" aria-labelledby="kv-tab-okruzenje" data-info="okruzenje" hidden>
-      <p class="kv-lede">Комплекс стоит на окраине района Алтина в общине Земун. Его окружают магистраль Т6, автотрасса Белград – Нови-Сад и улицы С126 и С133 — Ратарски пут.</p>
+      <p class="kv-lede">Комплекс стоит на окраине района Алтина в общине Земун. Его окружают магистраль T6, автотрасса Белград – Нови-Сад и улицы S126 и S133 — Ратарски-пут.</p>
       <p class="kv-body">Рядом расположен Региональный почтовый центр Почты Сербии.</p>
-      <p class="kv-meta">Расстояния и время в пути уточняются.</p>
+      <p class="kv-meta">Расстояния и время в пути — в разделе <a href="#lokacija">Локация</a><a href="#dvoriste">Двор</a><a href="#lokali">Коммерция</a>.</p>
     </div>
     <div class="kv-info" id="kv-info-lamele" role="tabpanel" aria-labelledby="kv-tab-lamele" data-info="lamele" hidden>
-      <p class="kv-lede" data-kv-lam-title>Выберите секцию на модели.</p>
-      <p class="kv-body" data-kv-lam-text>Секции 5 и 6 — в фокусе продаж, квартиры до 40&nbsp;м².</p>
-      <div class="kv-lam-list" role="group" aria-label="Секции">
+      <p class="kv-lede" data-kv-lam-title>Выберите ламеллу на модели.</p>
+      <p class="kv-body" data-kv-lam-text>Ламеллы 5 и 6 в продаже — 303 квартиры, от 30 до 111&nbsp;м².</p>
+      <div class="kv-lam-list" role="group" aria-label="Ламеллы">
         <button type="button" data-kv-lam="1">1</button><button type="button" data-kv-lam="2">2</button><button type="button" data-kv-lam="3">3</button><button type="button" data-kv-lam="4">4</button><button type="button" class="is-focus" data-kv-lam="5">5</button><button type="button" class="is-focus" data-kv-lam="6">6</button><button type="button" data-kv-lam="7">7</button><button type="button" data-kv-lam="8">8</button>
       </div>
       <a class="btn kv-cta" href="#stanovi" hidden></a>
     </div>
     <div class="kv-info" id="kv-info-dvoriste" role="tabpanel" aria-labelledby="kv-tab-dvoriste" data-info="dvoriste" hidden>
-      <p class="kv-lede">Внутренний двор — полуприватный, прежде всего для жителей.</p>
-      <p class="kv-body">Попасть в него можно через три пешеходных пассажа на уровне первого этажа — между секциями 1–2, 2–3 и 7–8.</p>
+      <p class="kv-lede">Внутренний двор без машин, открыт для прогулок и под видеонаблюдением.</p>
+      <p class="kv-body">Попасть в него можно через три пешеходных пассажа на уровне приземного этажа — между ламеллами 1–2, 2–3 и 7–8.</p>
     </div>
     <div class="kv-info" id="kv-info-prizemlje" role="tabpanel" aria-labelledby="kv-tab-prizemlje" data-info="prizemlje" hidden>
-      <p class="kv-lede">93 коммерческих помещения на первом этаже секций и в пристроенном анексе.</p>
+      <p class="kv-lede">93 коммерческих помещения на приземном этаже ламелл и в пристроенном анексе.</p>
       <p class="kv-body">Помещения для торговли и услуг выходят на окружающие улицы и во двор, не нарушая тишину внутренней пешеходной зоны.</p>
     </div>
+    <button type="button" class="kv-apt-cta kv-book-cta" data-kv-book="5"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span><b>Выбрать квартиру</b><small>Ламелла → этаж → планировка</small></span><i aria-hidden="true">→</i></button>
     <button type="button" class="kv-apt-cta" data-kv-apt><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b>Прогуляться по квартире</b><small>3D-тур · L5-5 · 49,37 м²</small></span><i aria-hidden="true">→</i></button>
   </div>
 
   <ul class="kv-stats" aria-label="Весь комплекс в цифрах">
-    <li><span class="kv-num">1&nbsp;291</span><span class="kv-lbl">квартира, 33–158&nbsp;м²</span></li>
+    <li><span class="kv-num">1&nbsp;291</span><span class="kv-lbl">квартира в комплексе</span></li>
     <li><span class="kv-num">93</span><span class="kv-lbl">коммерческих помещения</span></li>
     <li><span class="kv-num">1&nbsp;605</span><span class="kv-lbl">машино-мест</span></li>
     <li><span class="kv-num">40,4&nbsp;%</span><span class="kv-lbl">участка — свободные и зелёные площади</span></li>
   </ul>
-  <p class="caption kv-caption">Модель из FBX с частью исходных текстур; материалы и освещение адаптированы к браузеру, обозначения секций, двора и первого этажа приблизительные. Схема окружения ориентировочная. Спутниковый снимок: Esri, Maxar, Earthstar Geographics. Соседние здания: © участники OpenStreetMap, высота условная.</p>
+  <p class="caption kv-caption">Модель из FBX с частью исходных текстур; материалы и освещение адаптированы к браузеру, обозначения ламелл, двора и приземного этажа приблизительные. Схема окружения ориентировочная. Спутниковый снимок: Esri, Maxar, Earthstar Geographics. Соседние здания: © участники OpenStreetMap, высота условная.</p>
 </section>
 
-<!-- 3 · АРХИТЕКТУРА -->
-<section class="chapter ch-arch" id="arhitektura" aria-labelledby="arch-title" data-chapter>
-  <div class="arch-pin">
-    <div class="wrap arch-grid">
-      <div class="ruler" aria-hidden="true">
-        <div class="ruler-meter"><span class="ruler-val" data-final="36,5">36,5</span><span class="ruler-unit">м</span></div>
-        <div class="ruler-track"><div class="ruler-fill"></div>
-          <ol class="ruler-floors">
-            <li>ПС</li><li>9</li><li>8</li><li>7</li><li>6</li><li>5</li><li>4</li><li>3</li><li>2</li><li>1</li><li class="gf">П</li><li class="ug">−1</li><li class="ug">−2</li><li class="ug">−3</li><li class="ug">−4</li>
-          </ol>
-        </div>
+<!-- 2 · LOKACIJA — live map scroll story: Beograd → Altina → kvart -->
+<section class="chapter ch-lok light" id="lokacija" aria-labelledby="lok-title" data-chapter data-step="1">
+  <div class="lok-stage">
+    <div class="lok-map" role="region" aria-label="Карта локации"></div>
+    <div class="lok-offline"><p>Карта сейчас недоступна. Адрес комплекса: Ratarski put 18, Алтина, Земун.</p><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=44.85053,20.37300" target="_blank" rel="noopener">Открыть в Google Картах</a></div>
+    <button type="button" class="lok-reset" data-lok-reset>Вернуть вид</button>
+    <ol class="lok-prog" aria-hidden="true"><li></li><li></li></ol>
+  </div>
+  <div class="lok-steps">
+    <article class="lok-step" data-step="1">
+      <div class="lok-card">
+        <p class="eyebrow"><span class="num">02</span> Локация</p>
+        <h2 id="lok-title" class="h2 lok-h2">Алтина, Земун.<br>Город рядом</h2>
+        <h3 class="lok-h3">До города за 15 минут</h3>
+        <p class="body">Комплекс на краю района Алтина, у магистрали T6 и трассы Белград – Нови-Сад. Нажмите на точку, чтобы увидеть маршрут.</p>
+        <ul class="lok-dests"><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Центр Земуна</span><span class="lok-d-v"><b>≈ 7</b> мин · 3,9 км</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ушче · Нови-Белград</span><span class="lok-d-v"><b>≈ 11</b> мин · 9,4 км</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Аэропорт Никола Тесла</span><span class="lok-d-v"><b>≈ 12</b> мин · 11,4 км</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Площадь Республики</span><span class="lok-d-v"><b>≈ 15</b> мин · 11,8 км</span></button></li><li class="lok-d-far"><span class="lok-d-n">Нови-Сад</span><span class="lok-d-v">≈ 1 ч · 78 км по трассе</span></li></ul>
+        <p class="lok-note">На машине без пробок — оценка по маршрутам OpenStreetMap. В час пик дольше; точные данные подтверждает отдел продаж.</p>
       </div>
-      <div class="arch-text">
-        <p class="eyebrow"><span class="num">02</span> Архитектура</p>
-        <h2 id="arch-title" class="h2">П + 9 + ПС</h2>
-        <p class="lede">Первый этаж, девять этажей и отступающий верхний этаж. Под зданием — четыре подземных уровня.</p>
-        <dl class="specs">
-          <div><dt>Высота венца</dt><dd><span class="approx">≈</span> 31 м</dd></div>
-          <div><dt>Максимальная высота</dt><dd>36,5 м</dd></div>
-          <div><dt>Типовой этаж, от пола до пола</dt><dd>2,90 м</dd></div>
-        </dl>
-        <p class="body">Чистая форма без свесов, плоские кровли. Фасады — декоративная штукатурка нескольких оттенков, чёрный металл и стекло; лоджии врезаны в фасад и венцы. Торцы секций решены как полноценный фасад, с проёмами.</p>
+    </article>
+    <article class="lok-step" data-step="2">
+      <div class="lok-card">
+        <h3 class="lok-h3">Что вокруг дома</h3>
+        <p class="body">Алтина — район преимущественно частных домов, который быстро застраивается. Комплекс на его краю: с запада улица Ратарски-пут (S133), с севера S126 и трасса, с востока магистраль T6. Рядом — Региональный почтовый центр Почты Сербии.</p>
+        <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Магазины</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Школы и сады</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Здоровье</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Транспорт</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Спорт и парки</button></div>
+        <p class="lok-note lok-iso-n"><i></i>Круги — 5, 10 и 15 минут пешком, по прямой.</p>
+        <div class="lok-when" role="group" aria-label="Показ комплекса"><button type="button" data-lok-when="now" aria-pressed="false">Сейчас</button><button type="button" data-lok-when="built" aria-pressed="true">После завершения</button></div>
+        <p class="lok-note">Объекты на карте взяты из OpenStreetMap и могут быть неполными.</p>
       </div>
-      <div class="arch-media">
-        <figure class="mask mask-arch">
-          <picture><source type="image/avif" srcset="img/erker-560.avif"><img src="img/erker-560.webp" width="560" height="1270" loading="lazy" alt="Фрагмент визуализации: стеклянные эркеры с лоджиями, в стекле отражается закат"></picture>
-          <figcaption class="caption">Стеклянные эркеры · фрагмент визуализации</figcaption>
-        </figure>
-        <figure class="mask mask-round">
-          <picture><source type="image/avif" srcset="img/roof-1200.avif"><img src="img/roof-1200.webp" width="1200" height="580" loading="lazy" alt="Фрагмент визуализации: отступающий верхний этаж и плоская кровля с озеленением"></picture>
-          <figcaption class="caption">Кровля с озеленением · фрагмент визуализации</figcaption>
-        </figure>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
+
+
 
 <!-- 4 · ПЕРВЫЙ ЭТАЖ -->
-<section class="chapter ch-ground" id="partner" aria-labelledby="ground-title" data-chapter>
-  <div class="ground-stage">
-    <picture class="ground-pic ground-dusk">
-      <source type="image/avif" srcset="img/dusk-1200.avif 1200w, img/dusk-2000.avif 2000w" sizes="100vw">
-      <img src="img/dusk-2000.webp" srcset="img/dusk-1200.webp 1200w, img/dusk-2000.webp 2000w" sizes="100vw" width="2000" height="1120" loading="lazy" alt="Визуализация здания вечером: подсвеченный первый этаж с ресторанами и кафе">
-    </picture>
-    <picture class="ground-pic ground-day">
-      <source type="image/avif" srcset="img/day-1000.avif 1000w, img/day-1673.avif 1673w" sizes="100vw">
-      <img src="img/day-1673.webp" srcset="img/day-1000.webp 1000w, img/day-1673.webp 1673w" sizes="100vw" width="1673" height="940" loading="lazy" alt="Дневная визуализация здания: террасы кафе с зонтами на первом этаже, пешеходы на тротуаре">
-    </picture>
-    <div class="ground-shade" aria-hidden="true"></div>
+<section class="chapter ch-dv" id="dvoriste" aria-labelledby="dv-title" data-chapter>
+  <div class="dv-pin">
+    <div class="dv-media"><img class="dv-img is-on" src="img/dvoriste/dv-1.webp?v=2" srcset="img/dvoriste/dv-1-m.webp?v=2 960w, img/dvoriste/dv-1.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Вход во двор через пешеходный пассаж" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-2.webp?v=2" srcset="img/dvoriste/dv-2-m.webp?v=2 960w, img/dvoriste/dv-2.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Сад с деревьями и скамейками" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-3.webp?v=2" srcset="img/dvoriste/dv-3-m.webp?v=2 960w, img/dvoriste/dv-3.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Детская площадка в центре двора" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-4.webp?v=2" srcset="img/dvoriste/dv-4-m.webp?v=2 960w, img/dvoriste/dv-4.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Двор вечером" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-5.webp?v=2" srcset="img/dvoriste/dv-5-m.webp?v=2 960w, img/dvoriste/dv-5.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Двор сверху" loading="lazy" decoding="async"><span class="ill-tag dv-tag">Иллюстрация</span></div>
+    <div class="dv-shade" aria-hidden="true"></div>
+    <div class="dv-head"><p class="eyebrow"><span class="num">03</span> Двор</p><h2 id="dv-title" class="dv-title">Двор, в котором хочется остаться</h2></div>
+    <div class="dv-card"><div class="dv-step is-on" data-i="0"><p class="dv-k"><span>01</span> Вход</p><h3>Три прохода — и вы во дворе</h3><p class="dv-p">Со всех сторон квартала во двор ведут пешеходные пассажи. Машин внутри нет: въезды в подземный паркинг — снаружи.</p><p class="dv-stat"><b>3</b><span>пешеходных прохода во двор</span></p></div><div class="dv-step" data-i="1"><p class="dv-k"><span>02</span> Сад</p><h3>Сад вместо парковки</h3><p class="dv-p">Деревья, газоны и цветники там, где в обычных дворах стоят машины. Дорожки связывают все подъезды.</p><p class="dv-stat"><b>40,4 %</b><span>участка — свободные и зелёные площади</span></p></div><div class="dv-step" data-i="2"><p class="dv-k"><span>03</span> Площадка</p><h3>Детская площадка под окнами</h3><p class="dv-p">Площадка в центре двора хорошо видна из квартир. Мягкое покрытие, горка, качели и песочница.</p></div><div class="dv-step" data-i="3"><p class="dv-k"><span>04</span> Вечер</p><h3>Вечером — свет и тишина</h3><p class="dv-p">Фонари вдоль дорожек, скамейки под деревьями. Двор открыт для прогулок, за порядком следят камеры видеонаблюдения.</p></div><div class="dv-step" data-i="4"><p class="dv-k"><span>05</span> Сверху</p><h3>Весь двор целиком</h3><p class="dv-p">Восемь ламелл замыкают двор по периметру, поэтому внутри тише, чем на улице. В ламелле 8 предусмотрено помещение под детское учреждение с отдельным двором.</p><p class="dv-stat"><b>1 293 м²</b><span>двор помещения под детское учреждение</span></p><a class="dv-cta" href="#stanovi">Выбрать квартиру <span aria-hidden="true">→</span></a></div></div>
+    <ol class="dv-prog" aria-hidden="true"><li class="is-on"><span>Вход</span></li><li><span>Сад</span></li><li><span>Площадка</span></li><li><span>Вечер</span></li><li><span>Сверху</span></li></ol>
   </div>
-  <div class="wrap ground-copy">
-    <p class="eyebrow"><span class="num">03</span> Первый этаж</p>
-    <h2 id="ground-title" class="h2"><span data-count="93">93</span> коммерческих помещения</h2>
-    <p class="lede">Помещения для торговли и услуг выходят на окружающие улицы и во двор, не нарушая тишину внутренней пешеходной зоны. На визуализации — рестораны и кафе.</p>
-    <div class="toggle" role="group" aria-label="Время суток на визуализации">
-      <button type="button" class="tgl is-on" data-time="dusk" aria-pressed="true">Вечер</button>
-      <button type="button" class="tgl" data-time="day" aria-pressed="false">День</button>
-    </div>
-    <p class="caption">Визуализации предварительные; вечерняя и дневная версии отличаются ракурсом.</p>
-  </div>
+  <p class="caption dv-note wrap">Иллюстрации двора предварительные и могут отличаться от проекта. Благоустройство — по ситуационному плану проекта (PGD).</p>
 </section>
 
-<!-- 5 · ДВОР -->
-<section class="chapter ch-court" id="dvor" aria-labelledby="court-title" data-chapter>
+
+
+<!-- 7 · ПОДБОР КВАРТИР — каталог: те же данные и карточка, что в 3D-бронировании -->
+<section class="chapter ch-km" id="lokali" aria-labelledby="km-title" data-chapter>
+  <div class="kh">
+    <div class="kh-stage"><span class="ill-tag kh-tag">Иллюстрация</span><picture><source media="(max-width: 760px)" srcset="img/lokali/lk-aerial-m.webp?v=2"><img class="kh-img" src="img/lokali/lk-aerial.webp?v=2" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>
+    <div class="kh-shade" aria-hidden="true"></div>
+    <div class="kh-pins"><button type="button" class="kh-pin" data-k="1" style="left:94.69%;top:39.54%" aria-label="Ламелла 1: 10 помещений"><b>L1</b><span>10</span><em class="kh-tip"><strong>Ламелла 1</strong><i>10 помещений</i>Вдоль улицы S126.</em></button><button type="button" class="kh-pin" data-k="2" style="left:70.63%;top:40.13%" aria-label="Ламелла 2: 14 помещений"><b>L2</b><span>14</span><em class="kh-tip"><strong>Ламелла 2</strong><i>14 помещений</i>Вдоль улицы S126.</em></button><button type="button" class="kh-pin" data-k="3" style="left:45.97%;top:40.90%" aria-label="Ламелла 3: 12 помещений"><b>L3</b><span>12</span><em class="kh-tip"><strong>Ламелла 3</strong><i>12 помещений</i>Вдоль улицы S126. Часть помещений двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="4" style="left:27.56%;top:39.35%" aria-label="Ламелла 4: 7 помещений"><b>L4</b><span>7</span><em class="kh-tip"><strong>Ламелла 4</strong><i>7 помещений</i>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="5" style="left:31.96%;top:21.62%" aria-label="Ламелла 5: 5 помещений"><b>L5</b><span>5</span><em class="kh-tip"><strong>Ламелла 5</strong><i>5 помещений</i>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="6" style="left:48.54%;top:19.53%" aria-label="Ламелла 6: 12 помещений"><b>L6</b><span>12</span><em class="kh-tip"><strong>Ламелла 6</strong><i>12 помещений</i>Вдоль внутренней улицы квартала.</em></button><button type="button" class="kh-pin" data-k="7" style="left:69.79%;top:19.40%" aria-label="Ламелла 7: 15 помещений"><b>L7</b><span>15</span><em class="kh-tip"><strong>Ламелла 7</strong><i>15 помещений</i>Вдоль внутренней улицы квартала.</em></button><button type="button" class="kh-pin is-none" data-k="8" style="left:85.38%;top:23.84%" aria-label="Ламелла 8: детское учреждение"><b>L8</b><span>—</span><em class="kh-tip"><strong>Ламелла 8</strong><i>детское учреждение</i>Коммерческих помещений нет: на первом этаже — помещение под детское учреждение.</em></button><button type="button" class="kh-pin" data-k="a" style="left:47.00%;top:30.00%" aria-label="Анекс во дворе: 18 помещений"><b>A</b><span>18</span><em class="kh-tip"><strong>Анекс во дворе</strong><i>18 помещений</i>Отдельное здание во дворе, за ламеллой 3. Двухуровневые помещения со складом в подвале; самое большое — на двух этажах.</em></button></div></div>
+    <div class="kh-head"><p class="eyebrow"><span class="num">04</span> Коммерция</p><h2 id="km-title" class="kh-title">93 помещения на первом этаже</h2><p class="kh-lede">В продаже. Витрины выходят на улицы вокруг квартала и во двор, над ними — 1 291 квартира.</p></div>
+    <ul class="kh-chips"><li>Потолки от 3,5 м</li><li>Двухуровневые помещения со складом</li><li>Витрины на улицу и во двор</li></ul>
+    <ul class="kh-list"><li><b>L1</b><div><strong>Ламелла 1</strong> · <i>10 помещений</i><span>Вдоль улицы S126.</span></div></li><li><b>L2</b><div><strong>Ламелла 2</strong> · <i>14 помещений</i><span>Вдоль улицы S126.</span></div></li><li><b>L3</b><div><strong>Ламелла 3</strong> · <i>12 помещений</i><span>Вдоль улицы S126. Часть помещений двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L4</b><div><strong>Ламелла 4</strong> · <i>7 помещений</i><span>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L5</b><div><strong>Ламелла 5</strong> · <i>5 помещений</i><span>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L6</b><div><strong>Ламелла 6</strong> · <i>12 помещений</i><span>Вдоль внутренней улицы квартала.</span></div></li><li><b>L7</b><div><strong>Ламелла 7</strong> · <i>15 помещений</i><span>Вдоль внутренней улицы квартала.</span></div></li><li><b>A</b><div><strong>Анекс во дворе</strong> · <i>18 помещений</i><span>Отдельное здание во дворе, за ламеллой 3. Двухуровневые помещения со складом в подвале; самое большое — на двух этажах.</span></div></li><li><b>L8</b><div><strong>Ламелла 8</strong> · <i>детское учреждение</i><span>Коммерческих помещений нет: на первом этаже — помещение под детское учреждение.</span></div></li></ul>
+    <p class="kh-hint">Наведите на здание</p>
+  </div>
   <div class="wrap">
-    <div class="court-head">
-      <p class="eyebrow"><span class="num">04</span> Двор</p>
-      <h2 id="court-title" class="h2 reveal-words">Двор внутри квартала — для прогулок и отдыха</h2>
-    </div>
-    <figure class="court-hero clip-reveal">
-      <picture><source type="image/avif" srcset="img/courtyard-900.avif 900w, img/courtyard-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 90vw"><img src="img/courtyard-1600.webp" srcset="img/courtyard-900.webp 900w, img/courtyard-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 90vw" width="1600" height="895" loading="lazy" alt="Иллюстрация: внутренний двор в сумерках — мощёные дорожки, газоны, деревья, чёрные кашпо и деревянные скамейки"></picture>
-      <figcaption class="caption tag">Иллюстрация</figcaption>
-    </figure>
-    <div class="court-grid">
-      <div class="court-text">
-        <p class="lede">Мощёные площадки у входов в секции соединены пологими пешеходными дорожками. Между секциями — зелёные зоны с разной степенью приватности.</p>
-        <p class="body">В мощении — кирпич и каменные плиты, в благоустройстве — чёрные металлические кашпо и деревянные скамейки. Свободные и зелёные площади занимают 40,4 % участка.</p>
+    <div class="kf">
+      <div class="kf-side">
+        <p class="eyebrow">Что здесь может быть</p><h3 class="kf-h">Одна витрина — шесть сценариев</h3><p class="kf-lede">Помещения со свободной планировкой: формат выбирает владелец. Несколько идей, которые работают в большом жилом квартале.</p>
+        <div class="kf-tabs" role="tablist"><button type="button" role="tab" class="kf-tab kf-empty is-on" data-i="0" aria-selected="true">Без отделки</button><button type="button" role="tab" class="kf-tab" data-i="1" aria-selected="false">Кофейня</button><button type="button" role="tab" class="kf-tab" data-i="2" aria-selected="false">Пекарня</button><button type="button" role="tab" class="kf-tab" data-i="3" aria-selected="false">Аптека</button><button type="button" role="tab" class="kf-tab" data-i="4" aria-selected="false">Салон красоты</button><button type="button" role="tab" class="kf-tab" data-i="5" aria-selected="false">Магазин у дома</button><button type="button" role="tab" class="kf-tab" data-i="6" aria-selected="false">Офис или кабинет</button></div>
+        <div class="kf-texts" aria-live="polite"><div class="kf-txt is-on" data-i="0"><h4>Без отделки</h4><p>Помещение под ваш формат: потолки от 3,5 м и витрины на улицу. Переключайте сценарии, чтобы увидеть, каким оно может стать.</p></div><div class="kf-txt" data-i="1"><h4>Кофейня</h4><p>Утренний кофе по дороге из дома: над витринами 1 291 квартира, на широком тротуаре помещается летняя терраса.</p></div><div class="kf-txt" data-i="2"><h4>Пекарня</h4><p>Ежедневная покупка: свежий хлеб и выпечка для жителей квартала и соседних улиц.</p></div><div class="kf-txt" data-i="3"><h4>Аптека</h4><p>Базовый сервис большого жилого квартала, который нужен с первых месяцев заселения.</p></div><div class="kf-txt" data-i="4"><h4>Салон красоты</h4><p>Услуга, к которой ходят пешком от дома. Тихие помещения вдоль внутренней улицы — для записи по времени.</p></div><div class="kf-txt" data-i="5"><h4>Магазин у дома</h4><p>Продукты на каждый день. В L4, L5 и анексе помещения двухуровневые: торговый зал наверху, склад в подвале.</p></div><div class="kf-txt" data-i="6"><h4>Офис или кабинет</h4><p>Потолки от 3,5 м и витринное остекление — для офиса, медицинского кабинета или шоурума.</p></div></div>
       </div>
-      <figure class="court-side clip-reveal">
-        <picture><source type="image/avif" srcset="img/passage-900.avif 900w, img/passage-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 45vw"><img src="img/passage-900.webp" srcset="img/passage-900.webp 900w, img/passage-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 45vw" width="1600" height="895" loading="lazy" alt="Иллюстрация: пешеходный пассаж на первом этаже ведёт с улицы во двор"></picture>
-        <figcaption class="caption tag">Иллюстрация · пассаж во двор</figcaption>
-      </figure>
+      <div class="kf-media"><img class="kf-img is-on" src="img/lokali/f/empty.webp?v=1" srcset="img/lokali/f/empty-m.webp?v=1 960w, img/lokali/f/empty.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Без отделки" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/cafe.webp?v=1" srcset="img/lokali/f/cafe-m.webp?v=1 960w, img/lokali/f/cafe.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Кофейня" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/bakery.webp?v=1" srcset="img/lokali/f/bakery-m.webp?v=1 960w, img/lokali/f/bakery.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Пекарня" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/pharmacy.webp?v=1" srcset="img/lokali/f/pharmacy-m.webp?v=1 960w, img/lokali/f/pharmacy.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Аптека" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/salon.webp?v=1" srcset="img/lokali/f/salon-m.webp?v=1 960w, img/lokali/f/salon.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Салон красоты" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/market.webp?v=1" srcset="img/lokali/f/market-m.webp?v=1 960w, img/lokali/f/market.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Магазин у дома" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/office.webp?v=1" srcset="img/lokali/f/office-m.webp?v=1 960w, img/lokali/f/office.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Офис или кабинет" loading="lazy" decoding="async"><span class="ill-tag">Иллюстрация</span></div>
     </div>
-    <div class="court-grid court-grid-b">
-      <figure class="court-side clip-reveal">
-        <picture><source type="image/avif" srcset="img/loggia-900.avif 900w, img/loggia-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 45vw"><img src="img/loggia-900.webp" srcset="img/loggia-900.webp 900w, img/loggia-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 45vw" width="1600" height="895" loading="lazy" alt="Иллюстрация: вид с лоджии на закат"></picture>
-        <figcaption class="caption tag">Иллюстрация · вид с лоджии</figcaption>
-      </figure>
-      <div class="court-text">
-        <p class="lede">Дневные зоны квартир выходят на лоджии или террасы.</p>
-        <p class="body">Вид из конкретной квартиры зависит от секции и этажа — уточняется.</p>
-      </div>
+    <p class="caption kf-note">Иллюстрации-сценарии: помещения продаются без арендаторов, формат выбирает владелец.</p>
+    <div class="ka">
+      <p class="eyebrow">Аудитория у двери</p>
+      <dl class="ka-nums"><div><dt>1 291</dt><dd>квартира над витринами и вокруг двора</dd></div><div><dt>1 605</dt><dd>машино-мест в подземном паркинге</dd></div><div><dt>T6</dt><dd>магистраль вдоль ламелл 4 и 5</dd></div><div><dt>от 3,5 м</dt><dd>высота потолков в помещениях</dd></div></dl>
+      <button type="button" class="km-cta" data-km-req data-kind="Запрос по помещению" data-id="Коммерческое помещение" data-done="Заявка по коммерческому помещению принята">Получить планировки и цены помещений <span aria-hidden="true">→</span></button>
     </div>
+    <p class="caption km-note">Количество помещений, высота потолков и расположение — по проекту (PGD). Площади и цены отдельных помещений — по запросу в отделе продаж.</p>
   </div>
 </section>
-
-<!-- 7 · ПОДБОР КВАРТИР — секции 5 и 6, до 40 м² -->
 <section class="chapter ch-cat light" id="stanovi" aria-labelledby="cat-title" data-chapter>
   <div class="wrap">
-    <div class="cat-head">
+    <div class="cat-head kat-head">
       <div class="cat-intro">
         <p class="eyebrow"><span class="num">05</span> Подбор квартир</p>
-        <h2 id="cat-title" class="h2">Квартиры до 40&nbsp;м² в секциях 5 и 6</h2>
-        <p class="lede">В фокусе продаж — секции 5 и 6. Мы отобрали 18 квартир до 40&nbsp;м² с 1-го по 10-й этаж; для каждой доступен исходный лист с планировкой.</p>
+        <h2 id="cat-title" class="h2">Выберите свою квартиру</h2>
+        <p class="lede">Все квартиры в ламеллах 5 и 6 — от студий до четырёхкомнатных. Фильтруйте по планировке, площади, этажу и сторонам света или смотрите шахматку всей ламеллы.</p>
       </div>
-      <img class="cat-logo" src="img/bdp-logo.webp" width="524" height="254" alt="Blue Danube Promenade" loading="lazy" decoding="async">
     </div>
-
-    <div class="finder" id="finder">
-      <div class="finder-tabs" role="tablist" aria-label="Секция">
-        <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="cat-panel" data-lam="all">Все <span class="cnt" data-cnt="all">18</span></button>
-        <button type="button" role="tab" id="tab-5" aria-selected="false" aria-controls="cat-panel" data-lam="5" tabindex="-1">Секция 5 <span class="cnt" data-cnt="5">9</span></button>
-        <button type="button" role="tab" id="tab-6" aria-selected="false" aria-controls="cat-panel" data-lam="6" tabindex="-1">Секция 6 <span class="cnt" data-cnt="6">9</span></button>
-      </div>
-
-      <div class="finder-bar">
-        <fieldset class="ff ff-floor">
-          <legend class="ff-label">Этаж</legend>
-          <div class="ori-chips floor-chips">
-            <label><input type="radio" name="floor" value="all" checked><span>Все</span></label>
-            <label><input type="radio" name="floor" value="1" aria-label="1-й этаж"><span>1</span></label>
-            <label><input type="radio" name="floor" value="2" aria-label="2-й этаж"><span>2</span></label>
-            <label><input type="radio" name="floor" value="3" aria-label="3-й этаж"><span>3</span></label>
-            <label><input type="radio" name="floor" value="4" aria-label="4-й этаж"><span>4</span></label>
-            <label><input type="radio" name="floor" value="5" aria-label="5-й этаж"><span>5</span></label>
-            <label><input type="radio" name="floor" value="6" aria-label="6-й этаж"><span>6</span></label>
-            <label><input type="radio" name="floor" value="7" aria-label="7-й этаж"><span>7</span></label>
-            <label><input type="radio" name="floor" value="8" aria-label="8-й этаж"><span>8</span></label>
-            <label><input type="radio" name="floor" value="9" aria-label="9-й этаж"><span>9</span></label>
-            <label><input type="radio" name="floor" value="10" aria-label="10-й этаж"><span>10</span></label>
-          </div>
-        </fieldset>
-        <div class="ff ff-area">
-          <label class="ff-label" for="f-area">Площадь до <output id="area-out" for="f-area">40</output>&nbsp;м²</label>
-          <input type="range" id="f-area" min="30" max="40" step="0.1" value="40" aria-valuetext="до 40 м²">
-          <span class="ff-scale" aria-hidden="true"><span>30</span><span>40 м²</span></span>
-        </div>
-        <fieldset class="ff ff-ori">
-          <legend class="ff-label">Ориентация окон</legend>
-          <div class="ori-chips">
-            <label><input type="radio" name="ori" value="all" checked><span>Все</span></label>
-            <label><input type="radio" name="ori" value="jugoistok"><span>Юго-восток</span></label>
-            <label><input type="radio" name="ori" value="severoistok"><span>Северо-восток</span></label>
-          </div>
-        </fieldset>
-        <div class="ff ff-sort">
-          <label class="ff-label" for="f-sort">Сортировка</label>
-          <select id="f-sort">
-            <option value="floor">Этаж: по возрастанию</option>
-            <option value="area-asc">Площадь: по возрастанию</option>
-            <option value="area-desc">Площадь: по убыванию</option>
-            <option value="id">Номер квартиры</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="finder-status">
-        <p class="cat-count" id="cat-count" aria-live="polite" aria-atomic="true">18 квартир</p>
-        <button type="button" class="link-btn" id="cat-reset" hidden>Сбросить фильтры</button>
-      </div>
-
-      <div id="cat-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="-1">
-        <ul class="cat-grid" id="cat-grid"></ul>
-        <div class="cat-empty" id="cat-empty" hidden>
-          <p class="h3">По выбранным фильтрам квартир нет</p>
-          <p class="body">Измените секцию, этаж, площадь или ориентацию — или сбросьте все фильтры.</p>
-          <button type="button" class="btn btn-ink" id="cat-empty-reset">Сбросить фильтры</button>
-        </div>
-      </div>
-
-      <dl class="tbd tbd-cat">
-        <div><dt>Цены</dt><dd>уточняются</dd></div>
-        <div><dt>Статус квартир</dt><dd>будет опубликован позже</dd></div>
-        <div><dt>Сроки</dt><dd>уточняются</dd></div>
-      </dl>
-      <p class="caption cat-note">Показаны квартиры до 40&nbsp;м² в секциях 5 и 6 (секция 5: 1–9-й этажи, секция 6: 2–10-й этажи). Этаж, площади и ориентация взяты с исходных листов; фрагменты планировок вырезаны из тех же листов, без изменения чертежа.</p>
+    <div class="kat">
+      <div class="kat-controls"></div>
+      <div class="kat-results"><p class="kat-loading">Загружаем квартиры…</p></div>
+      <p class="caption kat-note">Этажи — по сербской нумерации: P — приземный этаж на уровне улицы, 1-й этаж — над ним, Ps — отступающий этаж. Площади, планировки и ориентация взяты из проекта (PGD). Цены и статусы — по запросу в отделе продаж.</p>
     </div>
+  </div>
+</section>
+
+<!-- 6 · ИНТЕРЬЕРЫ — галерея-настроение (стоковые иллюстрации, не реальные квартиры) -->
+<section class="chapter ch-gal" id="enterijer" aria-labelledby="gal-title" data-chapter>
+  <div class="gx-pin">
+    <div class="gx-track" aria-label="Галерея интерьеров">
+      <div class="gx-intro">
+        <p class="eyebrow"><span class="num">06</span> Интерьеры</p>
+        <h2 id="gal-title" class="gx-title">Дом, из которого не хочется уходить</h2>
+        <p class="gx-lede">Идеи для интерьера: какой может стать квартира, если обставить её на свой вкус, — от гостиной до ванной.</p>
+        <p class="gx-hint">Листайте <span aria-hidden="true">→</span></p>
+      </div>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="0" aria-label="Открыть фото: Гостиная"><img src="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Гостиная" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">01</span><span class="gx-h">Гостиная</span><span class="gx-p">Пространство для встреч, залитое дневным светом.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="1" aria-label="Открыть фото: Вечер дома"><img src="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Вечер дома" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">02</span><span class="gx-h">Вечер дома</span><span class="gx-p">Тёплый свет, открытая кухня и спокойный вечер.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="2" aria-label="Открыть фото: Кухня с островом"><img src="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Кухня с островом" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">03</span><span class="gx-h">Кухня с островом</span><span class="gx-p">Мрамор, тёплый свет и место для утреннего кофе.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="3" aria-label="Открыть фото: Детали"><img src="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Детали" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">04</span><span class="gx-h">Детали</span><span class="gx-p">Свет и материалы, которые делают разницу.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="4" aria-label="Открыть фото: Столовая"><img src="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Столовая" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">05</span><span class="gx-h">Столовая</span><span class="gx-p">Стол для всех близких.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="5" aria-label="Открыть фото: Спальня"><img src="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Спальня" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">06</span><span class="gx-h">Спальня</span><span class="gx-p">Ткани, тишина и мягкий свет.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="6" aria-label="Открыть фото: Комфорт отеля"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Комфорт отеля" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">07</span><span class="gx-h">Комфорт отеля</span><span class="gx-p">Каждое утро как в отпуске.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="7" aria-label="Открыть фото: Ванная"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Ванная" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">08</span><span class="gx-h">Ванная</span><span class="gx-p">Ванна как личный спа.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="8" aria-label="Открыть фото: Мрамор и золото"><img src="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Мрамор и золото" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Иллюстрация</span></button>
+        <figcaption><span class="gx-n">09</span><span class="gx-h">Мрамор и золото</span><span class="gx-p">Две раковины и детали как в бутик-отеле.</span></figcaption>
+      </figure>
+      <div class="gx-end">
+        <p class="gx-end-h">Найдите квартиру для такой жизни</p>
+        <p class="gx-end-p">Планировка, этаж и стороны света — в каталоге и 3D-модели.</p>
+        <a class="gx-btn" href="#stanovi">Выбрать квартиру <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <p class="gx-note">Иллюстрации интерьеров из открытых источников (Unsplash), не фотографии квартир Blue Danube Promenade. Фото: Xie Yujie Nick, Christian, Aalo Lens, Kam Idris, Le Quan, mark champs, Jared Rice, Christian Mackie.</p>
+      </div>
+    </div>
+    <div class="gx-ui" aria-hidden="true"><span class="gx-count"><b>01</b> / 09</span><span class="gx-bar"><i></i></span></div>
+  </div>
+  <div class="gal-box" hidden role="dialog" aria-modal="true" aria-label="Галерея интерьеров">
+    <img class="gal-box-img" alt="">
+    <p class="gal-box-cap"></p>
+    <button type="button" class="gal-box-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="gal-box-nav" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="gal-box-nav" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -380,8 +476,8 @@
 <section class="chapter ch-form" id="zayavka" aria-labelledby="form-title" data-chapter>
   <div class="wrap grid-2 form-grid">
     <div class="col-text">
-      <p class="eyebrow"><span class="num">06</span> Заявка</p>
-      <h2 id="form-title" class="h2">Получить презентацию</h2>
+      <p class="eyebrow"><span class="num">07</span> Заявка</p>
+      <h2 id="form-title" class="h2">Запросить предложение</h2>
       <p class="lede">Оставьте контакты — пришлём материалы о проекте, как только они будут готовы, и ответим на вопросы.</p>
     </div>
     <div class="form-box">
@@ -404,10 +500,14 @@
           <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+381 …" required aria-describedby="e-phone">
           <p class="err" id="e-phone" role="alert"></p>
         </div>
+        <div class="field">
+          <label for="f-email">E-mail <span class="opt">· необязательно</span></label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.com" aria-describedby="e-email">
+          <p class="err" id="e-email" role="alert"></p>
+        </div>
         <fieldset class="field chips">
-          <legend>Удобный мессенджер</legend>
-          <label><input type="radio" name="messenger" value="telegram" checked><span>Telegram</span></label>
-          <label><input type="radio" name="messenger" value="whatsapp"><span>WhatsApp</span></label>
+          <legend>Удобный способ связи</legend>
+          <label><input type="radio" name="messenger" value="whatsapp" checked><span>WhatsApp</span></label>
           <label><input type="radio" name="messenger" value="viber"><span>Viber</span></label>
           <label><input type="radio" name="messenger" value="call"><span>Звонок</span></label>
         </fieldset>
@@ -427,66 +527,36 @@
   </div>
 </section>
 </main>
-
-<dialog class="plan-dlg" id="plan-dlg" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
-  <div class="dlg-shell">
-    <div class="dlg-stage">
-      <div class="dlg-viewer" id="dlg-viewer" data-lenis-prevent tabindex="0" role="region" aria-label="Исходный лист; клавиши + и − меняют масштаб, стрелки сдвигают изображение">
-        <img id="dlg-img" alt="" draggable="false" decoding="async">
-        <p class="dlg-loading" id="dlg-loading">Загружаем исходный лист…</p>
-      </div>
-      <div class="dlg-zoombar"><div class="dlg-zoom" role="group" aria-label="Масштаб">
-        <button type="button" class="zbtn" id="z-out" aria-label="Уменьшить">−</button>
-        <output class="zval" id="z-val" aria-live="polite">По ширине</output>
-        <button type="button" class="zbtn" id="z-in" aria-label="Увеличить">+</button>
-        <button type="button" class="zbtn zfit" id="z-fit">По ширине</button>
-      </div></div>
+<footer class="site-footer ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="ft-logo" href="#intro" lang="en"><img src="img/brand/logo-bd-ink.webp" width="185" height="104" alt="Blue Danube Promenade" loading="lazy"></a>
+      <nav class="ft-nav" aria-label="Навигация в подвале"><a href="#kvart">Квартал</a><a href="#lokacija">Локация</a><a href="#dvoriste">Двор</a><a href="#lokali">Коммерция</a><a href="#stanovi">Квартиры</a><a href="#enterijer">Интерьеры</a></nav>
+      <a class="ft-cta" href="#zayavka">Получить предложение <span aria-hidden="true">→</span></a>
     </div>
-    <aside class="dlg-side">
-      <img class="dlg-logo" src="img/bdp-logo.webp" width="524" height="254" alt="Blue Danube Promenade" decoding="async">
-      <p class="eyebrow" id="dlg-kicker">Секция 5 · 1-й этаж</p>
-      <h2 class="dlg-title" id="dlg-title" tabindex="-1">Квартира L5-10</h2>
-      <dl class="dlg-dl">
-        <div><dt>Общая площадь</dt><dd id="dlg-area"></dd></div>
-        <div><dt>Ориентация окон</dt><dd id="dlg-ori"></dd></div>
-        <div><dt>Этаж</dt><dd id="dlg-floor"></dd></div>
-      </dl>
-      <p class="caption" id="dlg-desc">Показан исходный лист без изменений (на сербском). Перетаскивайте или прокручивайте изображение, двойной клик — увеличение.</p>
-      <div class="dlg-actions">
-        <button type="button" class="btn btn-cta" id="dlg-cta">Запросить информацию</button>
-        <a class="btn btn-line" id="dlg-dl" href="#" download>Скачать оригинал PNG <span class="dl-size" id="dlg-size"></span></a>
-      </div>
-      <div class="dlg-nav">
-        <button type="button" class="link-btn" id="dlg-prev">← Предыдущая</button>
-        <span class="dlg-pos" id="dlg-pos" aria-live="polite"></span>
-        <button type="button" class="link-btn" id="dlg-next">Следующая →</button>
-      </div>
-    </aside>
-    <button type="button" class="dlg-close" id="dlg-close" aria-label="Закрыть планировку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-</dialog>
-
-<footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <p class="foot-mark" lang="en"><img class="foot-logo" src="img/brand/logo-bd-ink.webp" width="185" height="104" alt="Blue Danube Promenade" loading="lazy"></p>
-      <p class="foot-note">Название в проектной документации (PGD): Лакат кривина</p>
-    </div>
-    <dl class="foot-dl">
+    <dl class="ft-dl">
       <div><dt>Инвестор</dt><dd>LOND BUILDING COMPANY d.o.o., Белград, Земун</dd></div>
-      <div><dt>Проектировщик</dt><dd>БК ТЕСЛА д.о.о.</dd></div>
+      <div><dt>Проектировщик</dt><dd>BK TESLA d.o.o.</dd></div>
+      <div><dt>Название в PGD</dt><dd>Lakat krivina</dd></div>
     </dl>
-    <p class="caption foot-legal">Данные — по проекту архитектуры для получения разрешения на строительство (PGD) и могут уточняться. Визуализации предварительные, иллюстрации условные. Не является публичной офертой. Черновик лендинга.</p>
+    <div class="ft-bot">
+      <p class="ft-legal">Данные — по проекту архитектуры для получения разрешения на строительство (PGD) и могут уточняться. Визуализации предварительные, фотографии интерьеров — иллюстрации. Не является публичной офертой.</p>
+      <p class="ft-copy">© 2026 Blue Danube Promenade · <a href="#intro">Наверх ↑</a></p>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="data/stanovi.js" defer></script>
-<script src="app.js?v=kv1" defer></script>
-<script src="js/intro.js?v=20261117-full" defer></script>
+<script src="app.js?v=kv20" defer></script>
+<script src="js/dvoriste.js?v=d3" defer></script>
+<script src="js/komerc.js?v=k2" defer></script>
+<script src="js/galerija.js?v=g5" defer></script>
+<script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/kvart.js?v=kv11"></script>
+<script type="module" src="js/kvart.js?v=kv47"></script>
+<script>import('./js/katalog.js?v=k4').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l21').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>

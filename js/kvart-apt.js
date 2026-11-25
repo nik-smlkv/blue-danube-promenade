@@ -1,26 +1,29 @@
-/* Blue Danube Promenade — apartment tour (L5-5) inside the «Kvart» scene.
+/* Blue Danube Promenade — apartment tour inside the «Kvart» scene; the flat comes from data/tours/<type>.json.
    Cut-away view from above → click a room / the floor → walk at eye level; the quarter model stays around the flat
    (cut out where the flat sits), so the windows look onto the real surroundings. */
-import { buildApartment } from './apt-l55.js?v=a8';
+import { buildApartment, loadTour } from './apt-build.js?v=b4';
 
-const FLOOR = 3.75, EYE = 1.6;
+const EYE = 1.6;
+const LEVEL = (f) => 0.35 + (f === 0 ? 0 : f === 1 ? 3.4 : 6.4 + (f - 2) * 2.9); // slab level, PGD
+export async function tourIndex() { return fetch('data/tours/index.json?v=t2').then((r) => r.json()); }
 // lamella 5 frame (same rotation as the project model): v = out of the south-east facade, u = along the lamella
 const VX = 0.86948219, VZ = 0.49396429;
-const CORNER = { v: 103.185, u: 5.621 }; // outer face of the south-east facade × outer face of the end wall
 
-export function createAptTour(ctx) {
+export async function createAptTour(ctx, { type = 'l5-5', floor = null } = {}) {
+  const D = await loadTour(type);
+  const FLOOR = LEVEL(floor ?? D.floor), CORNER = { v: D.anchor.v, u: D.anchor.u };
   const { THREE, scene, camera, controls, renderer, look, model, canvas, stage, root, SR } = ctx;
   const T = SR ? {
-    title: 'L5-5', area: '49,37 m²', meta: 'Lamela 5 · 1. sprat · jugoistok', doll: 'Pogled odozgo', walk: 'Šetnja', exit: 'Izađi',
-    hintDoll: '<b>Klik na sobu</b> za ulazak <i></i> <b>prevucite</b> za okretanje <i></i> <b>točkić</b> uvećanje',
-    hintWalk: '<b>Prevucite</b> da se osvrnete <i></i> <b>W A S D</b> / strelice za kretanje <i></i> <b>klik na plan</b> za brzi prelaz',
+    title: D.units[0], area: `${D.area} m²`, meta: `Lamela ${D.lamela} · ${floor ?? D.floor}. sprat · ${D.ori.sr}`, doll: 'Pogled odozgo', walk: 'Šetnja', exit: 'Izađi',
+    hintDoll: '<b>Klik na sobu</b> ili <b>W</b> — ulazak <i></i> <b>prevucite</b> za okretanje <i></i> <b>točkić</b> uvećanje',
+    hintWalk: '<b>W A S D</b> — kretanje <i></i> <b>miš</b> (prevucite) ili <b>touchpad</b> (dva prsta) — pogled <i></i> <b>Shift</b> — brže',
     hintWalkT: '<b>Prevucite</b> da se osvrnete <i></i> <b>dodirnite pod</b> za kretanje',
     hintDollT: '<b>Dodirnite sobu</b> za ulazak <i></i> <b>prevucite</b> za okretanje',
     plan: 'Plan stana — klik za brzi prelaz', loading: 'Pripremamo stan…',
   } : {
-    title: 'L5-5', area: '49,37 м²', meta: 'Секция 5 · 1-й этаж · юго-восток', doll: 'Вид сверху', walk: 'Прогулка', exit: 'Выйти',
-    hintDoll: '<b>Клик по комнате</b> — войти <i></i> <b>тяните</b> — вращать <i></i> <b>колесо</b> — масштаб',
-    hintWalk: '<b>Тяните</b>, чтобы осмотреться <i></i> <b>W A S D</b> / стрелки — идти <i></i> <b>клик по плану</b> — быстрый переход',
+    title: D.units[0], area: `${D.area} м²`, meta: `Ламелла ${D.lamela} · ${floor ?? D.floor}-й этаж · ${D.ori.ru}`, doll: 'Вид сверху', walk: 'Прогулка', exit: 'Выйти',
+    hintDoll: '<b>Клик по комнате</b> или <b>W</b> — войти <i></i> <b>тяните</b> — вращать <i></i> <b>колесо</b> — масштаб',
+    hintWalk: '<b>W A S D</b> — идти <i></i> <b>мышь</b> (тянуть) или <b>тачпад</b> (два пальца) — смотреть <i></i> <b>Shift</b> — быстрее',
     hintWalkT: '<b>Тяните</b>, чтобы осмотреться <i></i> <b>коснитесь пола</b> — идти',
     hintDollT: '<b>Коснитесь комнаты</b>, чтобы войти <i></i> <b>тяните</b> — вращать',
     plan: 'План квартиры — клик для быстрого перехода', loading: 'Готовим квартиру…',
@@ -28,9 +31,12 @@ export function createAptTour(ctx) {
   const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   /* ---------- the flat, placed in lamella 5 ---------- */
-  const A = buildApartment({ lang: SR ? 'sr' : 'ru', HQ: look.HQ });
+  const A = buildApartment(D, { lang: SR ? 'sr' : 'ru', HQ: look.HQ });
   const V = new THREE.Vector3(VX, 0, VZ), U = new THREE.Vector3(-VZ, 0, VX);
-  A.root.rotation.y = Math.atan2(VZ, -VX);
+  // which way the card's x and z run in the lamella frame (default: as L5-5, x against v, z against u)
+  const AX = { '+v': V, '-v': V.clone().negate(), '+u': U, '-u': U.clone().negate() };
+  const ex = AX[(D.anchor.axes || ['-v', '-u'])[0]];
+  A.root.rotation.y = Math.atan2(-ex.z, ex.x);
   const c0 = new THREE.Vector3().addScaledVector(V, CORNER.v).addScaledVector(U, CORNER.u).setY(FLOOR);
   A.root.position.copy(c0).sub(A.corner.clone().applyEuler(A.root.rotation)).setY(FLOOR);
   A.root.visible = false; scene.add(A.root); A.root.updateMatrixWorld(true);
@@ -44,7 +50,21 @@ export function createAptTour(ctx) {
   const boxPlanes = [[1, 0, 0, -hi[0]], [-1, 0, 0, lo[0]], [0, 1, 0, -hi[1]], [0, -1, 0, lo[1]], [0, 0, 1, -hi[2]], [0, 0, -1, lo[2]]]
     .map(([x, y, z, w]) => new THREE.Plane(new THREE.Vector3(x, y, z), w).applyMatrix4(A.root.matrixWorld));
   const modelMats = new Set(Object.values(look.M)); model.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => modelMats.add(m)); });
-  const clipModel = (on) => modelMats.forEach((m) => { m.clippingPlanes = on ? boxPlanes : null; m.clipIntersection = true; m.clipShadows = true; m.needsUpdate = true; });
+  // the planes are attached once (a change of clipping set recompiles every shader of the quarter — that was the stall);
+  // switching on/off only moves the first plane: far away, no fragment is behind all six, so nothing is cut
+  const boxC = boxPlanes.map((p) => p.constant);
+  let clipAttached = false;
+  const attachClip = () => {
+    if (clipAttached) return; clipAttached = true; renderer.localClippingEnabled = true;
+    modelMats.forEach((m) => { m.clippingPlanes = boxPlanes; m.clipIntersection = true; m.clipShadows = true; m.needsUpdate = true; });
+  };
+  const clipModel = (on) => { attachClip(); boxPlanes[0].constant = on ? boxC[0] : 1e7; };
+
+  /* ---------- shader warm-up: compile the flat and the clipped quarter now, not on the first step inside ---------- */
+  A.setCut(false, cutPlane); attachClip(); clipModel(false);
+  A.root.visible = true; A.setNight(1);
+  try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); } catch (e) { /* warm-up is best effort */ }
+  A.root.visible = false; A.setNight(0);
 
   /* ---------- UI ---------- */
   const ui = document.createElement('div'); ui.className = 'kv-apt-ui'; ui.hidden = true;
@@ -52,7 +72,7 @@ export function createAptTour(ctx) {
     <div class="kv-apt-card"><p><b>${T.title}</b><span>${T.area}</span></p><small>${T.meta}</small></div>
     <p class="kv-apt-room" aria-live="polite"></p>
     <div class="kv-apt-labels"></div>
-    <button type="button" class="kv-apt-map" aria-label="${T.plan}"><img src="plans/l5-5-plan.webp" width="990" height="630" alt=""><i class="kv-apt-me"><i></i></i></button>
+    <button type="button" class="kv-apt-map" aria-label="${T.plan}"><img src="${D.plan.src}" width="${D.plan.w}" height="${D.plan.h}" alt=""><i class="kv-apt-me"><i></i></i></button>
     <div class="kv-apt-bar">
       <p class="kv-freehint kv-apt-hint"></p>
       <div class="kv-freebtns">
@@ -62,6 +82,7 @@ export function createAptTour(ctx) {
     </div>`;
   stage.appendChild(ui);
   const $ = (s) => ui.querySelector(s);
+  if (D.plan.h > D.plan.w) $('.kv-apt-map').classList.add('is-tall');
   const roomEl = $('.kv-apt-room'), hintEl = $('.kv-apt-hint'), labelsEl = $('.kv-apt-labels'), mapEl = $('.kv-apt-map'), meEl = $('.kv-apt-me');
   const labels = A.rooms.map((r) => {
     const el = document.createElement('button'); el.type = 'button'; el.className = 'kv-apt-label';
@@ -108,12 +129,12 @@ export function createAptTour(ctx) {
   /* ---------- modes ---------- */
   function toDoll(instant = false) {
     mode = 'doll'; setSeg(); setHint(); ui.dataset.mode = 'doll'; S.path = null; S.tween = null;
-    showQuarter(false); A.setCut(true, cutPlane); clipModel(false); look.aoOn = true; look.setAOInterior(false); look.setBoost(0);
+    showQuarter(false); A.setCut(true, cutPlane); clipModel(false); look.aoOn = false; look.setBoost(0);
     setLens(stage.clientWidth / stage.clientHeight < 0.9 ? 52 : 40, 0.1);
     controls.enabled = true; controls.enableRotate = true; controls.enableZoom = true; controls.enablePan = false; controls.zoomToCursor = false;
     controls.minDistance = 6; controls.maxDistance = 30; controls.minPolarAngle = 0.08; controls.maxPolarAngle = 1.25;
     // landscape: seen like the sales plan (end wall at the bottom); portrait: turned so the flat's long side runs up the screen
-    const port = stage.clientWidth / stage.clientHeight < 0.9, far = port ? 15.5 : 15.5;
+    const port = stage.clientWidth / stage.clientHeight < 0.9, far = Math.max(15.5, Math.hypot(A.bounds.x1 - A.bounds.x0, A.bounds.z1 - A.bounds.z0) * 1.15);
     const t = A.root.localToWorld(CENTER.clone());
     const p = A.root.localToWorld(CENTER.clone().add(port ? new THREE.Vector3(far * 0.5, far * 0.86, 0.4) : new THREE.Vector3(-0.6, far * 0.82, far * 0.58)));
     if (instant) { camera.position.copy(p); controls.target.copy(t); ctx.fly.t = 1; } else ctx.flyTo({ p, t }, 1.3);
@@ -124,20 +145,23 @@ export function createAptTour(ctx) {
     controls.enabled = false; ctx.fly.t = 1;
     // OrbitControls still runs update() every frame: open its limits so it never pulls the eye back
     controls.minDistance = 0; controls.maxDistance = Infinity; controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI;
-    showQuarter(true); A.setCut(false); clipModel(true); look.aoOn = true; look.setAOInterior(true, [model]); look.setBoost(0.08);
+    // the quarter and the full-height walls come in only when the camera has landed inside: it no longer dives through the model
+    const inside = () => { showQuarter(true); A.setCut(false, cutPlane); clipModel(true); look.aoOn = false; look.setBoost(0.03); ctx.markDirty(); };
     const p0 = camera.position.clone(), q0 = camera.quaternion.clone(), f0 = camera.fov;
     S.x = x; S.z = z; S.yaw = yaw; S.pitch = pitch; S.path = null;
     setLens(TOUCH ? 74 : 70, 0.05); placeCamera(); canvas.style.cursor = 'grab';
     const p1 = camera.position.clone(), q1 = camera.quaternion.clone();
-    if (from === 'doll' && !ctx.RM) { S.tween = { t: 0, dur: 1.4, p0, q0, p1, q1, f0, f1: camera.fov }; camera.position.copy(p0); camera.quaternion.copy(q0); setLens(f0, 0.05); }
+    if (from === 'doll' && !ctx.RM) { S.tween = { t: 0, dur: 1.2, p0, q0, p1, q1, f0, f1: camera.fov, done: inside }; camera.position.copy(p0); camera.quaternion.copy(q0); setLens(f0, 0.05); }
+    else if (from !== 'walk') inside();
     ctx.markDirty();
   }
-  function walkTo(r) { const [x, z] = r.view[0], [lx, lz] = r.view[1]; toWalk(x, z, Math.atan2(lz - z, lx - x), r.pitch ?? -0.06); }
+  function walkTo(r) { const [lx, lz] = r.enter.look; const [x, z] = A.walk.ok(...r.enter.at) ? r.enter.at : A.walk.nearest(...r.enter.at); toWalk(x, z, Math.atan2(lz - z, lx - x), r.enter.pitch ?? -0.06); }
   function goto(x, z, fast = false) {
     if (mode !== 'walk') { const d = new THREE.Vector3().subVectors(controls.target, camera.position); const dl = d.transformDirection(INV); toWalk(...snap(x, z), Math.atan2(dl.z, dl.x)); return; }
     const pts = A.walk.path(S.x, S.z, x, z); if (pts && pts.length) { S.path = pts; S.fast = fast; ctx.markDirty(); }
   }
-  const snap = (x, z) => { if (A.walk.ok(x, z)) return [x, z]; const pts = A.walk.path(5.3, 4.3, x, z); return pts && pts.length ? pts[pts.length - 1] : [5.3, 4.3]; };
+  const home = A.rooms.find((r) => r.n === D.start).enter.at;
+  const snap = (x, z) => { if (A.walk.ok(x, z)) return [x, z]; const pts = A.walk.path(home[0], home[1], x, z); return pts && pts.length ? pts[pts.length - 1] : A.walk.nearest(x, z); };
 
   /* ---------- input ---------- */
   let down = null, ring = null;
@@ -164,26 +188,38 @@ export function createAptTour(ctx) {
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
     if (e.pointerType !== 'mouse' && moved < 10) { const p = pickFloor(e); if (p) goto(p.x, p.z); }
   };
-  const onWheel = (e) => { if (mode !== 'walk') return; e.preventDefault(); setLens(THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.03, 38, 82), 0.05); ctx.markDirty(); };
+  // wheel / touchpad: two-finger swipe turns the view (left-right = yaw, up-down = pitch); pinch (ctrl + wheel) zooms
+  const onWheel = (e) => {
+    if (mode !== 'walk') return; e.preventDefault();
+    if (e.ctrlKey) { setLens(THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.15, 38, 82), 0.05); ctx.markDirty(); return; }
+    const k = e.deltaMode === 1 ? 0.04 : 0.0022;
+    S.yaw += e.deltaX * k; S.pitch = THREE.MathUtils.clamp(S.pitch - e.deltaY * k, -1.1, 0.9);
+    S.tween = null; placeCamera(); ctx.markDirty();
+  };
   const KEYS = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr' };
   const onKey = (e) => {
     if (mode === 'off') return;
     if (e.type === 'keydown' && e.key === 'Escape') { e.preventDefault(); close(); return; }
-    const k = KEYS[e.code]; if (!k || mode !== 'walk' || e.target.closest?.('input,textarea')) return;
-    e.preventDefault(); if (e.type === 'keydown') S.keys.add(k); else S.keys.delete(k); ctx.markDirty();
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { S.run = e.type === 'keydown'; return; }
+    const k = KEYS[e.code]; if (!k || e.target.closest?.('input,textarea')) return;
+    e.preventDefault();
+    // W A S D from the view from above: step inside, at the start room, and keep walking
+    if (mode === 'doll') { if (e.type !== 'keydown') return; walkTo(A.rooms.find((r) => r.n === D.start)); S.tween = null; placeCamera(); }
+    if (e.type === 'keydown') S.keys.add(k); else S.keys.delete(k); ctx.markDirty();
   };
   mapEl.addEventListener('click', (e) => {
     const r = mapEl.querySelector('img').getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 990 / 90, z = ((e.clientY - r.top) / r.height) * 630 / 90;
+    const x = ((e.clientX - r.left) / r.width) * D.plan.w / D.plan.ppm, z = ((e.clientY - r.top) / r.height) * D.plan.h / D.plan.ppm;
     // quick jump: straight to the nearest free spot of the clicked point (no walking through the rooms)
     const [sx, sz] = A.walk.nearest(x, z);
     if (mode === 'walk') { S.path = null; S.tween = null; S.x = sx; S.z = sz; placeCamera(); ctx.markDirty(); } else toWalk(sx, sz, S.yaw);
   });
   ui.querySelectorAll('.kv-apt-seg button').forEach((bt) => bt.addEventListener('click', () => {
     if (bt.dataset.m === mode) return;
-    if (bt.dataset.m === 'doll') toDoll(); else walkTo(A.rooms.find((r) => r.n === 5));
+    if (bt.dataset.m === 'doll') toDoll(); else walkTo(A.rooms.find((r) => r.n === D.start));
   }));
   $('.kv-apt-exit').addEventListener('click', () => close());
+  const onBlur = () => { S.keys.clear(); S.run = false; };
 
   /* ---------- per frame ---------- */
   const hook = (dt) => {
@@ -192,10 +228,10 @@ export function createAptTour(ctx) {
     if (S.tween) {
       const tw = S.tween; tw.t = Math.min(1, tw.t + dt / tw.dur); const e = tw.t < 0.5 ? 4 * tw.t ** 3 : 1 - (-2 * tw.t + 2) ** 3 / 2;
       camera.position.lerpVectors(tw.p0, tw.p1, e); camera.quaternion.slerpQuaternions(tw.q0, tw.q1, e); setLens(tw.f0 + (tw.f1 - tw.f0) * e, 0.05);
-      if (tw.t >= 1) { S.tween = null; placeCamera(); }
+      if (tw.t >= 1) { S.tween = null; placeCamera(); if (tw.done) tw.done(); }
       moved = true;
     } else if (mode === 'walk') {
-      const sp = 1.5 * dt; let mx = 0, mz = 0;
+      const sp = (S.run ? 3 : 1.6) * Math.min(dt, 0.1); let mx = 0, mz = 0;
       const fx = Math.cos(S.yaw), fz = Math.sin(S.yaw);
       if (S.keys.has('f')) { mx += fx; mz += fz; } if (S.keys.has('b')) { mx -= fx; mz -= fz; }
       if (S.keys.has('r')) { mx -= fz; mz += fx; } if (S.keys.has('l')) { mx += fz; mz -= fx; }
@@ -229,7 +265,7 @@ export function createAptTour(ctx) {
     });
     let lx = S.x, lz = S.z, la = S.yaw;
     if (mode === 'doll' || S.tween) { const pl = toLocal(camera.position); const tl = toLocal(controls.target); lx = mode === 'doll' ? tl.x : pl.x; lz = mode === 'doll' ? tl.z : pl.z; camera.getWorldDirection(tmpV); tmpV.transformDirection(INV); la = Math.atan2(tmpV.z, tmpV.x); }
-    meEl.style.left = `${(lx * 90 / 990) * 100}%`; meEl.style.top = `${(lz * 90 / 630) * 100}%`; meEl.style.setProperty('--a', `${la}rad`);
+    meEl.style.left = `${(lx * D.plan.ppm / D.plan.w) * 100}%`; meEl.style.top = `${(lz * D.plan.ppm / D.plan.h) * 100}%`; meEl.style.setProperty('--a', `${la}rad`);
     meEl.classList.toggle('is-doll', mode === 'doll');
     return moved;
   };
@@ -251,22 +287,23 @@ export function createAptTour(ctx) {
     look.setNight(ctx.getNight()); A.setNight(ctx.getNight());
     ctx.nightHooks.add(A.setNight); ctx.frameHooks.add(hook);
     canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp);
-    canvas.addEventListener('wheel', onWheel, { passive: false }); window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
+    canvas.addEventListener('wheel', onWheel, { passive: false }); window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey); window.addEventListener('blur', onBlur);
     toDoll();
   }
   function close() {
     if (mode === 'off') return;
     mode = 'off'; S.keys.clear(); S.path = null; S.tween = null;
     showQuarter(true); hidden.splice(0).forEach((o) => { o.visible = true; });
-    A.setCut(false); clipModel(false); look.aoOn = true; look.setAOInterior(false); A.root.visible = false; ui.hidden = true; root.classList.remove('is-apt');
+    A.setCut(false, cutPlane); clipModel(false); look.aoOn = true; look.setAOInterior(false); A.root.visible = false; ui.hidden = true; root.classList.remove('is-apt');
     look.setSunOverride(null); look.setBoost(0); look.setNight(ctx.getNight());
     ctx.nightHooks.delete(A.setNight); ctx.frameHooks.delete(hook);
     canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerup', onUp);
-    canvas.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey);
+    canvas.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey); window.removeEventListener('blur', onBlur);
     canvas.style.cursor = '';
     camera.userData.lockFov = camera.userData.lockNear = false; setLens(saved.fov, 2);
     controls.enabled = true; controls.enableRotate = true;
     ctx.setFree(false);
   }
-  return { open, close, A, get mode() { return mode; }, _dbg: { S, goto, pickFloor } };
+  function destroy() { close(); scene.remove(A.root); A.dispose(); ui.remove(); }
+  return { open, close, destroy, A, type, get mode() { return mode; }, _dbg: { S, goto, pickFloor, walkTo } };
 }

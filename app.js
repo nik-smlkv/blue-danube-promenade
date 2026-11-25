@@ -37,6 +37,7 @@
     sec: 'Lamela',
     name: 'Unesite ime\u00a0– najmanje 2 slova',
     phone: 'Unesite broj telefona: najmanje 8 cifara, npr.\u00a0+381\u00a064\u00a0123\u00a04567',
+    email: 'Proverite e-mail adresu, npr.\u00a0ime@mail.com',
     consent: 'Potvrdite saglasnost sa obradom podataka',
     sending: 'Šaljemo…',
     submit: 'Pošaljite zahtev',
@@ -62,6 +63,7 @@
     sec: 'Секция',
     name: 'Укажите имя — минимум 2 буквы',
     phone: 'Укажите телефон: не меньше 8 цифр, например\u00a0+381\u00a064\u00a0123\u00a04567',
+    email: 'Проверьте e-mail, например\u00a0name@mail.com',
     consent: 'Отметьте согласие на обработку данных',
     sending: 'Отправляем…',
     submit: 'Отправить заявку',
@@ -103,6 +105,7 @@
   const rules = {
     'f-name': (el) => el.value.trim().length < 2 ? T.name : '',
     'f-phone': (el) => el.value.replace(/\D/g, '').length < 8 ? T.phone : '',
+    'f-email': (el) => el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) ? T.email : '',
     'f-consent': (el) => !el.checked ? T.consent : ''
   };
   const check = (id) => { const el = $('#' + id); const msg = rules[id](el); setErr(el, $('#e-' + id.slice(2)), msg); return !msg; };
@@ -118,286 +121,13 @@
     if (!ok) { form.querySelector('[aria-invalid=true]')?.focus(); return; }
     submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); submitBtn.textContent = T.sending;
     setTimeout(() => {
-      $('#done-title').textContent = ctxApt ? T.doneCtx(ctxApt.id) : T.done;
+      $('#done-title').textContent = ctxApt ? (ctxApt.done || T.doneCtx(ctxApt.id)) : T.done;
       form.hidden = true; done.hidden = false; done.focus();
       submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); submitBtn.textContent = T.submit;
     }, 450);
   });
   $('#form-reset').addEventListener('click', () => { form.reset(); setFormCtx(ctxApt); done.hidden = true; form.hidden = false; $('#f-name').focus(); });
 
-
-  /* ---------- 7 · apartment finder (lamele 5/6, ≤ 40 m², floors from data) ---------- */
-  const APTS = (window.STANOVI || []).filter((a) => a.povrsina_m2 <= 40 && (a.lamela === 5 || a.lamela === 6));
-  const aptNum = (a) => parseInt(a.id.split('-')[1], 10);
-  const fmtArea = (v) => String(v).replace('.', ',');
-  const grid = $('#cat-grid');
-  const DEF = { lam: 'all', floor: 'all', max: 40, ori: 'all', sort: 'floor' };
-  const st = { ...DEF };
-  let shown = [];
-  const tabs = $$('.finder-tabs [role=tab]');
-  const areaIn = $('#f-area');
-  const areaOut = $('#area-out');
-  const sortSel = $('#f-sort');
-  const oriInputs = $$('input[name=ori]');
-  const floorInputs = $$('input[name=floor]');
-
-  const cardHTML = (a) => `
-    <li class="apt" data-id="${a.id}">
-      <button type="button" class="apt-open" aria-haspopup="dialog" aria-label="${T.openAria(a.id)}">
-        <span class="apt-plan"><img src="${a.preview}" width="${a.preview_px[0]}" height="${a.preview_px[1]}" loading="lazy" decoding="async" alt="${T.alt(a.id)}"></span>
-        <span class="apt-body">
-          <span class="apt-top"><span class="apt-id">${a.id}</span><span class="apt-area">${a.povrsina_label}<span class="u">&nbsp;${T.m2}</span></span></span>
-          <span class="apt-sub">${T.lam} ${a.lamela} · ${T.floor(a.sprat)}</span>
-          <span class="apt-ori"><span class="k">${T.oriLabel}:</span> ${T.ori[a.orijentacija]}</span>
-          <span class="apt-more">${T.open}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-        </span>
-      </button>
-    </li>`;
-  if (grid) grid.innerHTML = APTS.map(cardHTML).join('');
-  const cards = new Map($$('.apt', grid || document).map((li) => [li.dataset.id, li]));
-
-  const passes = (a, s, ignoreLam = false, ignoreFloor = false) =>
-    (ignoreLam || s.lam === 'all' || a.lamela === +s.lam) && (ignoreFloor || s.floor === 'all' || a.sprat === +s.floor) &&
-    a.povrsina_m2 <= s.max && (s.ori === 'all' || a.orijentacija === s.ori);
-  const sorters = {
-    floor: (x, y) => x.sprat - y.sprat || x.lamela - y.lamela || aptNum(x) - aptNum(y),
-    'area-asc': (x, y) => x.povrsina_m2 - y.povrsina_m2 || x.lamela - y.lamela || aptNum(x) - aptNum(y),
-    'area-desc': (x, y) => y.povrsina_m2 - x.povrsina_m2 || x.lamela - y.lamela || aptNum(x) - aptNum(y),
-    id: (x, y) => x.lamela - y.lamela || aptNum(x) - aptNum(y),
-  };
-  const isDefault = () => Object.keys(DEF).every((k) => String(st[k]) === String(DEF[k]));
-  const render = () => {
-    if (!grid) return;
-    shown = APTS.filter((a) => passes(a, st)).sort(sorters[st.sort]);
-    const ids = new Set(shown.map((a) => a.id));
-    cards.forEach((li, id) => { li.hidden = !ids.has(id); });
-    shown.forEach((a) => grid.appendChild(cards.get(a.id))); // reorder in place
-    $('#cat-count').textContent = T.count(shown.length);
-    $('#cat-empty').hidden = shown.length > 0;
-    grid.hidden = shown.length === 0;
-    $('#cat-reset').hidden = isDefault();
-    // live per-tab counts under the other filters
-    $$('[data-cnt]').forEach((el) => {
-      const k = el.dataset.cnt;
-      el.textContent = APTS.filter((a) => passes(a, st, true) && (k === 'all' || a.lamela === +k)).length;
-    });
-    // floor chips: disable floors with no match under the other filters (selected one stays enabled)
-    floorInputs.forEach((i) => {
-      if (i.value === 'all') return;
-      const n = APTS.filter((a) => passes(a, st, false, true) && a.sprat === +i.value).length;
-      i.disabled = n === 0 && !i.checked;
-      i.closest('label').classList.toggle('is-empty', n === 0);
-    });
-    if (window.ScrollTrigger) { clearTimeout(render.t); render.t = setTimeout(() => ScrollTrigger.refresh(), 120); }
-  };
-  const setLam = (lam, focusTab = false) => {
-    st.lam = String(lam);
-    tabs.forEach((t) => {
-      const on = t.dataset.lam === st.lam;
-      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      if (on) { $('#cat-panel').setAttribute('aria-labelledby', t.id); if (focusTab) t.focus({ preventScroll: true }); }
-    });
-    render();
-  };
-  const syncArea = () => {
-    const v = fmtArea(st.max);
-    areaOut.textContent = v;
-    areaIn.setAttribute('aria-valuetext', T.areaText(v));
-    areaIn.style.setProperty('--fill', `${((st.max - +areaIn.min) / (+areaIn.max - +areaIn.min)) * 100}%`);
-  };
-  const resetFilters = () => {
-    Object.assign(st, DEF);
-    areaIn.value = DEF.max; syncArea();
-    sortSel.value = DEF.sort;
-    oriInputs.forEach((i) => { i.checked = i.value === 'all'; });
-    floorInputs.forEach((i) => { i.checked = i.value === 'all'; });
-    setLam('all');
-  };
-  if (grid) {
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => setLam(t.dataset.lam));
-      t.addEventListener('keydown', (e) => {
-        let k = null;
-        if (e.key === 'ArrowRight') k = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') k = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = tabs.length - 1;
-        if (k !== null) { e.preventDefault(); setLam(tabs[k].dataset.lam, true); }
-      });
-    });
-    areaIn.addEventListener('input', () => { st.max = parseFloat(areaIn.value); syncArea(); render(); });
-    sortSel.addEventListener('change', () => { st.sort = sortSel.value; render(); });
-    oriInputs.forEach((i) => i.addEventListener('change', () => { if (i.checked) { st.ori = i.value; render(); } }));
-    floorInputs.forEach((i) => i.addEventListener('change', () => { if (i.checked) { st.floor = i.value; render(); } }));
-    $('#cat-reset').addEventListener('click', () => { resetFilters(); tabs[0].focus({ preventScroll: true }); });
-    $('#cat-empty-reset').addEventListener('click', () => { resetFilters(); tabs[0].focus({ preventScroll: true }); });
-    syncArea(); render();
-    // 3D chapter → catalog with lamela filter
-    const kvCta = $('.kv-cta');
-    if (kvCta) kvCta.addEventListener('click', () => {
-      const lam = kvCta.dataset.lam;
-      Object.assign(st, { max: DEF.max, ori: 'all', floor: 'all' }); areaIn.value = DEF.max; syncArea();
-      oriInputs.forEach((i) => { i.checked = i.value === 'all'; });
-      floorInputs.forEach((i) => { i.checked = i.value === 'all'; });
-      setLam(lam);
-      setTimeout(() => $(`#tab-${lam}`)?.focus({ preventScroll: true }), RM ? 0 : 1500);
-    });
-  }
-
-  /* ---------- plan dialog: full original sheet, zoom/pan, download ---------- */
-  const dlg = $('#plan-dlg');
-  const viewer = $('#dlg-viewer');
-  const dImg = $('#dlg-img');
-  let cur = null, opener = null, zoom = 0; // zoom 0 = fit width; otherwise share of natural size
-  const ZOOMS = [0.5, 0.75, 1, 1.5, 2];
-  const lockScroll = (on) => {
-    document.documentElement.classList.toggle('is-locked', on);
-    if (window.__lenis) { if (on) window.__lenis.stop(); else window.__lenis.start(); }
-  };
-  const naturalW = () => (cur ? cur.original_px[0] : 1300);
-  const fitW = () => Math.max(200, viewer.clientWidth - 2 * parseFloat(getComputedStyle(viewer).paddingLeft || 0));
-  const applyZoom = (z, cx = 0.5, cy = 0.5) => {
-    // keep the point under (cx, cy) of the viewport stable
-    const before = { w: dImg.offsetWidth || 1, h: dImg.offsetHeight || 1 };
-    const px = (viewer.scrollLeft + viewer.clientWidth * cx) / before.w;
-    const py = (viewer.scrollTop + viewer.clientHeight * cy) / before.h;
-    zoom = z;
-    const w = z === 0 ? fitW() : Math.round(naturalW() * z);
-    dImg.style.width = `${w}px`;
-    viewer.classList.toggle('is-zoomed', z !== 0 && w > fitW());
-    const after = { w: dImg.offsetWidth, h: dImg.offsetHeight };
-    viewer.scrollLeft = px * after.w - viewer.clientWidth * cx;
-    viewer.scrollTop = py * after.h - viewer.clientHeight * cy;
-    $('#z-val').textContent = `${Math.round((z === 0 ? w / naturalW() : z) * 100)} %`;
-    $('#z-out').disabled = z === 0;
-    $('#z-in').disabled = z === ZOOMS[ZOOMS.length - 1];
-    $('#z-fit').disabled = z === 0;
-  };
-  const stepZoom = (dir, cx, cy) => {
-    // only levels larger than "fit width" are meaningful (fit is ~27 % on a phone, ~70 % on desktop)
-    const fitZ = fitW() / naturalW();
-    const lv = [0, ...ZOOMS.filter((z) => z > fitZ * 1.04)];
-    const curZ = zoom === 0 ? 0 : zoom;
-    let i = lv.indexOf(curZ); if (i < 0) i = 0;
-    const j = Math.max(0, Math.min(lv.length - 1, i + dir));
-    if (j !== i) applyZoom(lv[j], cx, cy);
-  };
-  const fill = (a) => {
-    cur = a;
-    const i = shown.findIndex((x) => x.id === a.id);
-    $('#dlg-kicker').textContent = `${T.lam} ${a.lamela} · ${T.floor(a.sprat)}`;
-    $('#dlg-floor').textContent = T.floorDd(a.sprat);
-    $('#dlg-title').textContent = T.dlgTitle(a.id);
-    $('#dlg-area').innerHTML = `${a.povrsina_label}&nbsp;${T.m2}`;
-    $('#dlg-ori').textContent = T.ori[a.orijentacija];
-    const dl = $('#dlg-dl');
-    dl.href = a.original; dl.setAttribute('download', a.original.split('/').pop());
-    $('#dlg-size').textContent = T.mb(a.original_bytes);
-    $('#dlg-pos').textContent = i >= 0 ? T.pos(i + 1, shown.length) : '';
-    $('#dlg-prev').disabled = i <= 0; $('#dlg-next').disabled = i < 0 || i >= shown.length - 1;
-    viewer.classList.add('is-loading');
-    dImg.alt = T.fullAlt(a.id, a.sprat);
-    dImg.width = a.original_px[0]; dImg.height = a.original_px[1];
-    dImg.onload = () => viewer.classList.remove('is-loading');
-    dImg.src = a.original;
-    viewer.scrollTop = 0; viewer.scrollLeft = 0;
-    applyZoom(0);
-  };
-  const openPlan = (id, from) => {
-    const a = APTS.find((x) => x.id === id); if (!a || !dlg) return;
-    opener = from || document.activeElement;
-    lockScroll(true);
-    if (!dlg.open) dlg.showModal();
-    fill(a);
-    $('#dlg-title').focus({ preventScroll: true });
-  };
-  const closePlan = () => { if (dlg.open) dlg.close(); };
-  if (dlg) {
-    if (grid) grid.addEventListener('click', (e) => { const b = e.target.closest('.apt-open'); if (b) openPlan(b.closest('.apt').dataset.id, b); });
-    dlg.addEventListener('close', () => {
-      lockScroll(false);
-      const back = opener; opener = null;
-      if (back && document.contains(back)) back.focus({ preventScroll: true });
-    });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) closePlan(); }); // backdrop
-    // keep Tab inside the dialog (native modal lets focus escape to the browser chrome)
-    dlg.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab') return;
-      const f = [...dlg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null || el === document.activeElement);
-      if (!f.length) return;
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement) || document.activeElement === $('#dlg-title'))) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
-    $('#dlg-close').addEventListener('click', closePlan);
-    // Download the untouched original. The host serves pages in a sandboxed (opaque) origin where the
-    // `download` attribute is ignored, so fetch the same file and save it from a blob (bytes unchanged).
-    $('#dlg-dl').addEventListener('click', async (e) => {
-      const a = e.currentTarget;
-      if (a.dataset.busy) { e.preventDefault(); return; }
-      if (!window.fetch || !window.URL || !URL.createObjectURL) return; // native link as fallback
-      e.preventDefault();
-      a.dataset.busy = '1'; a.setAttribute('aria-busy', 'true');
-      try {
-        const res = await fetch(a.href, { credentials: 'omit' });
-        if (!res.ok) throw new Error(res.status);
-        const url = URL.createObjectURL(await res.blob());
-        const tmp = document.createElement('a');
-        tmp.href = url; tmp.download = a.getAttribute('download') || '';
-        document.body.appendChild(tmp); tmp.click(); tmp.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 30000);
-      } catch (err) {
-        window.open(a.href, '_blank', 'noopener');
-      } finally {
-        delete a.dataset.busy; a.removeAttribute('aria-busy');
-      }
-    });
-    $('#z-in').addEventListener('click', () => stepZoom(1));
-    $('#z-out').addEventListener('click', () => stepZoom(-1));
-    $('#z-fit').addEventListener('click', () => applyZoom(0));
-    $('#dlg-prev').addEventListener('click', () => { const i = shown.findIndex((x) => x.id === cur.id); if (i > 0) { opener = cards.get(shown[i - 1].id)?.querySelector('.apt-open') || opener; fill(shown[i - 1]); } });
-    $('#dlg-next').addEventListener('click', () => { const i = shown.findIndex((x) => x.id === cur.id); if (i >= 0 && i < shown.length - 1) { opener = cards.get(shown[i + 1].id)?.querySelector('.apt-open') || opener; fill(shown[i + 1]); } });
-    viewer.addEventListener('dblclick', (e) => {
-      const r = viewer.getBoundingClientRect();
-      const cx = (e.clientX - r.left) / r.width, cy = (e.clientY - r.top) / r.height;
-      applyZoom(zoom === 0 ? 1.5 : 0, cx, cy);
-    });
-    viewer.addEventListener('wheel', (e) => {
-      if (!(e.ctrlKey || e.metaKey)) return; // plain wheel scrolls/pans natively
-      e.preventDefault();
-      const r = viewer.getBoundingClientRect();
-      stepZoom(e.deltaY < 0 ? 1 : -1, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-    }, { passive: false });
-    // mouse drag-to-pan (touch keeps native scrolling)
-    let drag = null;
-    viewer.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, l: viewer.scrollLeft, t: viewer.scrollTop, moved: false };
-      viewer.setPointerCapture(e.pointerId); viewer.classList.add('is-drag');
-    });
-    viewer.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
-      viewer.scrollLeft = drag.l - dx; viewer.scrollTop = drag.t - dy;
-    });
-    const endDrag = () => { drag = null; viewer.classList.remove('is-drag'); };
-    viewer.addEventListener('pointerup', endDrag); viewer.addEventListener('pointercancel', endDrag);
-    dlg.addEventListener('keydown', (e) => {
-      if (e.target.matches('input, select, textarea')) return;
-      if (e.key === '+' || e.key === '=') { e.preventDefault(); stepZoom(1); }
-      else if (e.key === '-' || e.key === '_') { e.preventDefault(); stepZoom(-1); }
-      else if (e.key === '0') { e.preventDefault(); applyZoom(0); }
-    });
-    window.addEventListener('resize', () => { if (dlg.open && zoom === 0) applyZoom(0); });
-    // CTA → form with visible context
-    $('#dlg-cta').addEventListener('click', () => {
-      const a = cur; opener = null; closePlan(); setFormCtx(a);
-      const target = $('#zayavka');
-      const y = target.getBoundingClientRect().top + window.scrollY;
-      if (window.__lenis && !RM) window.__lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo(0, y);
-      setTimeout(() => $('#f-name').focus({ preventScroll: true }), window.__lenis && !RM ? 1300 : 50);
-    });
-  }
 
   /* ---------- form context (selected apartment) ---------- */
   const ctxBox = $('#form-ctx');
@@ -409,10 +139,43 @@
     $('#f-stan').value = a ? a.id : '';
     $('#f-lamela').value = a ? a.lamela : '';
     $('#f-sprat').value = a ? a.sprat : '';
-    if (a) { $('#ctx-id').textContent = a.id; $('#ctx-rest').textContent = T.ctxRest(a); }
+    if (a) { $('#ctx-id').textContent = a.id; $('#ctx-rest').textContent = a.label || T.ctxRest(a); }
+    const lab = ctxBox.querySelector('.ctx-label'); if (lab) { lab.dataset.def = lab.dataset.def || lab.textContent; lab.textContent = (a && a.kind) || lab.dataset.def; }
     $('#form-title').textContent = a ? T.formTitleCtx : T.formTitle;
   }
   if (ctxBox) $('#ctx-clear').addEventListener('click', () => { setFormCtx(null); $('#f-name').focus(); });
+  // used by the booking module in the 3D block: preselect an apartment and go to the form
+  window.__bdpRequest = (a) => {
+    setFormCtx(a);
+    const target = $('#zayavka'), y = target.getBoundingClientRect().top + window.scrollY;
+    if (window.__lenis && !RM) window.__lenis.scrollTo(y, { duration: 1.2, force: true }); else window.scrollTo(0, y);
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), window.__lenis && !RM ? 1300 : 50);
+  };
+
+  /* ---------- header CTA: two ways to pick an apartment ---------- */
+  const ctaBtn = $('[data-cta]'), ctaMenu = $('#cta-menu');
+  if (ctaBtn && ctaMenu) {
+    const setMenu = (on) => { ctaMenu.hidden = !on; ctaBtn.setAttribute('aria-expanded', String(on)); ctaMenu.classList.toggle('is-open', on); };
+    ctaBtn.addEventListener('click', (e) => { e.preventDefault(); setMenu(ctaMenu.hidden); if (!ctaMenu.hidden) ctaMenu.querySelector('a').focus({ preventScroll: true }); });
+    document.addEventListener('click', (e) => { if (!ctaMenu.hidden && !e.target.closest('.cta-wrap')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ctaMenu.hidden) { setMenu(false); ctaBtn.focus(); } });
+    const goTo = (el, immediate) => {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      if (window.__lenis && !RM) window.__lenis.scrollTo(y, { duration: immediate ? 0 : 1.2, immediate, force: true }); else window.scrollTo(0, y);
+    };
+    ctaMenu.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); setMenu(false);
+      if (a.dataset.pick === 'filter') {
+        // leave any full-screen 3D mode first (booking / walk / free view lock the page scroll)
+        const kv = window.__kv;
+        try { if (kv) { if (kv.book && kv.book.mode !== 'off') kv.book.close(); if (kv.tour && kv.tour.mode !== 'off') kv.tour.close(); kv.setFree && kv.setFree(false); } } catch (err) { /* ignore */ }
+        if (window.__lenis) window.__lenis.start();
+        setTimeout(() => goTo($('#stanovi')), 80); return;
+      }
+      // visual: full-screen photo picker (quarter → lamella facade → floor cut-away → plan → apartment)
+      import('./js/vybor.js?v=10').then((m) => m.open()).catch(() => goTo($('#stanovi')));
+    }));
+  }
 
   /* ---------- header + dots (works without GSAP) ---------- */
   const header = $('.site-header');
@@ -457,6 +220,7 @@
 
   // anchor links → Lenis
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (a.matches('[data-cta]') || a.closest('.cta-menu')) return; // header CTA opens its menu; menu items scroll themselves
     const id = a.getAttribute('href') || '';
     if (!/^#[\w-]+$/.test(id)) return; // href may be rewritten later (e.g. the download link)
     const target = document.querySelector(id);
@@ -479,37 +243,57 @@
     gsap.fromTo(h.querySelectorAll('.w'), { opacity: 0.22 }, { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: h, start: 'top 85%', end: 'top 45%', scrub: true } });
   });
 
-  /* ---------- 3 · ARCHITECTURE — height ruler scrub ---------- */
-  const rulerVal = $('.ruler-val');
-  const floors = $$('.ruler-floors li').reverse(); // bottom (−4) → top (ПС)
-  const setRuler = (p) => {
-    // underground part (−4…−1) occupies the first 4/15 of the track; metres count from П
-    const above = Math.max(0, (p - 4 / 15) / (11 / 15));
-    rulerVal.textContent = fmt(above * 36.5, 1);
-    const lit = Math.round(p * floors.length);
-    floors.forEach((li, i) => li.classList.toggle('lit', i < lit));
-  };
-  mm.add('(min-width: 641px)', () => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.ch-arch', start: 'top top', end: '+=100%', pin: '.arch-pin', scrub: 0.6, onUpdate: (s) => setRuler(s.progress) } });
-    tl.fromTo('.ruler-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1 }, 0)
-      .fromTo('.mask-arch picture img', { scale: 1.25, yPercent: 6 }, { scale: 1.05, yPercent: -2, ease: 'none', duration: 1 }, 0)
-      .fromTo('.mask-round picture img', { scale: 1.3, yPercent: -4 }, { scale: 1.05, yPercent: 3, ease: 'none', duration: 1 }, 0)
-      .fromTo('.mask-round', { y: 60 }, { y: -20, ease: 'none', duration: 1 }, 0);
-    setRuler(0);
-    return () => tl.kill();
-  });
-  mm.add('(max-width: 640px)', () => {
-    const o = { p: 0 };
-    const tw = gsap.to(o, { p: 1, ease: 'none', scrollTrigger: { trigger: '.ch-arch', start: 'top 70%', end: 'center 40%', scrub: 0.6 }, onUpdate: () => setRuler(o.p) });
-    const img = gsap.fromTo('.mask picture img', { scale: 1.22 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: '.arch-media', start: 'top 95%', end: 'bottom 30%', scrub: true } });
-    setRuler(0);
-    return () => { tw.kill(); img.kill(); };
-  });
+  /* ---------- 3 · ARCHITECTURE — pinned facade, camera moves to each detail ---------- */
+  (() => {
+    const sec = $('.ch-arch'); if (!sec) return;
+    const img = $('.arc-img', sec), dot = $('.arc-dot', sec), stage = $('.arc-stage', sec);
+    const steps = $$('.arc-step', sec), navs = $$('.arc-nav li', sec);
+    if (RM || !hasGSAP) { sec.classList.add('arc-static'); return; }
+    // camera keyframes: s = zoom over "cover", (fx, fy) = image point to frame, d = show the marker
+    const cam = { s: 1.04, fx: 0.5, fy: 0.42, d: 0 };
+    const keys = [{ s: 1.04, fx: 0.5, fy: 0.42, d: 0 }].concat(steps.map((el) => ({ s: +(el.dataset.s || 1.55), fx: +el.dataset.fx, fy: +el.dataset.fy, d: 1 }))).concat([{ s: 1.0, fx: 0.5, fy: 0.42, d: 0 }]);
+    let mob = false;
+    const apply = () => {
+      const vw = stage.clientWidth, vh = stage.clientHeight;
+      const iw = img.naturalWidth || 1600, ih = img.naturalHeight || 900;
+      const S = Math.max(vw / iw, vh / ih) * cam.s;
+      const tx = mob ? 0.5 : 0.67, ty = mob ? 0.3 : 0.5;
+      let x = tx * vw - cam.fx * iw * S, y = ty * vh - cam.fy * ih * S;
+      x = Math.min(0, Math.max(vw - iw * S, x)); y = Math.min(0, Math.max(vh - ih * S, y));
+      img.style.transform = `translate3d(${x}px,${y}px,0) scale(${S})`;
+      dot.style.transform = `translate3d(${x + cam.fx * iw * S}px,${y + cam.fy * ih * S}px,0)`;
+      dot.style.opacity = cam.d;
+    };
+    if (!img.complete) img.addEventListener('load', apply, { once: true });
+    const setNav = (i) => navs.forEach((li, k) => { li.classList.toggle('on', k === i - 1); li.classList.toggle('done', k < i - 1); });
+    mm.add({ d: '(min-width: 641px)', m: '(max-width: 640px)' }, (ctx) => {
+      mob = ctx.conditions.m;
+      const blocks = [$('.arc-intro', sec), ...steps, $('.arc-stats', sec)];
+      gsap.set(blocks, { autoAlpha: 0, y: 30 }); gsap.set(blocks[0], { autoAlpha: 1, y: 0 });
+      const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: {
+        trigger: sec, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * (mob ? 4.2 : 5)), pin: '.arc-pin', scrub: 0.7, anticipatePin: 1,
+        onUpdate: (st) => { const i = Math.min(blocks.length - 1, Math.floor(st.progress * (blocks.length - 0.35) + 0.15)); setNav(i >= 1 && i <= steps.length ? i : (i > steps.length ? steps.length + 1 : 0)); },
+      } });
+      tl.to({}, { duration: 0.6 });
+      for (let i = 1; i < keys.length; i++) {
+        const at = tl.duration();
+        tl.to(cam, { ...keys[i], duration: 1, onUpdate: apply }, at)
+          .to(blocks[i - 1], { autoAlpha: 0, y: -24, duration: 0.35, ease: 'power1.in' }, at)
+          .to(blocks[i], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.5)
+          .to({}, { duration: i === keys.length - 1 ? 0.4 : 0.9 });
+      }
+      Object.assign(cam, keys[0]); apply();
+      const onR = () => apply(); window.addEventListener('resize', onR);
+      return () => { window.removeEventListener('resize', onR); tl.kill(); gsap.set(blocks, { clearProps: 'all' }); };
+    });
+  })();
 
   /* ---------- 4 · GROUND FLOOR — slow push + counter ---------- */
-  gsap.fromTo('.ground-pic img', { scale: 1.14, yPercent: 3 }, { scale: 1.02, yPercent: -2, ease: 'none', scrollTrigger: { trigger: '.ch-ground', start: 'top bottom', end: 'bottom top', scrub: true } });
-  ScrollTrigger.create({ trigger: '.ground-copy', start: 'top 85%', once: true, onEnter: () => countUp($('.ground-copy [data-count]'), 1.4) });
-  $('.ground-copy [data-count]').textContent = '0';
+  if ($('.ground-pic img')) gsap.fromTo('.ground-pic img', { scale: 1.14, yPercent: 3 }, { scale: 1.02, yPercent: -2, ease: 'none', scrollTrigger: { trigger: '.ch-ground', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if ($('.ground-copy [data-count]')) {
+    ScrollTrigger.create({ trigger: '.ground-copy', start: 'top 85%', once: true, onEnter: () => countUp($('.ground-copy [data-count]'), 1.4) });
+    $('.ground-copy [data-count]').textContent = '0';
+  }
 
   /* ---------- 5 · COURTYARD — iris-style clip reveals ---------- */
   $$('.clip-reveal').forEach((el) => {

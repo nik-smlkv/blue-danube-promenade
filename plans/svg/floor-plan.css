@@ -1,0 +1,47 @@
+/* Floor plan style (TZ §4). Colors live in CSS, not in the SVG. */
+.fp-svg{background:#f3efe7}
+.fp-svg #slab path{fill:#f3efe7}
+.fp-svg #walls path,.fp-svg #walls rect,.fp-svg #partitions path{fill:#2b3440;stroke:none}
+.fp-svg #glass .window{fill:#dfe6ec;stroke:#ffffff;stroke-width:.025}
+.fp-svg #openings .door.leaf{stroke:#ffffff;stroke-width:.05;stroke-linecap:round}
+.fp-svg #openings .door{fill:none;stroke:#8a94a6;stroke-width:.02}
+.fp-svg #common .corridor{fill:none}
+.fp-svg #common .stairs,.fp-svg #common .lift,.fp-svg #common .shaft{fill:none;stroke:#8a94a6;stroke-width:.02}
+.fp-svg #balconies .loggia{stroke:none}
+.fp-svg .hatch-line{stroke:#c9d6e3;stroke-width:.03}
+.fp-svg #balconies .rail{fill:none;stroke:#8a94a6;stroke-width:.03}
+.fp-svg #floor .gap{fill:#cfd8e0}
+.fp-svg #units path{fill:var(--unit-fill,#a9c5e0);fill-opacity:.55;stroke:none;cursor:pointer}
+.fp-svg #units path[data-rooms="1"]{--unit-fill:#c9dbe9}
+.fp-svg #units path[data-rooms="2"]{--unit-fill:#a9c5e0}
+.fp-svg #units path[data-rooms="3"]{--unit-fill:#7fa4cf}
+.fp-svg #units path:hover{fill-opacity:.85;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.fp-svg #units path.is-selected{fill:#2f4f7a;fill-opacity:.8}
+.fp-svg #units path.is-muted{fill:#e6e2da}
+.fp-svg #labels circle{fill:none}
+.fp-svg #meta path{fill:#2b3440}
+.fp-svg #meta .compass .c-ring{fill:#fbf9f5;stroke:#2b3440;stroke-width:.03}
+.fp-svg #meta .compass .c-ring2{fill:none;stroke:#2b3440;stroke-width:.015}
+.fp-svg #meta .compass .c-tick{fill:none;stroke:#2b3440;stroke-width:.012}
+.fp-svg #meta .compass .c-dash{fill:none;stroke:#8a94a6;stroke-width:.015;stroke-dasharray:.05 .04}
+.fp-svg #meta .compass .c-star-a{fill:#ffffff;stroke:#c9d6e3;stroke-width:.008}
+.fp-svg #meta .compass .c-star-b{fill:#a9b8c8;stroke:#a9b8c8;stroke-width:.008}
+.fp-svg #meta .compass .c-needle{fill:#2f4f7a;stroke:#1d2733;stroke-width:.01}
+.fp-svg #meta .compass .c-hub{fill:#2f4f7a;stroke:#fff;stroke-width:.02}
+.fp-svg #meta .compass .c-pin{fill:#fff}
+.fp-svg #meta .compass text{font-family:Manrope,sans-serif;fill:#2b3440;letter-spacing:0}
+.fp-svg #meta .compass .c-n{font-size:.36px;font-weight:800;fill:#2f4f7a}
+.fp-svg #meta .compass .c-main{font-size:.24px;font-weight:600}
+.fp-svg #meta .compass .c-minor{font-size:.15px;font-weight:500;fill:#8a94a6}
+.fp-svg #meta text{font:600 .45px Manrope,sans-serif;fill:#2b3440;letter-spacing:.08px}
+
+.fp-svg #greenery .pave{fill:#e4e8ec;stroke:#2b3440;stroke-width:.015}
+.fp-svg #greenery .ac{fill:#eef0f2;stroke:#8f979f;stroke-width:.015}
+.fp-svg #greenery .box{fill:#e4e8ec;stroke:#2b3440;stroke-width:.02}
+.fp-svg #greenery .planter{fill:#9cbf86;stroke:#6f9a5c;stroke-width:.015}
+.fp-svg #greenery .leaf1{fill:#6f9a5c}.fp-svg #greenery .leaf2{fill:#83ad6c}
+.fp-svg #roof .roof{fill:#dfe9d6;stroke:none}
+.fp-svg #roof .tuft1{fill:#b9cfa8}.fp-svg #roof .tuft2{fill:#a7c393}.fp-svg #roof .tuft3{fill:#c8dabb}
+.fp-svg #parapet .parapet{fill:#ffffff;stroke:#2b3440;stroke-width:.025}
+
+.fp-svg #parapet .border{fill:none;stroke:#8f979f;stroke-width:.03;stroke-dasharray:.15 .1}

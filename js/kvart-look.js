@@ -8,6 +8,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+const RAIL_H = 1.55, PLANE = 0.3, STOREY = 2.75, WIN_W = 2.4; // m: a stack of glass panes in one plane no taller than this is railing glass (dark at night)
 const CASTERS = new Set(['wall', 'stone', 'frame', 'glass', 'roof', 'greenroof', 'deck', 'soffit', 'pergola', 'fencemetal', 'wood', 'neon']);
 
 export function createLook({ renderer, scene, camera, COARSE, texUrl }) {
@@ -92,37 +93,68 @@ export function createLook({ renderer, scene, camera, COARSE, texUrl }) {
     const m = new THREE.MeshStandardMaterial({ color: 0x34485a, roughness: 0.05, metalness: 0.2, envMapIntensity: 1.8, flatShading: true });
     m.onBeforeCompile = (s) => {
       s.uniforms.uNight = U.uNight;
-      s.vertexShader = 'varying vec3 vWP;\n' + s.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      s.fragmentShader = `varying vec3 vWP; uniform float uNight;
+      s.vertexShader = 'attribute float aWin;\nvarying float vWin;\nvarying vec3 vWP;\n' + s.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWin = aWin;');
+      s.fragmentShader = `varying vec3 vWP; varying float vWin; uniform float uNight;
         float h31(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }\n` + s.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
           vec3 cell = floor(vec3(vWP.x / 3.1, (vWP.y + 3.3) / 2.9, vWP.z / 3.1));
           float hz = h31(cell + 17.0); diffuseColor.rgb *= 0.78 + 0.42 * hz;`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          { float gf = step(vWP.y, 3.6); float lit = step(0.66 - 0.3 * gf, h31(cell + 5.3));
-            vec3 warm = mix(vec3(1.0, 0.55, 0.25), vec3(1.0, 0.74, 0.46), h31(cell + 3.1));
-            totalEmissiveRadiance += warm * lit * uNight * (gf > 0.5 ? 1.6 : 0.55 + 0.35 * h31(cell + 9.7)); }`);
+          { // one random value per window (vWin, 0 on railing glass): a window is lit whole or not at all.
+            // Shopfronts have their own material, so this glass never lights by height.
+            float r = vWin, lit = step(0.64, r);
+            vec3 warm = mix(vec3(1.0, 0.55, 0.25), vec3(1.0, 0.74, 0.46), fract(r * 7.31));
+            totalEmissiveRadiance += warm * lit * uNight * (0.55 + 0.35 * fract(r * 13.7)); }`);
     };
     m.customProgramCacheKey = () => 'glassN';
     return m;
   };
   const std = (o) => new THREE.MeshStandardMaterial({ flatShading: true, roughness: 0.9, metalness: 0, ...o });
+  // world-space tiling (metres per tile) for the project's own Corona textures: the CAD UVs are useless (one tile per ~600 m),
+  // so albedo and, on desktop, the normal map are sampled by the face's dominant world axis. Normals perturb in world space.
+  const wtex = (m, { map, nrm, tile = 2, ns = 0.6, tint }) => {
+    const useN = HQ && nrm;
+    const prev = m.onBeforeCompile;
+    m.map = tex(map, 1); if (tint) m.color.set(tint);
+    if (useN) { m.normalMap = tex(nrm, 1, false); m.normalScale.set(ns, ns); }
+    m.onBeforeCompile = (s) => {
+      if (prev) prev(s);
+      s.uniforms.uTile = { value: tile };
+      if (!/varying vec3 vWP;/.test(s.vertexShader)) s.vertexShader = 'varying vec3 vWP;\n' + s.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      if (!/varying vec3 vWP;/.test(s.fragmentShader)) s.fragmentShader = 'varying vec3 vWP;\n' + s.fragmentShader;
+      s.fragmentShader = 'uniform float uTile;\n' + s.fragmentShader
+        .replace('#include <map_fragment>', `
+          vec3 wfn = normalize(cross(dFdx(vWP), dFdy(vWP))); vec3 wan = abs(wfn);
+          vec2 wuv; vec3 wT, wB;
+          if (wan.y >= wan.x && wan.y >= wan.z) { wuv = vWP.xz; wT = vec3(1., 0., 0.); wB = vec3(0., 0., 1.); }
+          else if (wan.x >= wan.z) { wuv = vWP.zy; wT = vec3(0., 0., 1.); wB = vec3(0., 1., 0.); }
+          else { wuv = vWP.xy; wT = vec3(1., 0., 0.); wB = vec3(0., 1., 0.); }
+          wuv /= uTile;
+          diffuseColor *= texture2D(map, wuv);`)
+        .replace('#include <normal_fragment_maps>', useN ? `
+          { vec3 mn = texture2D(normalMap, wuv).xyz * 2.0 - 1.0; mn.xy *= normalScale;
+            vec3 wn = normalize(wT * mn.x + wB * mn.y + wfn * mn.z);
+            normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }` : '');
+    };
+    const k = m.customProgramCacheKey; m.customProgramCacheKey = function () { return k.call(this) + 'w' + map + tile + (useN ? 'n' : ''); };
+    return m;
+  };
 
   const M = {
     stone: detailed(std({ color: 0xe6dac4, roughness: 0.7 }), 0.3, 0.06, 0.3, 1), // cream stone cladding
-    roof: detailed(std({ color: 0xa3a19b, roughness: 0.96 }), 0.18, 0.14),
+    roof: wtex(std({ color: 0xd8d4cc, roughness: 0.98 }), { map: 'gravel.webp', nrm: 'gravel-n.webp', tile: 1.1, ns: 0.5 }), // pebble ballast on the flat roofs
     frame: std({ color: 0x2d3034, roughness: 0.45, metalness: 0.35 }),
     glass: glassMat(),
-    greenroof: std({ map: tex('grass.webp', 1), color: 0xb7cf96, roughness: 1 }),
+    greenroof: wtex(std({ color: 0xc5d6a5, roughness: 1 }), { map: 'grass2.webp', nrm: 'grass2-n.webp', tile: 1.6, ns: 0.5 }),
     deck: std({ map: tex('deck.webp', 1), color: 0xc9bfb2, roughness: 0.85 }),
     soffit: std({ color: 0xefebe4, roughness: 0.9 }),
     pergola: std({ color: 0x3c3834, roughness: 0.5, metalness: 0.45 }),
     neon: new THREE.MeshStandardMaterial({ color: 0xd8cbb5, emissive: 0xffc77a, emissiveIntensity: 0, roughness: 0.6 }),
     fencemetal: std({ color: 0x3a3d42, roughness: 0.5, metalness: 0.4 }),
     wood: std({ color: 0x8c6a48, roughness: 0.8 }),
-    asphalt: detailed(std({ color: 0x5e5d5b, roughness: 0.95 }), 0.22, 0.16),
-    asphalt2: detailed(std({ color: 0x53524f, roughness: 0.95 }), 0.22, 0.16),
-    lawn: std({ map: tex('paving.webp', 1), color: 0xc9d8ae, roughness: 1 }),
+    asphalt: wtex(std({ color: 0xb9b7b3, roughness: 0.95 }), { map: 'asphalt.webp', nrm: 'asphalt-n.webp', tile: 2.4, ns: 0.35 }),
+    asphalt2: wtex(std({ color: 0xa9a7a3, roughness: 0.95 }), { map: 'asphalt.webp', nrm: 'asphalt-n.webp', tile: 2.4, ns: 0.35 }),
+    lawn: wtex(std({ color: 0xd9e4c2, roughness: 1 }), { map: 'grass2.webp', nrm: 'grass2-n.webp', tile: 2.2, ns: 0.6 }),
     paving: std({ map: tex('sidewalk.webp', 1), color: 0xe2ddd4, roughness: 0.9 }),
     curb: detailed(std({ color: 0xcdc9c1, roughness: 0.9 }), 0.4, 0.08),
     concrete: detailed(std({ color: 0xbab6ae, roughness: 0.92 }), 0.3, 0.1),
@@ -130,11 +162,12 @@ export function createLook({ renderer, scene, camera, COARSE, texUrl }) {
     courtyard: detailed(std({ color: 0xd9d1c3, roughness: 0.9 }), 0.45, 0.14),
   };
   M.wall = M.stone; // the CAD splits one facade into two materials by lamella: both get the same cladding and zoning
-  const ctxMat = detailed(std({ color: 0xdcd6cc, roughness: 0.95 }), 0.12, 0.05); // surrounding buildings: calm massing model
+  const ctxMat = detailed(std({ color: 0xe4ded3, roughness: 0.95 }), 0.12, 0.05); // surrounding buildings: calm massing model
 
   // the courtyard deck shares one CAD material with some roads: carve the triangles inside the courtyard outline into their own mesh
   const inPoly = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
   function carveCourt(root, P) {
+    const PS = Array.isArray(P[0][0]) ? P : [P];
     root.updateMatrixWorld(true);
     const hits = []; root.traverse((o) => { if (o.isMesh && /^asphalt2/.test(o.name)) hits.push(o); });
     const v = new THREE.Vector3();
@@ -144,7 +177,7 @@ export function createLook({ renderer, scene, camera, COARSE, texUrl }) {
       for (let t = 0; t < n; t += 3) {
         let cx = 0, cz = 0;
         for (let k = 0; k < 3; k++) { v.fromBufferAttribute(pos, idx ? idx[t + k] : t + k).applyMatrix4(o.matrixWorld); cx += v.x; cz += v.z; }
-        (inPoly(cx / 3, cz / 3, P) ? b : a).push(idx ? idx[t] : t, idx ? idx[t + 1] : t + 1, idx ? idx[t + 2] : t + 2);
+        (PS.some((Q) => inPoly(cx / 3, cz / 3, Q)) ? b : a).push(idx ? idx[t] : t, idx ? idx[t + 1] : t + 1, idx ? idx[t + 2] : t + 2);
       }
       if (!b.length) continue;
       const gB = new THREE.BufferGeometry(); for (const k in g.attributes) gB.setAttribute(k, g.attributes[k]); gB.setIndex(b);
@@ -189,9 +222,115 @@ export function createLook({ renderer, scene, camera, COARSE, texUrl }) {
     U.uMask.value = tx; U.uMO.value.set(x0, z0); U.uMS.value.set(W * R, H * R);
   }
 
+  // glass panels: window glazing vs balcony-railing glass. Panels are connected pieces of the merged glass mesh;
+  // railing glass is a strip about 1.1 m high; window and door glazing (incl. transoms) light up at night, a whole bay at a time.
+  function tagWindows(root) {
+    root.updateMatrixWorld(true);
+    const solids = []; root.traverse((o) => { if (o.isMesh && /^(stone|wall|soffit|roof|deck|misc)/.test(o.name)) solids.push(o); });
+    root.traverse((o) => {
+      if (!o.isMesh || !/^glass/.test(o.name)) return;
+      const g = o.geometry, P = g.attributes.position, I = g.index, nV = P.count, nT = I ? I.count : nV;
+      const par = new Int32Array(nV); for (let i = 0; i < nV; i++) par[i] = i;
+      const find = (i) => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+      const uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[b] = a; };
+      const key = new Map(), q = 100;
+      for (let i = 0; i < nV; i++) { const k = Math.round(P.getX(i) * q) + ',' + Math.round(P.getY(i) * q) + ',' + Math.round(P.getZ(i) * q); const j = key.get(k); if (j === undefined) key.set(k, i); else uni(j, i); }
+      for (let t = 0; t < nT; t += 3) { const a = I ? I.getX(t) : t, b = I ? I.getX(t + 1) : t + 1, c = I ? I.getX(t + 2) : t + 2; uni(a, b); uni(a, c); }
+      const e = o.matrixWorld.elements, lo = new Map(), hi = new Map();
+      for (let i = 0; i < nV; i++) { const r = find(i), y = e[1] * P.getX(i) + e[5] * P.getY(i) + e[9] * P.getZ(i) + e[13]; lo.set(r, Math.min(lo.has(r) ? lo.get(r) : 1e9, y)); hi.set(r, Math.max(hi.has(r) ? hi.get(r) : -1e9, y)); }
+      // per panel: footprint box in plan (x, z) and height range. A low pane is railing glass unless more glazing sits
+      // directly above it in the same plane (then it is the lower pane of a window). Window panes stacked in one plane
+      // form one window and light up together.
+      const ids = [...lo.keys()], idx = new Map(ids.map((r, i) => [r, i])), N = ids.length;
+      const bx0 = new Float32Array(N).fill(1e9), bx1 = new Float32Array(N).fill(-1e9), bz0 = new Float32Array(N).fill(1e9), bz1 = new Float32Array(N).fill(-1e9);
+      for (let i = 0; i < nV; i++) {
+        const k = idx.get(find(i)), x = e[0] * P.getX(i) + e[4] * P.getY(i) + e[8] * P.getZ(i) + e[12], z = e[2] * P.getX(i) + e[6] * P.getY(i) + e[10] * P.getZ(i) + e[14];
+        if (x < bx0[k]) bx0[k] = x; if (x > bx1[k]) bx1[k] = x; if (z < bz0[k]) bz0[k] = z; if (z > bz1[k]) bz1[k] = z;
+      }
+      const y0 = ids.map((r) => lo.get(r)), y1 = ids.map((r) => hi.get(r));
+      const G = 3, grid = new Map(), gk = (x, z) => Math.floor(x / G) + ',' + Math.floor(z / G);
+      for (let k = 0; k < N; k++) for (let gx = Math.floor(bx0[k] / G); gx <= Math.floor(bx1[k] / G); gx++) for (let gz = Math.floor(bz0[k] / G); gz <= Math.floor(bz1[k] / G); gz++) {
+        const key = gx + ',' + gz; if (!grid.has(key)) grid.set(key, []); grid.get(key).push(k);
+      }
+      const near = (k) => { const out = new Set(); for (let gx = Math.floor(bx0[k] / G) - 1; gx <= Math.floor(bx1[k] / G) + 1; gx++) for (let gz = Math.floor(bz0[k] / G) - 1; gz <= Math.floor(bz1[k] / G) + 1; gz++) (grid.get(gx + ',' + gz) || []).forEach((j) => j !== k && out.add(j)); return out; };
+      const gap = (a, b) => Math.hypot(Math.max(0, bx0[a] - bx1[b], bx0[b] - bx1[a]), Math.max(0, bz0[a] - bz1[b], bz0[b] - bz1[a]));
+      const rail = new Uint8Array(N), gp = new Int32Array(N); for (let k = 0; k < N; k++) gp[k] = k;
+      const gf = (i) => { while (gp[i] !== i) { gp[i] = gp[gp[i]]; i = gp[i]; } return i; };
+      // panes of one window touch in the same plane (stacked or side by side); a window never spans more than a storey,
+      // so stacked loggias on successive floors stay separate windows
+      const g0 = Float32Array.from(y0), g1 = Float32Array.from(y1), gx0 = Float32Array.from(bx0), gx1 = Float32Array.from(bx1), gz0 = Float32Array.from(bz0), gz1 = Float32Array.from(bz1);
+      for (let k = 0; k < N; k++) {
+        for (const j of near(k)) {
+          if (gap(k, j) > PLANE) continue;
+          const vg = Math.max(y0[j] - y1[k], y0[k] - y1[j]), ov = Math.min(y1[k], y1[j]) - Math.max(y0[k], y0[j]);
+          if (!(vg > -0.15 && vg < 0.45) && !(ov > 0.5 * Math.min(y1[k] - y0[k], y1[j] - y0[j]))) continue;
+          const a2 = gf(k), b2 = gf(j); if (a2 === b2) continue;
+          const lo2 = Math.min(g0[a2], g0[b2]), hi2 = Math.max(g1[a2], g1[b2]);
+          if (hi2 - lo2 > STOREY) continue;
+          // ...and is no wider than one window, so a ribbon of glazing along a facade does not light up as one piece
+          const x0m = Math.min(gx0[a2], gx0[b2]), x1m = Math.max(gx1[a2], gx1[b2]), z0m = Math.min(gz0[a2], gz0[b2]), z1m = Math.max(gz1[a2], gz1[b2]);
+          if (Math.hypot(x1m - x0m, z1m - z0m) > WIN_W) continue;
+          gp[b2] = a2; g0[a2] = lo2; g1[a2] = hi2; gx0[a2] = x0m; gx1[a2] = x1m; gz0[a2] = z0m; gz1[a2] = z1m;
+        }
+      }
+      // a stack of panes in one plane is one opening: if the whole stack is no taller than a railing, it is railing glass
+      const sy0 = new Map(), sy1 = new Map();
+      for (let k = 0; k < N; k++) { const r = gf(k); sy0.set(r, Math.min(sy0.has(r) ? sy0.get(r) : 1e9, y0[k])); sy1.set(r, Math.max(sy1.has(r) ? sy1.get(r) : -1e9, y1[k])); }
+      for (let k = 0; k < N; k++) { const r = gf(k); if (sy1.get(r) - sy0.get(r) <= RAIL_H) rail[k] = 1; }
+      // a window sits under a lintel: wall or stone right above its top. Railing glass (balconies, loggia boxes, roof
+      // terraces) has open air above it. Probe the solid facade 0.1–0.7 m above each opening.
+      const roots = [...new Set(Array.from({ length: N }, (_, k) => gf(k)))].filter((r) => !rail[r]);
+      const fx0 = new Map(), fx1 = new Map(), fz0 = new Map(), fz1 = new Map();
+      for (let k = 0; k < N; k++) { const r = gf(k); if (rail[r]) continue;
+        fx0.set(r, Math.min(fx0.has(r) ? fx0.get(r) : 1e9, bx0[k])); fx1.set(r, Math.max(fx1.has(r) ? fx1.get(r) : -1e9, bx1[k]));
+        fz0.set(r, Math.min(fz0.has(r) ? fz0.get(r) : 1e9, bz0[k])); fz1.set(r, Math.max(fz1.has(r) ? fz1.get(r) : -1e9, bz1[k])); }
+      const C = 0.25, ck = (x, z) => (Math.floor(x / C) + 4096) * 8192 + Math.floor(z / C) + 4096, need = new Map(), probes = new Map();
+      for (const r of roots) {
+        const pts = []; for (let t = 1; t <= 5; t++) { const f = t / 6, x = fx0.get(r) + (fx1.get(r) - fx0.get(r)) * f, z = fz0.get(r) + (fz1.get(r) - fz0.get(r)) * f; pts.push([x, z]); }
+        probes.set(r, pts);
+        for (const [x, z] of pts) for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) need.set(ck(x + dx * C, z + dz * C), null);
+      }
+      const SL = 0.2;
+      solids.forEach((m) => {
+        const P2 = m.geometry.attributes.position, I2 = m.geometry.index, n2 = I2 ? I2.count : P2.count, E = m.matrixWorld.elements;
+        const vx = (i) => [E[0] * P2.getX(i) + E[4] * P2.getY(i) + E[8] * P2.getZ(i) + E[12], E[1] * P2.getX(i) + E[5] * P2.getY(i) + E[9] * P2.getZ(i) + E[13], E[2] * P2.getX(i) + E[6] * P2.getY(i) + E[10] * P2.getZ(i) + E[14]];
+        for (let t = 0; t < n2; t += 3) {
+          const a = vx(I2 ? I2.getX(t) : t), b = vx(I2 ? I2.getX(t + 1) : t + 1), c = vx(I2 ? I2.getX(t + 2) : t + 2);
+          const L = Math.max(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]), Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]));
+          const n = Math.min(300, Math.ceil(L / 0.24));
+          for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) {
+            const u = i / n, v = j / n, x = a[0] + (b[0] - a[0]) * u + (c[0] - a[0]) * v, z = a[2] + (b[2] - a[2]) * u + (c[2] - a[2]) * v;
+            const key = ck(x, z); if (!need.has(key)) continue;
+            let col = need.get(key); if (!col) { col = new Uint32Array(8); need.set(key, col); }
+            const s = Math.floor((a[1] + (b[1] - a[1]) * u + (c[1] - a[1]) * v) / SL); if (s >= 0 && s < 256) col[s >> 5] |= 1 << (s & 31);
+          }
+        }
+      });
+      const solidAt = (x, z, ya, yb) => {
+        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+          const col = need.get(ck(x + dx * C, z + dz * C)); if (!col) continue;
+          for (let s = Math.max(0, Math.floor(ya / SL)); s <= Math.min(255, Math.floor(yb / SL)); s++) if (col[s >> 5] & (1 << (s & 31))) return true;
+        }
+        return false;
+      };
+      const noLintel = new Set();
+      for (const r of roots) { const top = sy1.get(r), pts = probes.get(r); let hit = 0; for (const [x, z] of pts) if (solidAt(x, z, top + 0.1, top + 0.7)) hit++; if (hit < 2) noLintel.add(r); }
+      for (let k = 0; k < N; k++) if (noLintel.has(gf(k))) rail[k] = 1;
+      const hash = (a) => { let h = Math.imul(a ^ 0x9e3779b9, 2654435761); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
+      const val = new Map();
+      for (let k = 0; k < N; k++) val.set(ids[k], rail[k] ? 0 : 0.002 + 0.997 * hash(gf(k) + 1));
+      const w = new Float32Array(nV);
+      for (let i = 0; i < nV; i++) w[i] = val.get(find(i));
+      g.setAttribute('aWin', new THREE.BufferAttribute(w, 1));
+    });
+  }
+
   function applyModel(root, opts = {}) {
     if (opts.court) carveCourt(root, opts.court);
     buildBayMask(root);
+    // window/railing tagging takes a moment on big models: run it when the browser is idle, then redraw
+    const tag = () => { tagWindows(root); if (typeof window !== 'undefined') window.dispatchEvent(new Event('kv:windows')); };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(tag, { timeout: 3000 }); else setTimeout(tag, 600);
     root.traverse((o) => {
       if (!o.isMesh) return;
       const cat = o.name.replace(/[._]\d+$/, '');

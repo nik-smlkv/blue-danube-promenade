@@ -61,7 +61,7 @@
       if (s.imgs[i]) continue;
       const im = new Image(); im.decoding = 'async';
       active++;
-      im.onload = () => { s.ok[i] = 1; active--; dirty = true; pump(); };
+      im.onload = () => { s.ok[i] = 1; active--; dirty = true; pump(); if (window.__bdProg && s.dir.indexOf('/fly-') > 0) { let k = 0; for (let j = 0; j < s.n; j++) k += s.ok[j]; window.__bdProg('intro', k / s.n); } };
       im.onerror = () => { active--; pump(); };
       im.src = s.dir + String(i + 1).padStart(3, '0') + '.webp';
       s.imgs[i] = im;
@@ -151,7 +151,7 @@
   };
 
   let lastP = -1, lastCap = '';
-  const setCap = (kind) => { if (kind === lastCap) return; lastCap = kind; cap.textContent = cap.dataset[kind]; };
+  const setCap = (kind) => { if (kind === lastCap || !cap) return; lastCap = kind; cap.textContent = cap.dataset[kind] || ''; cap.hidden = !cap.textContent; };
 
   let auto = 0;
   let orbQueued = false;

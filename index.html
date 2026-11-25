@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue Danube Promenade — stanovi do 40 m² u lamelama 5 i 6 · Zemun, Beograd</title>
-<meta name="description" content="Blue Danube Promenade — stambeno-poslovni kompleks od osam lamela oko zajedničkog unutrašnjeg dvorišta, na obodu naselja Altina u Zemunu, Beograd. U fokusu prodaje: lamele 5 i 6, stanovi do 40 m² sa originalnim osnovama.">
+<title>Blue Danube Promenade — stanovi u lamelama 5 i 6 · Altina, Zemun, Beograd</title>
+<meta name="description" content="Blue Danube Promenade — stambeno-poslovni kompleks od osam lamela oko zajedničkog unutrašnjeg dvorišta, na obodu naselja Altina u Zemunu, Beograd. U prodaji: lamele 5 i 6 — 303 stana, od garsonjera do četvorosobnih, sa osnovama i 3D prikazom.">
 <meta name="theme-color" content="#0e131b">
 <link rel="alternate" hreflang="sr-Latn" href="index.html">
 <link rel="alternate" hreflang="ru" href="ru.html">
@@ -14,27 +14,143 @@
 <link rel="preload" as="image" href="img/intro/facade-day.webp" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/intro/facade-day-m.webp" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv8">
+<link rel="stylesheet" href="styles.css?v=kv58">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== PRELOADER — logo builds with the real loading progress (page, fonts, intro frames, 3D model) ===== */
+html.bd-loading, html.bd-loading body { overflow: hidden; }
+#bd-preloader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #0d1e42 0%, #08162f 60%, #061127 100%); transition: opacity .8s ease, visibility .8s ease; }
+#bd-preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#bd-preloader svg { width: min(72vw, 640px); height: auto; overflow: visible; }
+#bd-preloader .bd-ripple { fill: none; stroke: #1e40af; stroke-width: 2; opacity: 0; animation: bd-ripple 3.2s ease-out .6s infinite; transform-origin: 1217px 595px; }
+#bd-preloader .bd-ripple.r2 { animation-delay: 2.2s; }
+@keyframes bd-ripple { 0% { opacity: .35; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+#bd-preloader .bd-loop { fill: none; stroke: url(#bd-blue); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#bd-preloader .bd-stem { fill: url(#bd-blue); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
+#bd-preloader .bd-sheen { transform: translateX(-900px); }
+#bd-preloader.is-done .bd-sheen { animation: bd-sheen 1.1s ease-in-out forwards; }
+@keyframes bd-sheen { to { transform: translateX(900px); } }
+#bd-preloader .bd-title { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #fff; }
+#bd-preloader .bd-title tspan { opacity: 0; }
+#bd-preloader .bd-sub { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #2246b8; opacity: 0; }
+#bd-preloader .bd-track { stroke: rgba(34, 70, 184, .25); stroke-width: 3; stroke-linecap: round; }
+#bd-preloader .bd-progress { fill: none; stroke: #3b62d6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 1000; }
+#bd-preloader .bd-pct { font: 600 44px/1 Montserrat, Arial, sans-serif; fill: rgba(255, 255, 255, .55); letter-spacing: 4px; }
+@media (prefers-reduced-motion: reduce) { #bd-preloader .bd-ripple { animation: none; } #bd-preloader.is-done .bd-sheen { animation: none; } }
+</style>
 </head>
 <body>
+<!-- PRELOADER: the logo is drawn as the site actually loads; hides when everything (incl. the 3D model) is ready -->
+<div id="bd-preloader" role="progressbar" aria-label="Učitavanje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="380 220 1760 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="bd-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16308f"/><stop offset="1" stop-color="#1b3fa6"/></linearGradient>
+      <linearGradient id="bd-sheen-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#9fb6ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="bd-mark-mask"><path d="M1505 595C1505 669.5 1444.5 730 1370 730C1295 730 1250 660 1217.5 595C1185 530 1140 460 1065 460C990.5 460 930 520.5 930 595C930 669.5 990.5 730 1065 730C1140 730 1185 660 1217.5 595C1250 530 1295 460 1370 460C1444.5 460 1505 520.5 1505 595Z" fill="none" stroke="#fff" stroke-width="74"/><rect x="893" y="321" width="74" height="274" fill="#fff"/><polygon points="1468,329 1542,260 1542,595 1468,595" fill="#fff"/></mask>
+    </defs>
+    <circle class="bd-ripple" cx="1217" cy="595" r="260"/><circle class="bd-ripple r2" cx="1217" cy="595" r="260"/>
+    <rect class="bd-stem b" x="893" y="321" width="74" height="274"/>
+    <polygon class="bd-stem d" points="1468,329 1542,260 1542,595 1468,595"/>
+    <path class="bd-loop" pathLength="1" d="M1505 595C1505 669.5 1444.5 730 1370 730C1295 730 1250 660 1217.5 595C1185 530 1140 460 1065 460C990.5 460 930 520.5 930 595C930 669.5 990.5 730 1065 730C1140 730 1185 660 1217.5 595C1250 530 1295 460 1370 460C1444.5 460 1505 520.5 1505 595Z"/>
+    <g mask="url(#bd-mark-mask)"><rect class="bd-sheen" x="800" y="240" width="260" height="520" fill="url(#bd-sheen-grad)"/></g>
+    <text class="bd-title" x="1236" y="1020" font-size="196" text-anchor="middle" letter-spacing="14"><tspan>B</tspan><tspan>L</tspan><tspan>U</tspan><tspan>E</tspan><tspan> D</tspan><tspan>A</tspan><tspan>N</tspan><tspan>U</tspan><tspan>B</tspan><tspan>E</tspan></text>
+    <text class="bd-sub" x="1240" y="1166" font-size="96" text-anchor="middle" letter-spacing="62">PROMENADE</text>
+    <line class="bd-track" x1="1010" y1="1250" x2="1470" y2="1250"/>
+    <line class="bd-progress" x1="1010" y1="1250" x2="1470" y2="1250"/>
+    <text class="bd-pct" x="1240" y="1300" text-anchor="middle">0%</text>
+  </svg>
+</div>
+<script>
+(function () {
+  /* Progress = weighted parts. Parts report 0..1 through window.__bdProg(key, value).
+     dom/load/fonts come from the browser; intro = first scroll sequence; model = 3D bytes; kv = 3D scene ready. */
+  var W = { dom: .1, load: .15, fonts: .05, intro: .2, model: .4, kv: .1 };
+  var P = { dom: 0, load: 0, fonts: 0, intro: 0, model: 0, kv: 0 };
+  var el = document.getElementById('bd-preloader'), html = document.documentElement;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAX_WAIT = 20000, MIN_SHOW = 1600, t0 = Date.now(), shown = 0, done = false, raf = 0, last = 0;
+  html.classList.add('bd-loading');
+  var q = function (s) { return el.querySelector(s); };
+  var loop = q('.bd-loop'), stems = el.querySelectorAll('.bd-stem'), letters = el.querySelectorAll('.bd-title tspan'), sub = q('.bd-sub'), bar = q('.bd-progress'), pct = q('.bd-pct');
+  var seg = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); };
+  var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+  window.__bdProg = function (k, v) { if (k in P && v > P[k]) P[k] = Math.min(1, v); };
+  function target() { var t = 0; for (var k in W) t += W[k] * P[k]; return t > .999 ? 1 : t; }
+  function paint(p) {
+    loop.style.strokeDashoffset = String(1 - ease(seg(p, 0, .5)));
+    loop.style.strokeWidth = String(6 + 68 * ease(seg(p, .45, .62)));
+    stems[0].style.transform = 'scaleY(' + ease(seg(p, .6, .74)) + ')';
+    stems[1].style.transform = 'scaleY(' + ease(seg(p, .66, .8)) + ')';
+    for (var i = 0; i < letters.length; i++) letters[i].style.opacity = String(seg(p, .78 + i * .014, .8 + i * .014));
+    sub.style.opacity = String(seg(p, .93, 1));
+    bar.style.strokeDasharray = (460 * p).toFixed(1) + ' 1000';
+    var n = Math.round(p * 100); pct.textContent = n + '%'; el.setAttribute('aria-valuenow', String(n));
+  }
+  function tick(now) {
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .016; last = now;
+    var tg = target(), late = Date.now() - t0 > MAX_WAIT;
+    if (late) tg = 1;
+    // follow the real progress smoothly; never run ahead of it, never go back
+    var speed = RM ? 1 : (tg >= 1 ? 2.2 : 1.6);
+    shown = Math.min(tg, shown + Math.max((tg - shown) * Math.min(1, dt * speed), dt * .04));
+    if (tg >= 1 && 1 - shown < .004) shown = 1;
+    paint(shown);
+    if (shown >= 1 && Date.now() - t0 >= MIN_SHOW) return finish();
+    raf = requestAnimationFrame(tick);
+  }
+  function finish() {
+    if (done) return; done = true; el.classList.add('is-done');
+    setTimeout(function () {
+      el.classList.add('is-hidden'); html.classList.remove('bd-loading');
+      if (window.__lenis) window.__lenis.start();
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(function () { el.remove(); }, 900);
+    }, RM ? 0 : 700);
+  }
+  // browser parts
+  if (document.readyState !== 'loading') P.dom = 1; else document.addEventListener('DOMContentLoaded', function () { P.dom = 1; });
+  if (document.readyState === 'complete') P.load = 1; else window.addEventListener('load', function () { P.load = 1; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { P.fonts = 1; }); else P.fonts = 1;
+  // load-time creep for the page part (images/fonts in flight)
+  var creep = setInterval(function () { if (P.load < 1) P.load = Math.max(P.load, Math.min(.9, P.load + .05)); else clearInterval(creep); }, 250);
+  // pages without the intro / 3D block: those parts count as done
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.querySelector('[data-intro]')) P.intro = 1;
+    if (!document.getElementById('kvart')) { P.model = 1; P.kv = 1; return; }
+    // start the 3D block right away, so the model is in memory before the visitor scrolls to it
+    var n = 0; (function kick() { if (window.__kvStart) window.__kvStart(); else if (n++ < 100) setTimeout(kick, 100); else { P.model = 1; P.kv = 1; } })();
+  });
+  // the intro only streams frames after the load event: give it a moment, then don't wait for the whole sequence
+  window.addEventListener('load', function () { setTimeout(function () { if (P.intro < .35) P.intro = Math.max(P.intro, .35); }, 6000); });
+  window.__bdProg('intro', 0);
+  raf = requestAnimationFrame(tick);
+})();
+</script>
 <a class="skip" href="#stanovi">Preskoči na izbor stanova</a>
 
 <header class="site-header" id="top">
   <a class="wordmark" href="#intro" aria-label="Blue Danube Promenade — na početak"><img class="wm-logo" src="img/brand/logo-bd-ink.webp" width="103" height="58" alt="Blue Danube Promenade"></a>
   <nav class="main-nav" aria-label="Glavna navigacija">
     <a href="#kvart">Kvart</a>
-    <a href="#arhitektura">Arhitektura</a>
-    <a href="#partner">Prizemlje</a>
-    <a href="#dvor">Dvorište</a>
+    <a href="#lokacija">Lokacija</a><a href="#dvoriste">Dvorište</a><a href="#lokali">Lokali</a>
     <a href="#stanovi">Stanovi</a>
+    <a href="#enterijer">Enterijer</a>
   </nav>
   <div class="header-right">
     <nav class="lang-switch" aria-label="Jezik stranice">
       <a href="index.html" hreflang="sr-Latn" aria-current="page" title="Srpski (latinica)"><span class="sr">Srpski: </span>SR</a><span class="sep" aria-hidden="true">/</span><a href="ru.html" hreflang="ru" lang="ru" title="Русский"><span class="sr">Русский: </span>RU</a>
     </nav>
-    <a class="btn btn-cta" href="#stanovi" data-cta><span class="long">Pronađite stan</span><span class="short">Stanovi</span></a>
+    <div class="cta-wrap">
+      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Pronađite stan</span><span class="short">Stanovi</span></a>
+      <div class="cta-menu" id="cta-menu" hidden>
+        <a href="#stanovi" data-pick="filter"><span><b>Filter po karakteristikama</b><small>Struktura, površina, sprat, strana sveta</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        <a href="#kvart" data-pick="3d"><span><b>Vizuelni izbor stanova</b><small>Lamela → sprat → stan, u 3D modelu</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -42,10 +158,11 @@
   <ol>
     <li><a href="#intro" data-label="Početak"><span class="sr">Početak</span></a></li>
     <li><a href="#kvart" data-label="Kvart"><span class="sr">Kvart</span></a></li>
-    <li><a href="#arhitektura" data-label="Arhitektura"><span class="sr">Arhitektura</span></a></li>
-    <li><a href="#partner" data-label="Prizemlje"><span class="sr">Prizemlje</span></a></li>
-    <li><a href="#dvor" data-label="Dvorište"><span class="sr">Dvorište</span></a></li>
+    <li><a href="#lokacija" data-label="Lokacija"><span class="sr">Lokacija</span></a></li>
+    <li><a href="#dvoriste" data-label="Dvorište"><span class="sr">Dvorište</span></a></li>
+    <li><a href="#lokali" data-label="Lokali"><span class="sr">Lokali</span></a></li>
     <li><a href="#stanovi" data-label="Izbor stanova"><span class="sr">Izbor stanova</span></a></li>
+    <li><a href="#enterijer" data-label="Enterijer"><span class="sr">Enterijer</span></a></li>
     <li><a href="#zayavka" data-label="Zahtev"><span class="sr">Zahtev</span></a></li>
   </ol>
 </nav>
@@ -68,9 +185,9 @@
         <img data-src="img/intro/facade-night.webp" width="1600" height="900" alt="" decoding="async">
       </picture>
       <canvas class="intro-canvas"></canvas>
-      <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp"><img data-src="img/intro/morning-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
-      <div class="intro-scene" data-scene="1"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/day-m.webp"><img data-src="img/intro/day-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
-      <div class="intro-scene" data-scene="2"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/evening-m.webp"><img data-src="img/intro/evening-1600.webp" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp?v=2"><img data-src="img/intro/morning-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="1"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/day-m.webp?v=2"><img data-src="img/intro/day-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
+      <div class="intro-scene" data-scene="2"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/evening-m.webp?v=2"><img data-src="img/intro/evening-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
       <div class="intro-scene intro-final" data-scene="3"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/pull-m/048.webp"><img data-src="img/intro/pull-d/048.webp" width="1152" height="648" alt="" decoding="async"></picture></div>
       <div class="intro-veil"></div>
     </div>
@@ -101,14 +218,14 @@
       <p class="intro-kicker">Blue Danube Promenade</p>
       <h2 class="intro-h2">Sve ovo — na jednoj adresi.</h2>
       <p class="intro-line">Osam lamela, zajedničko dvorište i poslovni prostori u prizemlju.</p>
-      <p class="offer-pill"><span class="offer-kicker">U fokusu prodaje</span><span class="offer-main">Lamele 5 i 6 · Stanovi do 40&nbsp;m²</span></p>
+      <p class="offer-pill"><span class="offer-kicker">U prodaji</span><span class="offer-main">Lamele 5 i 6 · 303 stana · 30–111&nbsp;m²</span></p>
       <a class="btn btn-cta btn-hero" href="#stanovi">Pogledajte stanove <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
     </div>
 
     <ol class="intro-day" aria-label="Dan u kompleksu">
       <li data-day="2">Jutro</li><li data-day="3">Dan</li><li data-day="4">Veče</li>
     </ol>
-    <p class="intro-cap" data-v="Vizualizacija na osnovu 3D modela" data-i="Ilustracija">Vizualizacija na osnovu 3D modela</p>
+    <p class="intro-cap" data-v="" data-i="Ilustracija" hidden></p>
     <div class="intro-hint" aria-hidden="true"><span>Skrolujte</span><i></i></div>
     <a class="intro-skip" href="#kvart">Preskoči uvod</a>
     <div class="intro-bar" aria-hidden="true"><i></i></div>
@@ -116,7 +233,7 @@
 </section>
 
 <!-- 1 · KVART — interactive 3D: overview, surroundings, lamellas, courtyard, ground floor -->
-<section class="chapter kv is-night" id="kvart" aria-labelledby="kv-title" data-chapter data-kvart>
+<section class="chapter kv" id="kvart" aria-labelledby="kv-title" data-chapter data-kvart>
   <div class="kv-stage">
     <picture class="kv-poster" aria-hidden="true">
       <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/orb-m/097.webp" type="image/webp">
@@ -127,8 +244,8 @@
     <p class="kv-status" role="status" hidden></p>
     <div class="kv-tools">
       <div class="kv-seg" role="group" aria-label="Osvetljenje">
-        <button type="button" data-kv-mode="day" aria-pressed="false">Dan</button>
-        <button type="button" data-kv-mode="night" aria-pressed="true">Veče</button>
+        <button type="button" data-kv-mode="day" aria-pressed="true">Dan</button>
+        <button type="button" data-kv-mode="night" aria-pressed="false">Veče</button>
       </div>
       <div class="kv-seg kv-zoom" role="group" aria-label="Uvećanje modela">
         <button type="button" data-kv-zoom="in" aria-label="Približi">+</button>
@@ -162,218 +279,197 @@
     </div>
     <div class="kv-info" id="kv-info-pregled" role="tabpanel" aria-labelledby="kv-tab-pregled" data-info="pregled">
       <p class="kv-lede">Osam lamela spojeno je u zatvoreni gradski blok oko zajedničkog dvorišta, na obodu naselja Altina u Zemunu.</p>
-      <p class="kv-meta">P + 9 + Ps · do 36,5 m</p>
+      <p class="kv-meta">P + 9 + Ps · do 36,4 m</p>
     </div>
     <div class="kv-info" id="kv-info-okruzenje" role="tabpanel" aria-labelledby="kv-tab-okruzenje" data-info="okruzenje" hidden>
-      <p class="kv-lede">Kompleks se nalazi na obodu naselja Altina, u opštini Zemun. Okružuju ga magistrala T6, auto-put Beograd&nbsp;– Novi Sad i ulice S126 i S133&nbsp;– Ratarski put.</p>
+      <p class="kv-lede">Kompleks se nalazi na obodu naselja Altina, u opštini Zemun. Okružuju ga magistrala T6, auto-put Beograd&nbsp;— Novi Sad i ulice S126 i S133&nbsp;— Ratarski put.</p>
       <p class="kv-body">U neposrednoj blizini nalazi se Regionalni poštanski centar Pošte Srbije.</p>
-      <p class="kv-meta">Udaljenosti i vreme putovanja biće objavljeni naknadno.</p>
+      <p class="kv-meta">Udaljenosti i vreme putovanja — u odeljku <a href="#lokacija">Lokacija</a><a href="#dvoriste">Dvorište</a><a href="#lokali">Lokali</a>.</p>
     </div>
     <div class="kv-info" id="kv-info-lamele" role="tabpanel" aria-labelledby="kv-tab-lamele" data-info="lamele" hidden>
       <p class="kv-lede" data-kv-lam-title>Izaberite lamelu na modelu.</p>
-      <p class="kv-body" data-kv-lam-text>Lamele 5 i 6 su u fokusu prodaje&nbsp;– stanovi do 40&nbsp;m².</p>
+      <p class="kv-body" data-kv-lam-text>Lamele 5 i 6 su u prodaji&nbsp;— 303 stana, od 30 do 111&nbsp;m².</p>
       <div class="kv-lam-list" role="group" aria-label="Lamele">
         <button type="button" data-kv-lam="1">1</button><button type="button" data-kv-lam="2">2</button><button type="button" data-kv-lam="3">3</button><button type="button" data-kv-lam="4">4</button><button type="button" class="is-focus" data-kv-lam="5">5</button><button type="button" class="is-focus" data-kv-lam="6">6</button><button type="button" data-kv-lam="7">7</button><button type="button" data-kv-lam="8">8</button>
       </div>
       <a class="btn kv-cta" href="#stanovi" hidden></a>
     </div>
     <div class="kv-info" id="kv-info-dvoriste" role="tabpanel" aria-labelledby="kv-tab-dvoriste" data-info="dvoriste" hidden>
-      <p class="kv-lede">Unutrašnje dvorište je polu-privatno i namenjeno pre svega stanarima.</p>
-      <p class="kv-body">Do njega se stiže kroz tri pešačka pasaža u nivou prizemlja&nbsp;– između lamela 1–2, 2–3 i 7–8.</p>
+      <p class="kv-lede">Unutrašnje dvorište je bez automobila, otvoreno za šetnju i pod video-nadzorom.</p>
+      <p class="kv-body">Do njega se stiže kroz tri pešačka pasaža u nivou prizemlja&nbsp;— između lamela 1–2, 2–3 i 7–8.</p>
     </div>
     <div class="kv-info" id="kv-info-prizemlje" role="tabpanel" aria-labelledby="kv-tab-prizemlje" data-info="prizemlje" hidden>
       <p class="kv-lede">93 poslovna prostora u prizemlju lamela i u aneksu.</p>
       <p class="kv-body">Lokali za trgovinu i usluge otvoreni su ka okolnim ulicama i ka dvorištu, a da pritom ne remete mir unutrašnje pešačke zone.</p>
     </div>
+    <button type="button" class="kv-apt-cta kv-book-cta" data-kv-book="5"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span><b>Izaberite stan</b><small>Lamela → sprat → osnova stana</small></span><i aria-hidden="true">→</i></button>
     <button type="button" class="kv-apt-cta" data-kv-apt><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b>Prošetajte stanom</b><small>3D tura · L5-5 · 49,37 m²</small></span><i aria-hidden="true">→</i></button>
   </div>
 
   <ul class="kv-stats" aria-label="Ceo kompleks u brojkama">
-    <li><span class="kv-num">1&nbsp;291</span><span class="kv-lbl">stan, 33–158&nbsp;m²</span></li>
+    <li><span class="kv-num">1&nbsp;291</span><span class="kv-lbl">stan u kompleksu</span></li>
     <li><span class="kv-num">93</span><span class="kv-lbl">poslovna prostora</span></li>
     <li><span class="kv-num">1&nbsp;605</span><span class="kv-lbl">parking mesta</span></li>
-    <li><span class="kv-num">40,4&nbsp;%</span><span class="kv-lbl">parcele&nbsp;– slobodne i zelene površine</span></li>
+    <li><span class="kv-num">40,4&nbsp;%</span><span class="kv-lbl">parcele&nbsp;— slobodne i zelene površine</span></li>
   </ul>
   <p class="caption kv-caption">Model iz FBX-a sa delom originalnih tekstura; materijali i osvetljenje prilagođeni su pregledaču, a oznake lamela, dvorišta i prizemlja su približne. Šema okruženja je orijentaciona. Satelitski snimak: Esri, Maxar, Earthstar Geographics. Okolne zgrade: © OpenStreetMap contributors, visine su procenjene.</p>
 </section>
 
-<!-- 3 · ARHITEKTURA -->
-<section class="chapter ch-arch" id="arhitektura" aria-labelledby="arch-title" data-chapter>
-  <div class="arch-pin">
-    <div class="wrap arch-grid">
-      <div class="ruler" aria-hidden="true">
-        <div class="ruler-meter"><span class="ruler-val" data-final="36,5">36,5</span><span class="ruler-unit">m</span></div>
-        <div class="ruler-track"><div class="ruler-fill"></div>
-          <ol class="ruler-floors">
-            <li>Ps</li><li>9</li><li>8</li><li>7</li><li>6</li><li>5</li><li>4</li><li>3</li><li>2</li><li>1</li><li class="gf">P</li><li class="ug">−1</li><li class="ug">−2</li><li class="ug">−3</li><li class="ug">−4</li>
-          </ol>
-        </div>
+<!-- 2 · LOKACIJA — live map scroll story: Beograd → Altina → kvart -->
+<section class="chapter ch-lok light" id="lokacija" aria-labelledby="lok-title" data-chapter data-step="1">
+  <div class="lok-stage">
+    <div class="lok-map" role="region" aria-label="Mapa lokacije"></div>
+    <div class="lok-offline"><p>Mapa trenutno nije dostupna. Kompleks je na adresi Ratarski put 18, Altina, Zemun.</p><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=44.85053,20.37300" target="_blank" rel="noopener">Otvori u Google mapama</a></div>
+    <button type="button" class="lok-reset" data-lok-reset>Vrati prikaz</button>
+    <ol class="lok-prog" aria-hidden="true"><li></li><li></li></ol>
+  </div>
+  <div class="lok-steps">
+    <article class="lok-step" data-step="1">
+      <div class="lok-card">
+        <p class="eyebrow"><span class="num">02</span> Lokacija</p>
+        <h2 id="lok-title" class="h2 lok-h2">Altina, Zemun.<br>Grad na dohvat ruke</h2>
+        <h3 class="lok-h3">Do grada za 15 minuta</h3>
+        <p class="body">Kompleks je na obodu naselja Altina, uz magistralu T6 i auto-put Beograd — Novi Sad. Kliknite na cilj da vidite rutu.</p>
+        <ul class="lok-dests"><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 7</b> min · 3,9 km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom Nikola Tesla</span><span class="lok-d-v"><b>≈ 12</b> min · 11,4 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Trg Republike</span><span class="lok-d-v"><b>≈ 15</b> min · 11,8 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
+        <p class="lok-note">Automobilom, bez gužve — procena prema rutama OpenStreetMap. U špicu je vreme duže; tačne podatke potvrđuje prodajni tim.</p>
       </div>
-      <div class="arch-text">
-        <p class="eyebrow"><span class="num">02</span> Arhitektura</p>
-        <h2 id="arch-title" class="h2">P + 9 + Ps</h2>
-        <p class="lede">Prizemlje, devet spratova i povučeni sprat. Ispod zgrade su četiri podzemne etaže.</p>
-        <dl class="specs">
-          <div><dt>Visina venca</dt><dd><span class="approx">≈</span> 31 m</dd></div>
-          <div><dt>Maksimalna visina</dt><dd>36,5 m</dd></div>
-          <div><dt>Spratna visina, od poda do poda</dt><dd>2,90 m</dd></div>
-        </dl>
-        <p class="body">Čista forma pravilnog kubusa, ravni krovovi bez streha. Fasade kombinuju dekorativne maltere različitih nijansi, crnu bravariju i staklo, a lođe su usečene u fasadna platna i krovne vence. Kalkanski zidovi lamela tretirani su kao uređeni deo fasade, sa otvorima.</p>
+    </article>
+    <article class="lok-step" data-step="2">
+      <div class="lok-card">
+        <h3 class="lok-h3">Šta je oko kuće</h3>
+        <p class="body">Altina je naselje pretežno porodičnih kuća koje se ubrzano izgrađuje. Kompleks je na njenom obodu: sa zapada ulica Ratarski put (S133), sa severa S126 i auto-put, sa istoka magistrala T6. U blizini je Regionalni poštanski centar Pošte Srbije.</p>
+        <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Prodavnice</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Škole i vrtići</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Zdravlje</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Prevoz</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Sport i parkovi</button></div>
+        <p class="lok-note lok-iso-n"><i></i>Krugovi — 5, 10 i 15 minuta pešice, vazdušnom linijom.</p>
+        <div class="lok-when" role="group" aria-label="Prikaz kompleksa"><button type="button" data-lok-when="now" aria-pressed="false">Danas</button><button type="button" data-lok-when="built" aria-pressed="true">Po završetku</button></div>
+        <p class="lok-note">Objekti na mapi preuzeti su iz OpenStreetMap-a i mogu biti nepotpuni.</p>
       </div>
-      <div class="arch-media">
-        <figure class="mask mask-arch">
-          <picture><source type="image/avif" srcset="img/erker-560.avif"><img src="img/erker-560.webp" width="560" height="1270" loading="lazy" alt="Detalj vizualizacije: stakleni erkeri sa lođama, u staklu se ogleda zalazak sunca"></picture>
-          <figcaption class="caption">Stakleni erkeri · detalj vizualizacije</figcaption>
-        </figure>
-        <figure class="mask mask-round">
-          <picture><source type="image/avif" srcset="img/roof-1200.avif"><img src="img/roof-1200.webp" width="1200" height="580" loading="lazy" alt="Detalj vizualizacije: povučeni sprat i ravan krov sa zelenilom"></picture>
-          <figcaption class="caption">Krov sa zelenilom · detalj vizualizacije</figcaption>
-        </figure>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
+
+
 
 <!-- 4 · PRIZEMLJE -->
-<section class="chapter ch-ground" id="partner" aria-labelledby="ground-title" data-chapter>
-  <div class="ground-stage">
-    <picture class="ground-pic ground-dusk">
-      <source type="image/avif" srcset="img/dusk-1200.avif 1200w, img/dusk-2000.avif 2000w" sizes="100vw">
-      <img src="img/dusk-2000.webp" srcset="img/dusk-1200.webp 1200w, img/dusk-2000.webp 2000w" sizes="100vw" width="2000" height="1120" loading="lazy" alt="Večernja vizualizacija zgrade: osvetljeno prizemlje sa restoranima i kafeima">
-    </picture>
-    <picture class="ground-pic ground-day">
-      <source type="image/avif" srcset="img/day-1000.avif 1000w, img/day-1673.avif 1673w" sizes="100vw">
-      <img src="img/day-1673.webp" srcset="img/day-1000.webp 1000w, img/day-1673.webp 1673w" sizes="100vw" width="1673" height="940" loading="lazy" alt="Dnevna vizualizacija zgrade: bašte kafea sa suncobranima u prizemlju i pešaci na trotoaru">
-    </picture>
-    <div class="ground-shade" aria-hidden="true"></div>
+<section class="chapter ch-dv" id="dvoriste" aria-labelledby="dv-title" data-chapter>
+  <div class="dv-pin">
+    <div class="dv-media"><img class="dv-img is-on" src="img/dvoriste/dv-1.webp?v=2" srcset="img/dvoriste/dv-1-m.webp?v=2 960w, img/dvoriste/dv-1.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Ulaz u dvorište kroz pešački pasaž" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-2.webp?v=2" srcset="img/dvoriste/dv-2-m.webp?v=2 960w, img/dvoriste/dv-2.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Vrt sa drvećem i klupama" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-3.webp?v=2" srcset="img/dvoriste/dv-3-m.webp?v=2 960w, img/dvoriste/dv-3.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Dečje igralište u sredini dvorišta" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-4.webp?v=2" srcset="img/dvoriste/dv-4-m.webp?v=2 960w, img/dvoriste/dv-4.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Dvorište uveče" loading="lazy" decoding="async"><img class="dv-img" src="img/dvoriste/dv-5.webp?v=2" srcset="img/dvoriste/dv-5-m.webp?v=2 960w, img/dvoriste/dv-5.webp?v=2 1600w" sizes="(max-width: 760px) 100vw, 100vw" width="1600" height="900" alt="Dvorište odozgo" loading="lazy" decoding="async"><span class="ill-tag dv-tag">Ilustracija</span></div>
+    <div class="dv-shade" aria-hidden="true"></div>
+    <div class="dv-head"><p class="eyebrow"><span class="num">03</span> Dvorište</p><h2 id="dv-title" class="dv-title">Dvorište u kome poželite da ostanete</h2></div>
+    <div class="dv-card"><div class="dv-step is-on" data-i="0"><p class="dv-k"><span>01</span> Ulaz</p><h3>Tri prolaza — i već ste u dvorištu</h3><p class="dv-p">Sa svih strana bloka u dvorište vode pešački pasaži. Automobila unutra nema: ulazi u podzemnu garažu su spolja.</p><p class="dv-stat"><b>3</b><span>pešačka prolaza u dvorište</span></p></div><div class="dv-step" data-i="1"><p class="dv-k"><span>02</span> Vrt</p><h3>Vrt umesto parkinga</h3><p class="dv-p">Drveće, travnjaci i cvetne leje tamo gde su u običnim dvorištima automobili. Staze povezuju sve ulaze.</p><p class="dv-stat"><b>40,4 %</b><span>parcele — slobodne i zelene površine</span></p></div><div class="dv-step" data-i="2"><p class="dv-k"><span>03</span> Igralište</p><h3>Dečje igralište pod prozorima</h3><p class="dv-p">Igralište u sredini dvorišta dobro se vidi iz stanova. Meka podloga, tobogan, ljuljaške i peskovnik.</p></div><div class="dv-step" data-i="3"><p class="dv-k"><span>04</span> Veče</p><h3>Uveče — svetlo i tišina</h3><p class="dv-p">Svetiljke duž staza, klupe ispod drveća. Dvorište je otvoreno za šetnju, a red čuvaju kamere video-nadzora.</p></div><div class="dv-step" data-i="4"><p class="dv-k"><span>05</span> Odozgo</p><h3>Celo dvorište odjednom</h3><p class="dv-p">Osam lamela zatvara dvorište po obodu, pa je unutra tiše nego na ulici. U lameli 8 predviđen je prostor za dečju ustanovu sa sopstvenim dvorištem.</p><p class="dv-stat"><b>1.293 m²</b><span>dvorište prostora za dečju ustanovu</span></p><a class="dv-cta" href="#stanovi">Izaberite stan <span aria-hidden="true">→</span></a></div></div>
+    <ol class="dv-prog" aria-hidden="true"><li class="is-on"><span>Ulaz</span></li><li><span>Vrt</span></li><li><span>Igralište</span></li><li><span>Veče</span></li><li><span>Odozgo</span></li></ol>
   </div>
-  <div class="wrap ground-copy">
-    <p class="eyebrow"><span class="num">03</span> Prizemlje</p>
-    <h2 id="ground-title" class="h2"><span data-count="93">93</span> poslovna prostora</h2>
-    <p class="lede">Lokali za trgovinu i usluge otvoreni su ka okolnim ulicama i ka dvorištu, a da pritom ne remete mir unutrašnje pešačke zone. Na vizualizaciji&nbsp;– restorani i kafei.</p>
-    <div class="toggle" role="group" aria-label="Doba dana na vizualizaciji">
-      <button type="button" class="tgl is-on" data-time="dusk" aria-pressed="true">Veče</button>
-      <button type="button" class="tgl" data-time="day" aria-pressed="false">Dan</button>
-    </div>
-    <p class="caption">Vizualizacije su preliminarne; večernja i dnevna verzija prikazane su iz različitih uglova.</p>
-  </div>
+  <p class="caption dv-note wrap">Ilustracije dvorišta su preliminarne i mogu se razlikovati od projekta. Uređenje — prema situacionom planu iz projekta (PGD).</p>
 </section>
 
-<!-- 5 · DVORIŠTE -->
-<section class="chapter ch-court" id="dvor" aria-labelledby="court-title" data-chapter>
+
+
+<!-- 7 · IZBOR STANOVA — catalogue: same data and card as the 3D booking -->
+<section class="chapter ch-km" id="lokali" aria-labelledby="km-title" data-chapter>
+  <div class="kh">
+    <div class="kh-stage"><span class="ill-tag kh-tag">Ilustracija</span><picture><source media="(max-width: 760px)" srcset="img/lokali/lk-aerial-m.webp?v=2"><img class="kh-img" src="img/lokali/lk-aerial.webp?v=2" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>
+    <div class="kh-shade" aria-hidden="true"></div>
+    <div class="kh-pins"><button type="button" class="kh-pin" data-k="1" style="left:94.69%;top:39.54%" aria-label="Lamela 1: 10 lokala"><b>L1</b><span>10</span><em class="kh-tip"><strong>Lamela 1</strong><i>10 lokala</i>Duž ulice S126.</em></button><button type="button" class="kh-pin" data-k="2" style="left:70.63%;top:40.13%" aria-label="Lamela 2: 14 lokala"><b>L2</b><span>14</span><em class="kh-tip"><strong>Lamela 2</strong><i>14 lokala</i>Duž ulice S126.</em></button><button type="button" class="kh-pin" data-k="3" style="left:45.97%;top:40.90%" aria-label="Lamela 3: 12 lokala"><b>L3</b><span>12</span><em class="kh-tip"><strong>Lamela 3</strong><i>12 lokala</i>Duž ulice S126. Deo lokala je dvoetažan: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="4" style="left:27.56%;top:39.35%" aria-label="Lamela 4: 7 lokala"><b>L4</b><span>7</span><em class="kh-tip"><strong>Lamela 4</strong><i>7 lokala</i>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="5" style="left:31.96%;top:21.62%" aria-label="Lamela 5: 5 lokala"><b>L5</b><span>5</span><em class="kh-tip"><strong>Lamela 5</strong><i>5 lokala</i>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="6" style="left:48.54%;top:19.53%" aria-label="Lamela 6: 12 lokala"><b>L6</b><span>12</span><em class="kh-tip"><strong>Lamela 6</strong><i>12 lokala</i>Duž interne ulice bloka.</em></button><button type="button" class="kh-pin" data-k="7" style="left:69.79%;top:19.40%" aria-label="Lamela 7: 15 lokala"><b>L7</b><span>15</span><em class="kh-tip"><strong>Lamela 7</strong><i>15 lokala</i>Duž interne ulice bloka.</em></button><button type="button" class="kh-pin is-none" data-k="8" style="left:85.38%;top:23.84%" aria-label="Lamela 8: dečja ustanova"><b>L8</b><span>—</span><em class="kh-tip"><strong>Lamela 8</strong><i>dečja ustanova</i>Nema poslovnih prostora: u prizemlju je prostor za dečju ustanovu.</em></button><button type="button" class="kh-pin" data-k="a" style="left:47.00%;top:30.00%" aria-label="Aneks u dvorištu: 18 lokala"><b>A</b><span>18</span><em class="kh-tip"><strong>Aneks u dvorištu</strong><i>18 lokala</i>Poseban objekat u dvorištu, iza lamele 3. Dvoetažni lokali sa magacinom u podrumu; najveći je na dve etaže.</em></button></div></div>
+    <div class="kh-head"><p class="eyebrow"><span class="num">04</span> Lokali</p><h2 id="km-title" class="kh-title">93 lokala u prizemlju</h2><p class="kh-lede">U prodaji. Izlozi gledaju na okolne ulice i ka dvorištu, a iznad njih je 1.291 stan.</p></div>
+    <ul class="kh-chips"><li>Plafoni od 3,5 m</li><li>Dvoetažni lokali sa magacinom</li><li>Izlozi ka ulici i dvorištu</li></ul>
+    <ul class="kh-list"><li><b>L1</b><div><strong>Lamela 1</strong> · <i>10 lokala</i><span>Duž ulice S126.</span></div></li><li><b>L2</b><div><strong>Lamela 2</strong> · <i>14 lokala</i><span>Duž ulice S126.</span></div></li><li><b>L3</b><div><strong>Lamela 3</strong> · <i>12 lokala</i><span>Duž ulice S126. Deo lokala je dvoetažan: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L4</b><div><strong>Lamela 4</strong> · <i>7 lokala</i><span>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L5</b><div><strong>Lamela 5</strong> · <i>5 lokala</i><span>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L6</b><div><strong>Lamela 6</strong> · <i>12 lokala</i><span>Duž interne ulice bloka.</span></div></li><li><b>L7</b><div><strong>Lamela 7</strong> · <i>15 lokala</i><span>Duž interne ulice bloka.</span></div></li><li><b>A</b><div><strong>Aneks u dvorištu</strong> · <i>18 lokala</i><span>Poseban objekat u dvorištu, iza lamele 3. Dvoetažni lokali sa magacinom u podrumu; najveći je na dve etaže.</span></div></li><li><b>L8</b><div><strong>Lamela 8</strong> · <i>dečja ustanova</i><span>Nema poslovnih prostora: u prizemlju je prostor za dečju ustanovu.</span></div></li></ul>
+    <p class="kh-hint">Pređite mišem preko objekta</p>
+  </div>
   <div class="wrap">
-    <div class="court-head">
-      <p class="eyebrow"><span class="num">04</span> Dvorište</p>
-      <h2 id="court-title" class="h2 reveal-words">Dvorište unutar bloka&nbsp;– za šetnju i odmor</h2>
-    </div>
-    <figure class="court-hero clip-reveal">
-      <picture><source type="image/avif" srcset="img/courtyard-900.avif 900w, img/courtyard-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 90vw"><img src="img/courtyard-1600.webp" srcset="img/courtyard-900.webp 900w, img/courtyard-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 90vw" width="1600" height="895" loading="lazy" alt="Ilustracija: unutrašnje dvorište u sumrak&nbsp;– popločane staze, travnjaci, drveće, crne metalne žardinjere i drvene klupe"></picture>
-      <figcaption class="caption tag">Ilustracija</figcaption>
-    </figure>
-    <div class="court-grid">
-      <div class="court-text">
-        <p class="lede">Popločani platoi ispred ulaza u lamele povezani su pešačkim stazama u blagom nagibu. Između lamela su zelene površine različitih nivoa privatnosti.</p>
-        <p class="body">Za popločanje su predviđeni opeka i kamene lajsne, a mobilijar čine crne metalne žardinjere i drvene klupe. Slobodne i zelene površine zauzimaju 40,4&nbsp;% parcele.</p>
+    <div class="kf">
+      <div class="kf-side">
+        <p class="eyebrow">Šta ovde može da bude</p><h3 class="kf-h">Jedan izlog — šest scenarija</h3><p class="kf-lede">Lokali su slobodnog plana: format bira vlasnik. Nekoliko ideja koje rade u velikom stambenom bloku.</p>
+        <div class="kf-tabs" role="tablist"><button type="button" role="tab" class="kf-tab kf-empty is-on" data-i="0" aria-selected="true">Bez opremanja</button><button type="button" role="tab" class="kf-tab" data-i="1" aria-selected="false">Kafić</button><button type="button" role="tab" class="kf-tab" data-i="2" aria-selected="false">Pekara</button><button type="button" role="tab" class="kf-tab" data-i="3" aria-selected="false">Apoteka</button><button type="button" role="tab" class="kf-tab" data-i="4" aria-selected="false">Salon lepote</button><button type="button" role="tab" class="kf-tab" data-i="5" aria-selected="false">Prodavnica</button><button type="button" role="tab" class="kf-tab" data-i="6" aria-selected="false">Kancelarija ili ordinacija</button></div>
+        <div class="kf-texts" aria-live="polite"><div class="kf-txt is-on" data-i="0"><h4>Bez opremanja</h4><p>Lokal za vaš format: plafoni od 3,5 m i izlozi ka ulici. Menjajte scenarije da vidite kakav može da postane.</p></div><div class="kf-txt" data-i="1"><h4>Kafić</h4><p>Jutarnja kafa na putu od kuće: iznad izloga je 1.291 stan, a na širokom trotoaru ima mesta za baštu.</p></div><div class="kf-txt" data-i="2"><h4>Pekara</h4><p>Svakodnevna kupovina: svež hleb i peciva za stanare bloka i okolnih ulica.</p></div><div class="kf-txt" data-i="3"><h4>Apoteka</h4><p>Osnovna usluga velikog stambenog bloka, potrebna od prvih meseci useljenja.</p></div><div class="kf-txt" data-i="4"><h4>Salon lepote</h4><p>Usluga do koje se ide peške od kuće. Mirni lokali duž interne ulice — za rad po zakazivanju.</p></div><div class="kf-txt" data-i="5"><h4>Prodavnica</h4><p>Namirnice za svaki dan. U L4, L5 i aneksu lokali su dvoetažni: prodaja gore, magacin u podrumu.</p></div><div class="kf-txt" data-i="6"><h4>Kancelarija ili ordinacija</h4><p>Plafoni od 3,5 m i izlozi — za kancelariju, ordinaciju ili šourum.</p></div></div>
       </div>
-      <figure class="court-side clip-reveal">
-        <picture><source type="image/avif" srcset="img/passage-900.avif 900w, img/passage-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 45vw"><img src="img/passage-900.webp" srcset="img/passage-900.webp 900w, img/passage-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 45vw" width="1600" height="895" loading="lazy" alt="Ilustracija: pešački pasaž u prizemlju vodi sa ulice u dvorište"></picture>
-        <figcaption class="caption tag">Ilustracija · pasaž ka dvorištu</figcaption>
-      </figure>
+      <div class="kf-media"><img class="kf-img is-on" src="img/lokali/f/empty.webp?v=1" srcset="img/lokali/f/empty-m.webp?v=1 960w, img/lokali/f/empty.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Bez opremanja" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/cafe.webp?v=1" srcset="img/lokali/f/cafe-m.webp?v=1 960w, img/lokali/f/cafe.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Kafić" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/bakery.webp?v=1" srcset="img/lokali/f/bakery-m.webp?v=1 960w, img/lokali/f/bakery.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Pekara" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/pharmacy.webp?v=1" srcset="img/lokali/f/pharmacy-m.webp?v=1 960w, img/lokali/f/pharmacy.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Apoteka" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/salon.webp?v=1" srcset="img/lokali/f/salon-m.webp?v=1 960w, img/lokali/f/salon.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Salon lepote" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/market.webp?v=1" srcset="img/lokali/f/market-m.webp?v=1 960w, img/lokali/f/market.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Prodavnica" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/office.webp?v=1" srcset="img/lokali/f/office-m.webp?v=1 960w, img/lokali/f/office.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Kancelarija ili ordinacija" loading="lazy" decoding="async"><span class="ill-tag">Ilustracija</span></div>
     </div>
-    <div class="court-grid court-grid-b">
-      <figure class="court-side clip-reveal">
-        <picture><source type="image/avif" srcset="img/loggia-900.avif 900w, img/loggia-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 45vw"><img src="img/loggia-900.webp" srcset="img/loggia-900.webp 900w, img/loggia-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 45vw" width="1600" height="895" loading="lazy" alt="Ilustracija: pogled sa lođe na zalazak sunca"></picture>
-        <figcaption class="caption tag">Ilustracija · pogled sa lođe</figcaption>
-      </figure>
-      <div class="court-text">
-        <p class="lede">Dnevne zone stanova izlaze na lođe ili terase.</p>
-        <p class="body">Pogled iz pojedinačnog stana zavisi od lamele i sprata&nbsp;– detalji su u pripremi.</p>
-      </div>
+    <p class="caption kf-note">Ilustracije-scenariji: lokali se prodaju bez zakupaca, format bira vlasnik.</p>
+    <div class="ka">
+      <p class="eyebrow">Publika ispred vrata</p>
+      <dl class="ka-nums"><div><dt>1.291</dt><dd>stan iznad izloga i oko dvorišta</dd></div><div><dt>1.605</dt><dd>parking mesta u podzemnoj garaži</dd></div><div><dt>T6</dt><dd>magistrala duž lamela 4 i 5</dd></div><div><dt>od 3,5 m</dt><dd>visina plafona u lokalima</dd></div></dl>
+      <button type="button" class="km-cta" data-km-req data-kind="Upit za lokal" data-id="Poslovni prostor" data-done="Zahtev za poslovni prostor je primljen">Zatražite osnove i cene lokala <span aria-hidden="true">→</span></button>
     </div>
+    <p class="caption km-note">Broj lokala, visina plafona i raspored — prema projektu (PGD). Površine i cene pojedinačnih lokala — na upit kod prodajnog tima.</p>
   </div>
 </section>
-
-<!-- 7 · IZBOR STANOVA — lamele 5 i 6, do 40 m² -->
 <section class="chapter ch-cat light" id="stanovi" aria-labelledby="cat-title" data-chapter>
   <div class="wrap">
-    <div class="cat-head">
+    <div class="cat-head kat-head">
       <div class="cat-intro">
         <p class="eyebrow"><span class="num">05</span> Izbor stanova</p>
-        <h2 id="cat-title" class="h2">Stanovi do 40&nbsp;m² u lamelama 5 i 6</h2>
-        <p class="lede">U fokusu prodaje su lamele 5 i 6. Izdvojili smo 18 stanova do 40&nbsp;m², od 1. do 10. sprata&nbsp;– za svaki je dostupan originalni list sa osnovom.</p>
+        <h2 id="cat-title" class="h2">Izaberite svoj stan</h2>
+        <p class="lede">Svi stanovi u lamelama 5 i 6 — od garsonjera do četvorosobnih. Filtrirajte po strukturi, površini, spratu i strani sveta ili pogledajte šahovnicu cele lamele.</p>
       </div>
-      <img class="cat-logo" src="img/bdp-logo.webp" width="524" height="254" alt="Blue Danube Promenade" loading="lazy" decoding="async">
     </div>
-
-    <div class="finder" id="finder">
-      <div class="finder-tabs" role="tablist" aria-label="Lamela">
-        <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="cat-panel" data-lam="all">Sve <span class="cnt" data-cnt="all">18</span></button>
-        <button type="button" role="tab" id="tab-5" aria-selected="false" aria-controls="cat-panel" data-lam="5" tabindex="-1">Lamela 5 <span class="cnt" data-cnt="5">9</span></button>
-        <button type="button" role="tab" id="tab-6" aria-selected="false" aria-controls="cat-panel" data-lam="6" tabindex="-1">Lamela 6 <span class="cnt" data-cnt="6">9</span></button>
-      </div>
-
-      <div class="finder-bar">
-        <fieldset class="ff ff-floor">
-          <legend class="ff-label">Sprat</legend>
-          <div class="ori-chips floor-chips">
-            <label><input type="radio" name="floor" value="all" checked><span>Svi</span></label>
-            <label><input type="radio" name="floor" value="1" aria-label="1. sprat"><span>1</span></label>
-            <label><input type="radio" name="floor" value="2" aria-label="2. sprat"><span>2</span></label>
-            <label><input type="radio" name="floor" value="3" aria-label="3. sprat"><span>3</span></label>
-            <label><input type="radio" name="floor" value="4" aria-label="4. sprat"><span>4</span></label>
-            <label><input type="radio" name="floor" value="5" aria-label="5. sprat"><span>5</span></label>
-            <label><input type="radio" name="floor" value="6" aria-label="6. sprat"><span>6</span></label>
-            <label><input type="radio" name="floor" value="7" aria-label="7. sprat"><span>7</span></label>
-            <label><input type="radio" name="floor" value="8" aria-label="8. sprat"><span>8</span></label>
-            <label><input type="radio" name="floor" value="9" aria-label="9. sprat"><span>9</span></label>
-            <label><input type="radio" name="floor" value="10" aria-label="10. sprat"><span>10</span></label>
-          </div>
-        </fieldset>
-        <div class="ff ff-area">
-          <label class="ff-label" for="f-area">Površina do <output id="area-out" for="f-area">40</output>&nbsp;m²</label>
-          <input type="range" id="f-area" min="30" max="40" step="0.1" value="40" aria-valuetext="do 40 m²">
-          <span class="ff-scale" aria-hidden="true"><span>30</span><span>40 m²</span></span>
-        </div>
-        <fieldset class="ff ff-ori">
-          <legend class="ff-label">Orijentacija prozora</legend>
-          <div class="ori-chips">
-            <label><input type="radio" name="ori" value="all" checked><span>Sve</span></label>
-            <label><input type="radio" name="ori" value="jugoistok"><span>Jugoistok</span></label>
-            <label><input type="radio" name="ori" value="severoistok"><span>Severoistok</span></label>
-          </div>
-        </fieldset>
-        <div class="ff ff-sort">
-          <label class="ff-label" for="f-sort">Sortiranje</label>
-          <select id="f-sort">
-            <option value="floor">Sprat: od nižeg ka višem</option>
-            <option value="area-asc">Površina: od manje ka većoj</option>
-            <option value="area-desc">Površina: od veće ka manjoj</option>
-            <option value="id">Broj stana</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="finder-status">
-        <p class="cat-count" id="cat-count" aria-live="polite" aria-atomic="true">18 stanova</p>
-        <button type="button" class="link-btn" id="cat-reset" hidden>Poništi filtere</button>
-      </div>
-
-      <div id="cat-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="-1">
-        <ul class="cat-grid" id="cat-grid"></ul>
-        <div class="cat-empty" id="cat-empty" hidden>
-          <p class="h3">Nema stanova za izabrane filtere</p>
-          <p class="body">Promenite lamelu, sprat, površinu ili orijentaciju&nbsp;– ili poništite sve filtere.</p>
-          <button type="button" class="btn btn-ink" id="cat-empty-reset">Poništi filtere</button>
-        </div>
-      </div>
-
-      <dl class="tbd tbd-cat">
-        <div><dt>Cene</dt><dd>u pripremi</dd></div>
-        <div><dt>Status stanova</dt><dd>biće objavljen naknadno</dd></div>
-        <div><dt>Rokovi</dt><dd>u pripremi</dd></div>
-      </dl>
-      <p class="caption cat-note">Prikazani su stanovi do 40&nbsp;m² u lamelama 5 i 6 (lamela 5: 1.–9. sprat, lamela 6: 2.–10. sprat). Sprat, površine i orijentacija preuzeti su sa originalnih listova; isečci osnova napravljeni su sa istih listova, bez izmena crteža.</p>
+    <div class="kat">
+      <div class="kat-controls"></div>
+      <div class="kat-results"><p class="kat-loading">Učitavamo stanove…</p></div>
+      <p class="caption kat-note">Površine, struktura i orijentacija preuzeti su iz projekta (PGD). Cene i statusi stanova — na upit, kod prodajnog tima.</p>
     </div>
+  </div>
+</section>
+
+<!-- 6 · ENTERIJER — mood gallery (stock illustrations, not the actual flats) -->
+<section class="chapter ch-gal" id="enterijer" aria-labelledby="gal-title" data-chapter>
+  <div class="gx-pin">
+    <div class="gx-track" aria-label="Galerija enterijera">
+      <div class="gx-intro">
+        <p class="eyebrow"><span class="num">06</span> Enterijer</p>
+        <h2 id="gal-title" class="gx-title">Dom iz kojeg ne želite da izađete</h2>
+        <p class="gx-lede">Ideje za uređenje: kako stan može da izgleda kada ga uredite po svom ukusu — od dnevne zone do kupatila.</p>
+        <p class="gx-hint">Skrolujte <span aria-hidden="true">→</span></p>
+      </div>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="0" aria-label="Otvori fotografiju: Dnevna zona"><img src="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Dnevna zona" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1600421468168-370690d2445c?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">01</span><span class="gx-h">Dnevna zona</span><span class="gx-p">Prostor za druženje, okupan dnevnim svetlom.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="1" aria-label="Otvori fotografiju: Veče kod kuće"><img src="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Veče kod kuće" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">02</span><span class="gx-h">Veče kod kuće</span><span class="gx-p">Topla rasveta, otvorena kuhinja i miran kraj dana.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="2" aria-label="Otvori fotografiju: Kuhinja sa ostrvom"><img src="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Kuhinja sa ostrvom" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">03</span><span class="gx-h">Kuhinja sa ostrvom</span><span class="gx-p">Mermer, toplo svetlo i mesto za jutarnju kafu.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="3" aria-label="Otvori fotografiju: Detalji"><img src="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Detalji" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">04</span><span class="gx-h">Detalji</span><span class="gx-p">Svetlo i materijali koji prave razliku.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="4" aria-label="Otvori fotografiju: Trpezarija"><img src="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Trpezarija" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1758448500631-644bb3c1c942?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">05</span><span class="gx-h">Trpezarija</span><span class="gx-p">Sto za ceo krug prijatelja.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="5" aria-label="Otvori fotografiju: Spavaća soba"><img src="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Spavaća soba" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1699800900071-ae073285ca02?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">06</span><span class="gx-h">Spavaća soba</span><span class="gx-p">Tekstil, tišina i meka svetlost.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="6" aria-label="Otvori fotografiju: Hotelski komfor"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Hotelski komfor" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">07</span><span class="gx-h">Hotelski komfor</span><span class="gx-p">Svako jutro kao na odmoru.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-t">
+        <button type="button" class="gx-media" data-i="7" aria-label="Otvori fotografiju: Kupatilo"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 36vw" alt="Kupatilo" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">08</span><span class="gx-h">Kupatilo</span><span class="gx-p">Kada kao lični spa.</span></figcaption>
+      </figure>
+      <figure class="gx-slide gx-w">
+        <button type="button" class="gx-media" data-i="8" aria-label="Otvori fotografiju: Mermer i zlato"><img src="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1500&q=78" srcset="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=700&q=78 700w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1100&q=78 1100w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1500&q=78 1500w, https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=2000&q=78 2000w" sizes="(max-width: 760px) 88vw, 60vw" alt="Mermer i zlato" loading="lazy" decoding="async" data-full="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=max&w=2400&q=82"><span class="ill-tag">Ilustracija</span></button>
+        <figcaption><span class="gx-n">09</span><span class="gx-h">Mermer i zlato</span><span class="gx-p">Dva lavaboa i detalji kao u butik-hotelu.</span></figcaption>
+      </figure>
+      <div class="gx-end">
+        <p class="gx-end-h">Pronađite stan za ovakav život</p>
+        <p class="gx-end-p">Struktura, sprat i strana sveta — u katalogu i 3D modelu.</p>
+        <a class="gx-btn" href="#stanovi">Izaberite stan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <p class="gx-note">Ilustracije enterijera iz otvorenih izvora (Unsplash), nisu fotografije stanova u Blue Danube Promenade. Fotografije: Xie Yujie Nick, Christian, Aalo Lens, Kam Idris, Le Quan, mark champs, Jared Rice, Christian Mackie.</p>
+      </div>
+    </div>
+    <div class="gx-ui" aria-hidden="true"><span class="gx-count"><b>01</b> / 09</span><span class="gx-bar"><i></i></span></div>
+  </div>
+  <div class="gal-box" hidden role="dialog" aria-modal="true" aria-label="Galerija enterijera">
+    <img class="gal-box-img" alt="">
+    <p class="gal-box-cap"></p>
+    <button type="button" class="gal-box-x" aria-label="Zatvori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="gal-box-nav" data-dir="-1" aria-label="Prethodna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="gal-box-nav" data-dir="1" aria-label="Sledeća"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -381,9 +477,9 @@
 <section class="chapter ch-form" id="zayavka" aria-labelledby="form-title" data-chapter>
   <div class="wrap grid-2 form-grid">
     <div class="col-text">
-      <p class="eyebrow"><span class="num">06</span> Zahtev</p>
-      <h2 id="form-title" class="h2">Zatražite prezentaciju</h2>
-      <p class="lede">Ostavite kontakt&nbsp;– poslaćemo vam materijale o projektu čim budu spremni i rado ćemo odgovoriti na vaša pitanja.</p>
+      <p class="eyebrow"><span class="num">07</span> Zahtev</p>
+      <h2 id="form-title" class="h2">Zatražite ponudu</h2>
+      <p class="lede">Ostavite kontakt&nbsp;— poslaćemo vam materijale o projektu čim budu spremni i rado ćemo odgovoriti na vaša pitanja.</p>
     </div>
     <div class="form-box">
       <form class="lead-form" id="lead-form" novalidate>
@@ -405,10 +501,14 @@
           <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+381 …" required aria-describedby="e-phone">
           <p class="err" id="e-phone" role="alert"></p>
         </div>
+        <div class="field">
+          <label for="f-email">E-mail <span class="opt">· nije obavezno</span></label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.com" aria-describedby="e-email">
+          <p class="err" id="e-email" role="alert"></p>
+        </div>
         <fieldset class="field chips">
           <legend>Željeni način kontakta</legend>
-          <label><input type="radio" name="messenger" value="telegram" checked><span>Telegram</span></label>
-          <label><input type="radio" name="messenger" value="whatsapp"><span>WhatsApp</span></label>
+          <label><input type="radio" name="messenger" value="whatsapp" checked><span>WhatsApp</span></label>
           <label><input type="radio" name="messenger" value="viber"><span>Viber</span></label>
           <label><input type="radio" name="messenger" value="call"><span>Poziv</span></label>
         </fieldset>
@@ -417,7 +517,7 @@
           <p class="err" id="e-consent" role="alert"></p>
         </div>
         <button class="btn btn-submit" type="submit">Pošaljite zahtev</button>
-        <p class="form-note">*&nbsp;– obavezna polja. Demo: podaci se nigde ne šalju.</p>
+        <p class="form-note">*&nbsp;— obavezna polja. Demo: podaci se nigde ne šalju.</p>
       </form>
       <div class="form-done" id="form-done" tabindex="-1" hidden>
         <p class="h3" id="done-title">Zahtev je primljen</p>
@@ -428,66 +528,36 @@
   </div>
 </section>
 </main>
-
-<dialog class="plan-dlg" id="plan-dlg" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
-  <div class="dlg-shell">
-    <div class="dlg-stage">
-      <div class="dlg-viewer" id="dlg-viewer" data-lenis-prevent tabindex="0" role="region" aria-label="Originalni list; tasteri + i − menjaju uvećanje, strelice pomeraju prikaz">
-        <img id="dlg-img" alt="" draggable="false" decoding="async">
-        <p class="dlg-loading" id="dlg-loading">Učitavamo originalni list…</p>
-      </div>
-      <div class="dlg-zoombar"><div class="dlg-zoom" role="group" aria-label="Uvećanje">
-        <button type="button" class="zbtn" id="z-out" aria-label="Umanji">−</button>
-        <output class="zval" id="z-val" aria-live="polite">Po širini</output>
-        <button type="button" class="zbtn" id="z-in" aria-label="Uvećaj">+</button>
-        <button type="button" class="zbtn zfit" id="z-fit">Po širini</button>
-      </div></div>
+<footer class="site-footer ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="ft-logo" href="#intro" lang="en"><img src="img/brand/logo-bd-ink.webp" width="185" height="104" alt="Blue Danube Promenade" loading="lazy"></a>
+      <nav class="ft-nav" aria-label="Navigacija u podnožju"><a href="#kvart">Kvart</a><a href="#lokacija">Lokacija</a><a href="#dvoriste">Dvorište</a><a href="#lokali">Lokali</a><a href="#stanovi">Stanovi</a><a href="#enterijer">Enterijer</a></nav>
+      <a class="ft-cta" href="#zayavka">Zatražite ponudu <span aria-hidden="true">→</span></a>
     </div>
-    <aside class="dlg-side">
-      <img class="dlg-logo" src="img/bdp-logo.webp" width="524" height="254" alt="Blue Danube Promenade" decoding="async">
-      <p class="eyebrow" id="dlg-kicker">Lamela 5 · 1. sprat</p>
-      <h2 class="dlg-title" id="dlg-title" tabindex="-1">Stan L5-10</h2>
-      <dl class="dlg-dl">
-        <div><dt>Ukupna površina</dt><dd id="dlg-area"></dd></div>
-        <div><dt>Orijentacija prozora</dt><dd id="dlg-ori"></dd></div>
-        <div><dt>Sprat</dt><dd id="dlg-floor"></dd></div>
-      </dl>
-      <p class="caption" id="dlg-desc">Prikazan je originalni list bez izmena. Prevlačenjem ili točkićem pomerate prikaz, dvoklikom uvećavate.</p>
-      <div class="dlg-actions">
-        <button type="button" class="btn btn-cta" id="dlg-cta">Zatražite informacije</button>
-        <a class="btn btn-line" id="dlg-dl" href="#" download>Preuzmite original PNG <span class="dl-size" id="dlg-size"></span></a>
-      </div>
-      <div class="dlg-nav">
-        <button type="button" class="link-btn" id="dlg-prev">← Prethodni</button>
-        <span class="dlg-pos" id="dlg-pos" aria-live="polite"></span>
-        <button type="button" class="link-btn" id="dlg-next">Sledeći →</button>
-      </div>
-    </aside>
-    <button type="button" class="dlg-close" id="dlg-close" aria-label="Zatvori prikaz osnove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-</dialog>
-
-<footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <p class="foot-mark"><img class="foot-logo" src="img/brand/logo-bd-ink.webp" width="185" height="104" alt="Blue Danube Promenade" loading="lazy"></p>
-      <p class="foot-note">Naziv u projektnoj dokumentaciji (PGD): Lakat krivina</p>
-    </div>
-    <dl class="foot-dl">
+    <dl class="ft-dl">
       <div><dt>Investitor</dt><dd>LOND BUILDING COMPANY d.o.o., Beograd, Zemun</dd></div>
       <div><dt>Projektant</dt><dd>BK TESLA d.o.o.</dd></div>
+      <div><dt>Naziv u PGD</dt><dd>Lakat krivina</dd></div>
     </dl>
-    <p class="caption foot-legal">Podaci su preuzeti iz projekta arhitekture za građevinsku dozvolu (PGD) i mogu se menjati. Vizualizacije su preliminarne, a ilustracije uslovne. Ovo nije javna ponuda. Radna verzija stranice.</p>
+    <div class="ft-bot">
+      <p class="ft-legal">Podaci su preuzeti iz projekta arhitekture za građevinsku dozvolu (PGD) i mogu se menjati. Vizualizacije su preliminarne, a fotografije enterijera su ilustracije. Ovo nije javna ponuda.</p>
+      <p class="ft-copy">© 2026 Blue Danube Promenade · <a href="#intro">Na vrh ↑</a></p>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="data/stanovi.js" defer></script>
-<script src="app.js?v=kv1" defer></script>
-<script src="js/intro.js?v=20261117-full" defer></script>
+<script src="app.js?v=kv20" defer></script>
+<script src="js/dvoriste.js?v=d3" defer></script>
+<script src="js/komerc.js?v=k2" defer></script>
+<script src="js/galerija.js?v=g5" defer></script>
+<script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/kvart.js?v=kv11"></script>
+<script type="module" src="js/kvart.js?v=kv47"></script>
+<script>import('./js/katalog.js?v=k4').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l21').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>
