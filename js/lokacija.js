@@ -8,14 +8,14 @@ const MAP_TIMEOUT = 15000;
 
 const RU = document.documentElement.lang.startsWith('ru');
 const T = RU ? {
-  dest: { zemun: 'Центр Земуна', usce: 'Ушче · Нови-Белград', aero: 'Аэропорт Никола Тесла', centar: 'Площадь Республики' },
+  dest: { most: 'Мост Пупина · Дунай', zemun: 'Центр Земуна', usce: 'Ушче · Нови-Белград', aero: 'Аэропорт Никола Тесла', centar: 'Площадь Республики' },
   min: 'мин', project: 'Blue Danube Promenade', walk: (m) => `${m} мин пешком`,
   pts: { walk: 'Вход во двор', garage: 'Паркинг', car: 'Въезд', kids: 'Вход в детский сад' },
   lam: (n) => `Ламелла ${n}`, sale: 'В продаже', pick: 'Выбрать квартиру',
   coop: { WindowsHelpText: 'Ctrl + колесо — масштаб карты', MacHelpText: '⌘ + колесо — масштаб карты', MobileHelpText: 'Двумя пальцами — двигать карту' },
   site: 'Стройплощадка',
 } : {
-  dest: { zemun: 'Centar Zemuna', usce: 'Ušće · Novi Beograd', aero: 'Aerodrom Nikola Tesla', centar: 'Trg Republike' },
+  dest: { most: 'Pupinov most · Dunav', zemun: 'Centar Zemuna', usce: 'Ušće · Novi Beograd', aero: 'Aerodrom Nikola Tesla', centar: 'Trg Republike' },
   min: 'min', project: 'Blue Danube Promenade', walk: (m) => `${m} min pešice`,
   pts: { walk: 'Ulaz u dvorište', garage: 'Garaža', car: 'Kolski ulaz', kids: 'Ulaz u vrtić' },
   lam: (n) => `Lamela ${n}`, sale: 'U prodaji', pick: 'Izaberite stan',
@@ -138,7 +138,7 @@ async function boot(root, mapEl) {
     [ml, style, D] = await Promise.all([
       loadLib(),
       loadMapJSON(STYLE),
-      loadMapJSON(new URL('../data/lokacija.json?v=3', import.meta.url)),
+      loadMapJSON(new URL('../data/lokacija.json?v=4', import.meta.url)),
     ]);
     const touch = matchMedia('(pointer: coarse)').matches;
     map = new ml.Map({

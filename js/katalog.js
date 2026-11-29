@@ -8,21 +8,21 @@ const T = SR ? {
   kinds: ['Garsonjera', 'Dvosoban', 'Trosoban', 'Četvorosoban'], short: ['1', '2', '3', '4'],
   oris: [['severoistok', 'Severoistok'], ['jugoistok', 'Jugoistok'], ['jugozapad', 'Jugozapad'], ['severozapad', 'Severozapad']],
   sorts: [['floor', 'Sprat ↑'], ['area-asc', 'Površina ↑'], ['area-desc', 'Površina ↓'], ['id', 'Broj stana']],
-  list: 'Lista', grid: 'Šahovnica', filters: 'Filteri', more: 'Prikaži još', reset: 'Poništi filtere', freeOnly: 'Samo slobodni',
+  list: 'Lista', grid: 'Tabela', filters: 'Filteri', statusL: 'Status', freeL: 'Slobodno', freeOf: (f, n) => `<b>${f}</b> slobodno od ${n}`, more: 'Prikaži još', reset: 'Poništi filtere', freeOnly: 'Samo slobodni',
   count: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'stan' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'stana' : 'stanova'}`,
   none: 'Nema stanova za izabrane filtere', noneP: 'Proširite površinu ili sprat, ili poništite filtere.',
   quick: [['q40', 'do 40 m²'], ['qps', 'Povučeni sprat'], ['qfam', 'Za porodicu (3+ sobe)']],
-  fl: 'sprat', m2: 'm²', gridHint: 'Boja polja: status · broj u polju: broj soba', from: 'od', to: 'do', loading: 'Učitavamo stanove…',
+  fl: 'sprat', m2: 'm²', gridHint: 'Pređite mišem preko stana za detalje, kliknite za osnovu', from: 'od', to: 'do', loading: 'Učitavamo stanove…',
 } : {
   all: 'Все', lam: 'Ламелла', rooms: 'Планировка', areaL: 'Площадь', floorL: 'Этаж', oriL: 'Стороны света', sortL: 'Сортировка',
   kinds: ['Студия', '2-комнатная', '3-комнатная', '4-комнатная'], short: ['1', '2', '3', '4'],
   oris: [['severoistok', 'Северо-восток'], ['jugoistok', 'Юго-восток'], ['jugozapad', 'Юго-запад'], ['severozapad', 'Северо-запад']],
   sorts: [['floor', 'Этаж ↑'], ['area-asc', 'Площадь ↑'], ['area-desc', 'Площадь ↓'], ['id', 'Номер']],
-  list: 'Список', grid: 'Шахматка', filters: 'Фильтры', more: 'Показать ещё', reset: 'Сбросить фильтры', freeOnly: 'Только свободные',
+  list: 'Список', grid: 'Шахматка', filters: 'Фильтры', statusL: 'Статус', freeL: 'Свободно', freeOf: (f, n) => `свободно <b>${f}</b> из ${n}`, more: 'Показать ещё', reset: 'Сбросить фильтры', freeOnly: 'Только свободные',
   count: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'квартира' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'квартиры' : 'квартир'}`,
   none: 'Нет квартир по выбранным фильтрам', noneP: 'Расширьте площадь или этажи — или сбросьте фильтры.',
   quick: [['q40', 'до 40 м²'], ['qps', 'Отступающий этаж'], ['qfam', 'Для семьи (3+ комнаты)']],
-  fl: 'этаж', m2: 'м²', gridHint: 'Цвет ячейки — статус · цифра — число комнат', from: 'от', to: 'до', loading: 'Загружаем квартиры…',
+  fl: 'этаж', m2: 'м²', gridHint: 'Наведите на квартиру — подробности, нажмите — планировка', from: 'от', to: 'до', loading: 'Загружаем квартиры…',
 };
 const CT = texts(SR);
 const PAGE = 24;
@@ -157,20 +157,45 @@ export function initKatalog() {
       res.querySelector('.kat-more button')?.addEventListener('click', () => { st.limit += PAGE * 2; render(); });
     }
 
+    // «Tabela»: one board per lamella, a row per floor (Ps on top), every apartment a cell. Colour = number of rooms,
+    // status is a mark on top of it (reserved: amber ring, sold: hatched), filtered-out apartments fade.
     function renderGrid() {
       const lams = st.lam ? [st.lam] : [5, 6];
-      res.innerHTML = `<p class="kat-grid-hint"><span class="is-free"></span>${CT.status.free}<span class="is-res"></span>${CT.status.res}<span class="is-sold"></span>${CT.status.sold}<em>${T.gridHint}</em></p>
-        <div class="kat-boards">${lams.map((l) => {
-          const rows = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((f) => {
-            const apts = ALL.filter((a) => a.lamela === l && a.floor === f).sort((a, b) => a.n - b.n);
-            return `<div class="kat-gr"><span class="kat-gf">${floorShort(f)}</span><div class="kat-gc">${apts.map((a) => {
-              const on = pass(a, true);
-              return `<button type="button" class="kat-cell is-${a.status}${on ? '' : ' is-off'}" data-id="${a.id}" title="${a.id} · ${CT.kind(a.rooms)} · ${a.area} ${T.m2}" aria-label="${a.id}, ${CT.kind(a.rooms)}, ${a.area} ${T.m2}"><b>${a.rooms}</b><small>${a.area.split(',')[0]}</small></button>`;
-            }).join('')}</div></div>`;
-          }).join('');
-          return `<section class="kat-board"><h3>${CT.lam} ${l} <small>${T.count(ALL.filter((a) => a.lamela === l && pass(a, true)).length)}</small></h3>${rows}</section>`;
-        }).join('')}</div>`;
+      const byId = new Map(ALL.map((a) => [a.id, a]));
+      const legend = `<div class="kat-tlegend">
+          <div class="kat-tl-g"><span class="kat-tl-h">${T.rooms}</span>${T.kinds.map((k, i) => `<span class="kat-tl-i"><i class="kat-sw r${i + 1}"></i>${k}</span>`).join('')}</div>
+          <div class="kat-tl-g"><span class="kat-tl-h">${T.statusL}</span>${['free', 'res', 'sold'].map((s) => `<span class="kat-tl-i"><i class="kat-sw r2 is-${s}"></i>${CT.status[s]}</span>`).join('')}</div>
+        </div>`;
+      res.innerHTML = `${legend}<div class="kat-boards">${lams.map((l) => {
+        const mine = ALL.filter((a) => a.lamela === l);
+        const cols = Math.max(...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((f) => mine.filter((a) => a.floor === f).length));
+        const hit = mine.filter((a) => pass(a, true));
+        const rows = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((f) => {
+          const apts = mine.filter((a) => a.floor === f).sort((a, b) => a.n - b.n);
+          if (!apts.length) return '';
+          const nFree = apts.filter((a) => a.status === 'free' && pass(a, true)).length;
+          return `<div class="kat-gr" data-f="${f}"><span class="kat-gf"><b>${floorShort(f)}</b></span><div class="kat-gc">${apts.map((a) => {
+            const on = pass(a, true);
+            return `<button type="button" class="kat-cell r${Math.min(a.rooms, 4)} is-${a.status}${on ? '' : ' is-off'}" data-id="${a.id}" aria-label="${a.id}, ${CT.kind(a.rooms)}, ${a.area} ${T.m2}, ${CT.status[a.status]}"><span class="kat-c-r">${a.rooms}</span><b>${a.area.split(',')[0]}</b><small>${T.m2}</small></button>`;
+          }).join('')}</div><span class="kat-gn${nFree ? '' : ' is-0'}">${nFree}</span></div>`;
+        }).join('');
+        return `<section class="kat-board" style="--cols:${cols}">
+          <header class="kat-bh"><h3>${CT.lam} ${l}</h3><p class="kat-bstat">${T.freeOf(hit.filter((a) => a.status === 'free').length, hit.length)}</p><p class="kat-peek" aria-live="polite">${T.gridHint}</p></header>
+          <div class="kat-tbl"><div class="kat-gr kat-gh"><span class="kat-gf">${T.floorL}</span><span class="kat-gc"></span><span class="kat-gn">${T.freeL}</span></div>${rows}</div>
+        </section>`;
+      }).join('')}</div>`;
       res.querySelectorAll('.kat-cell').forEach((b) => b.addEventListener('click', () => openCard(b.dataset.id)));
+      // the board header tells what is under the pointer; the floor label lights with its row
+      const peek = (b, on) => {
+        const board = b.closest('.kat-board'), p = board.querySelector('.kat-peek'), a = byId.get(b.dataset.id);
+        b.closest('.kat-gr').classList.toggle('is-hi', on);
+        p.classList.toggle('is-on', on);
+        p.innerHTML = on && a ? `<b>${a.id}</b><span>${CT.kind(a.rooms)}</span><span>${a.area} ${T.m2}</span><span>${CT.floor(a.floor)}</span><span>${esc(a.ori.map((o) => (SR ? o[0] : o[1])).join(' · '))}</span><span class="kvb-pill is-${a.status}">${CT.status[a.status]}</span>` : T.gridHint;
+      };
+      res.querySelectorAll('.kat-cell').forEach((b) => {
+        b.addEventListener('pointerenter', () => peek(b, true)); b.addEventListener('pointerleave', () => peek(b, false));
+        b.addEventListener('focus', () => peek(b, true)); b.addEventListener('blur', () => peek(b, false));
+      });
     }
 
     /* ---------- card drawer ---------- */

@@ -11,10 +11,10 @@
 <link rel="preload" href="fonts/NotoSerifDisplay-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Onest-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Onest-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/intro/facade-day.webp" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
-<link rel="preload" as="image" href="img/intro/facade-day-m.webp" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="img/intro/facade-day.webp?v=2" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="img/intro/facade-day-m.webp?v=2" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv59">
+<link rel="stylesheet" href="styles.css?v=kv79">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,10 +145,23 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
       <a href="index.html" hreflang="sr-Latn" aria-current="page" title="Srpski (latinica)"><span class="sr">Srpski: </span>SR</a><span class="sep" aria-hidden="true">/</span><a href="ru.html" hreflang="ru" lang="ru" title="Русский"><span class="sr">Русский: </span>RU</a>
     </nav>
     <div class="cta-wrap">
-      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Pronađite stan</span><span class="short">Stanovi</span></a>
+      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Izaberite nekretninu</span><span class="short">Izbor</span></a>
       <div class="cta-menu" id="cta-menu" hidden>
-        <a href="#stanovi" data-pick="filter"><span><b>Filter po karakteristikama</b><small>Struktura, površina, sprat, strana sveta</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
-        <a href="#kvart" data-pick="3d"><span><b>Vizuelni izbor stanova</b><small>Lamela → sprat → stan, u 3D modelu</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        <div class="cta-step" data-step="root">
+          <p class="cta-h">Šta tražite?</p>
+          <a href="#stanovi" data-go="stan"><span><b>Stan</b><small>Od garsonjera do četvorosobnih · lamele 5 i 6</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#lokali" data-go="lokal"><span><b>Poslovni prostor</b><small>Lokali u prizemlju · od ≈ 21 do 1.720 m²</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+        <div class="cta-step" data-step="stan" hidden>
+          <button type="button" class="cta-back" data-go="root"><span aria-hidden="true">←</span> Stan</button>
+          <a href="#stanovi" data-pick="filter"><span><b>Po karakteristikama</b><small>Struktura, površina, sprat, strana sveta</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#kvart" data-pick="3d"><span><b>Vizuelno u 3D</b><small>Lamela → sprat → stan, u 3D modelu</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+        <div class="cta-step" data-step="lokal" hidden>
+          <button type="button" class="cta-back" data-go="root"><span aria-hidden="true">←</span> Poslovni prostor</button>
+          <a href="#lokali" data-pick="pz-filter"><span><b>Po karakteristikama</b><small>Lamela, namena, površina — sa osnovama iz projekta</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#lokali" data-pick="pz-3d"><span><b>Vizuelno u 3D</b><small>Presek kroz prizemlje: lamela → lokal</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -173,16 +186,16 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
   <div class="intro-pin">
     <div class="intro-media" aria-hidden="true">
       <picture class="intro-poster">
-        <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/facade-day-m.webp" type="image/webp">
-        <img src="img/intro/facade-day.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/facade-day-m.webp?v=2" type="image/webp">
+        <img src="img/intro/facade-day.webp?v=2" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="intro-wx" data-wx="rain">
-        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-rain-m.webp" type="image/webp">
-        <img data-src="img/intro/facade-rain.webp" width="1600" height="900" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-sunset-m.webp?v=2" type="image/webp">
+        <img data-src="img/intro/facade-sunset.webp?v=2" width="1600" height="900" alt="" decoding="async">
       </picture>
       <picture class="intro-wx" data-wx="night">
-        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-night-m.webp" type="image/webp">
-        <img data-src="img/intro/facade-night.webp" width="1600" height="900" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-night-m.webp?v=2" type="image/webp">
+        <img data-src="img/intro/facade-night.webp?v=2" width="1600" height="900" alt="" decoding="async">
       </picture>
       <canvas class="intro-canvas"></canvas>
       <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp?v=2"><img data-src="img/intro/morning-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
@@ -312,7 +325,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <li><span class="kv-num">1&nbsp;605</span><span class="kv-lbl">parking mesta</span></li>
     <li><span class="kv-num">40,4&nbsp;%</span><span class="kv-lbl">parcele&nbsp;— slobodne i zelene površine</span></li>
   </ul>
-  <p class="caption kv-caption">Model iz FBX-a sa delom originalnih tekstura; materijali i osvetljenje prilagođeni su pregledaču, a oznake lamela, dvorišta i prizemlja su približne. Šema okruženja je orijentaciona. Satelitski snimak: Esri, Maxar, Earthstar Geographics. Okolne zgrade: © OpenStreetMap contributors, visine su procenjene.</p>
 </section>
 
 <!-- 2 · LOKACIJA — live map scroll story: Beograd → Altina → kvart -->
@@ -333,8 +345,7 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
           <a class="btn btn-ink" href="https://www.openstreetmap.org/?mlat=44.8508175&amp;mlon=20.372246#map=16/44.8508175/20.372246" target="_blank" rel="noopener">Otvori u OpenStreetMap-u</a>
         </div>
         <p class="body">Kompleks je na obodu naselja Altina, uz magistralu T6 i auto-put Beograd — Novi Sad. Kliknite na cilj da vidite rutu.</p>
-        <ul class="lok-dests"><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 7</b> min · 3,9 km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom Nikola Tesla</span><span class="lok-d-v"><b>≈ 12</b> min · 11,4 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Trg Republike</span><span class="lok-d-v"><b>≈ 15</b> min · 11,8 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
-        <p class="lok-note">Automobilom, bez gužve — procena prema rutama OpenStreetMap. U špicu je vreme duže; tačne podatke potvrđuje prodajni tim.</p>
+        <ul class="lok-dests"><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Pupinov most · Dunav</span><span class="lok-d-v"><b>≈ 4</b> min · 2,7 km</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 7</b> min · 3,9 km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom Nikola Tesla</span><span class="lok-d-v"><b>≈ 12</b> min · 11,4 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Trg Republike</span><span class="lok-d-v"><b>≈ 15</b> min · 11,8 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
       </div>
     </article>
     <article class="lok-step" data-step="2">
@@ -344,7 +355,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
         <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Prodavnice</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Škole i vrtići</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Zdravlje</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Prevoz</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Sport i parkovi</button></div>
         <p class="lok-note lok-iso-n"><i></i>Krugovi — 5, 10 i 15 minuta pešice, vazdušnom linijom.</p>
         <div class="lok-when" role="group" aria-label="Prikaz kompleksa"><button type="button" data-lok-when="now" aria-pressed="false">Danas</button><button type="button" data-lok-when="built" aria-pressed="true">Po završetku</button></div>
-        <p class="lok-note">Objekti na mapi preuzeti su iz OpenStreetMap-a i mogu biti nepotpuni.</p>
       </div>
     </article>
   </div>
@@ -361,23 +371,33 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <div class="dv-card"><div class="dv-step is-on" data-i="0"><p class="dv-k"><span>01</span> Ulaz</p><h3>Tri prolaza — i već ste u dvorištu</h3><p class="dv-p">Sa svih strana bloka u dvorište vode pešački pasaži. Automobila unutra nema: ulazi u podzemnu garažu su spolja.</p><p class="dv-stat"><b>3</b><span>pešačka prolaza u dvorište</span></p></div><div class="dv-step" data-i="1"><p class="dv-k"><span>02</span> Vrt</p><h3>Vrt umesto parkinga</h3><p class="dv-p">Drveće, travnjaci i cvetne leje tamo gde su u običnim dvorištima automobili. Staze povezuju sve ulaze.</p><p class="dv-stat"><b>40,4 %</b><span>parcele — slobodne i zelene površine</span></p></div><div class="dv-step" data-i="2"><p class="dv-k"><span>03</span> Igralište</p><h3>Dečje igralište pod prozorima</h3><p class="dv-p">Igralište u sredini dvorišta dobro se vidi iz stanova. Meka podloga, tobogan, ljuljaške i peskovnik.</p></div><div class="dv-step" data-i="3"><p class="dv-k"><span>04</span> Veče</p><h3>Uveče — svetlo i tišina</h3><p class="dv-p">Svetiljke duž staza, klupe ispod drveća. Dvorište je otvoreno za šetnju, a red čuvaju kamere video-nadzora.</p></div><div class="dv-step" data-i="4"><p class="dv-k"><span>05</span> Odozgo</p><h3>Celo dvorište odjednom</h3><p class="dv-p">Osam lamela zatvara dvorište po obodu, pa je unutra tiše nego na ulici. U lameli 8 predviđen je prostor za dečju ustanovu sa sopstvenim dvorištem.</p><p class="dv-stat"><b>1.293 m²</b><span>dvorište prostora za dečju ustanovu</span></p><a class="dv-cta" href="#stanovi">Izaberite stan <span aria-hidden="true">→</span></a></div></div>
     <ol class="dv-prog" aria-hidden="true"><li class="is-on"><span>Ulaz</span></li><li><span>Vrt</span></li><li><span>Igralište</span></li><li><span>Veče</span></li><li><span>Odozgo</span></li></ol>
   </div>
-  <p class="caption dv-note wrap">Ilustracije dvorišta su preliminarne i mogu se razlikovati od projekta. Uređenje — prema situacionom planu iz projekta (PGD).</p>
 </section>
 
 
 
-<!-- 7 · IZBOR STANOVA — catalogue: same data and card as the 3D booking -->
-<section class="chapter ch-km" id="lokali" aria-labelledby="km-title" data-chapter>
-  <div class="kh">
-    <div class="kh-stage"><span class="ill-tag kh-tag">Ilustracija</span><picture><source media="(max-width: 760px)" srcset="img/lokali/lk-aerial-m.webp?v=2"><img class="kh-img" src="img/lokali/lk-aerial.webp?v=2" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>
-    <div class="kh-shade" aria-hidden="true"></div>
-    <div class="kh-pins"><button type="button" class="kh-pin" data-k="1" style="left:94.69%;top:39.54%" aria-label="Lamela 1: 10 lokala"><b>L1</b><span>10</span><em class="kh-tip"><strong>Lamela 1</strong><i>10 lokala</i>Duž ulice S126.</em></button><button type="button" class="kh-pin" data-k="2" style="left:70.63%;top:40.13%" aria-label="Lamela 2: 14 lokala"><b>L2</b><span>14</span><em class="kh-tip"><strong>Lamela 2</strong><i>14 lokala</i>Duž ulice S126.</em></button><button type="button" class="kh-pin" data-k="3" style="left:45.97%;top:40.90%" aria-label="Lamela 3: 12 lokala"><b>L3</b><span>12</span><em class="kh-tip"><strong>Lamela 3</strong><i>12 lokala</i>Duž ulice S126. Deo lokala je dvoetažan: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="4" style="left:27.56%;top:39.35%" aria-label="Lamela 4: 7 lokala"><b>L4</b><span>7</span><em class="kh-tip"><strong>Lamela 4</strong><i>7 lokala</i>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="5" style="left:31.96%;top:21.62%" aria-label="Lamela 5: 5 lokala"><b>L5</b><span>5</span><em class="kh-tip"><strong>Lamela 5</strong><i>5 lokala</i>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</em></button><button type="button" class="kh-pin" data-k="6" style="left:48.54%;top:19.53%" aria-label="Lamela 6: 12 lokala"><b>L6</b><span>12</span><em class="kh-tip"><strong>Lamela 6</strong><i>12 lokala</i>Duž interne ulice bloka.</em></button><button type="button" class="kh-pin" data-k="7" style="left:69.79%;top:19.40%" aria-label="Lamela 7: 15 lokala"><b>L7</b><span>15</span><em class="kh-tip"><strong>Lamela 7</strong><i>15 lokala</i>Duž interne ulice bloka.</em></button><button type="button" class="kh-pin is-none" data-k="8" style="left:85.38%;top:23.84%" aria-label="Lamela 8: dečja ustanova"><b>L8</b><span>—</span><em class="kh-tip"><strong>Lamela 8</strong><i>dečja ustanova</i>Nema poslovnih prostora: u prizemlju je prostor za dečju ustanovu.</em></button><button type="button" class="kh-pin" data-k="a" style="left:47.00%;top:30.00%" aria-label="Aneks u dvorištu: 18 lokala"><b>A</b><span>18</span><em class="kh-tip"><strong>Aneks u dvorištu</strong><i>18 lokala</i>Poseban objekat u dvorištu, iza lamele 3. Dvoetažni lokali sa magacinom u podrumu; najveći je na dve etaže.</em></button></div></div>
-    <div class="kh-head"><p class="eyebrow"><span class="num">04</span> Lokali</p><h2 id="km-title" class="kh-title">93 lokala u prizemlju</h2><p class="kh-lede">U prodaji. Izlozi gledaju na okolne ulice i ka dvorištu, a iznad njih je 1.291 stan.</p></div>
-    <ul class="kh-chips"><li>Plafoni od 3,5 m</li><li>Dvoetažni lokali sa magacinom</li><li>Izlozi ka ulici i dvorištu</li></ul>
-    <ul class="kh-list"><li><b>L1</b><div><strong>Lamela 1</strong> · <i>10 lokala</i><span>Duž ulice S126.</span></div></li><li><b>L2</b><div><strong>Lamela 2</strong> · <i>14 lokala</i><span>Duž ulice S126.</span></div></li><li><b>L3</b><div><strong>Lamela 3</strong> · <i>12 lokala</i><span>Duž ulice S126. Deo lokala je dvoetažan: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L4</b><div><strong>Lamela 4</strong> · <i>7 lokala</i><span>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L5</b><div><strong>Lamela 5</strong> · <i>5 lokala</i><span>Duž magistrale T6. Dvoetažni: prodaja u prizemlju, magacin u podrumu.</span></div></li><li><b>L6</b><div><strong>Lamela 6</strong> · <i>12 lokala</i><span>Duž interne ulice bloka.</span></div></li><li><b>L7</b><div><strong>Lamela 7</strong> · <i>15 lokala</i><span>Duž interne ulice bloka.</span></div></li><li><b>A</b><div><strong>Aneks u dvorištu</strong> · <i>18 lokala</i><span>Poseban objekat u dvorištu, iza lamele 3. Dvoetažni lokali sa magacinom u podrumu; najveći je na dve etaže.</span></div></li><li><b>L8</b><div><strong>Lamela 8</strong> · <i>dečja ustanova</i><span>Nema poslovnih prostora: u prizemlju je prostor za dečju ustanovu.</span></div></li></ul>
-    <p class="kh-hint">Pređite mišem preko objekta</p>
+<!-- 4 · LOKALI — the ground floor as one 3D presentation (js/prizemlje.js, js/pz-scene.js, js/pz-kit.js) -->
+<section class="chapter ch-pz" id="lokali" aria-labelledby="pz-title" data-chapter>
+  <div class="pz-run">
+    <div class="pz-stick">
+      <canvas class="pz-canvas" aria-hidden="true"></canvas>
+      <p class="pz-status" hidden>Učitavamo model…</p>
+      <div class="pz-labels" aria-hidden="true"></div>
+      <div class="pz-head">
+        <p class="eyebrow"><span class="num">04</span> Lokali</p>
+        <h2 id="pz-title" class="pz-title">Prizemlje koje radi za ceo kvart</h2>
+        <p class="pz-lede">Ispod 1.291 stana — poslovni prostori sa izlozima ka ulicama i dvorištu. Svaka lamela ima svoju ulogu: od zdravstvenog centra do vrtića.</p>
+      </div>
+      <ol class="pz-steps" aria-hidden="true">
+        <li class="pz-step is-on"><span>01</span><b>Osam lamela i aneks</b>Skrolujte — skinućemo spratove sa stanovima.</li>
+        <li class="pz-step"><span>02</span><b>Presek kroz prizemlje</b>Ostaju fasade, izlozi i zidovi prizemlja — tačno kako su nacrtani u projektu.</li>
+        <li class="pz-step"><span>03</span><b>Svaki lokal — opremljen</b>Izaberite lamelu i pogledajte lokale izbliza.</li>
+      </ol>
+      <div class="pz-side"><p class="pz-side-h">Predlog namene po lamelama</p><ul class="pz-legend"></ul></div>
+      <div class="pz-flat"></div>
+      <aside class="pz-panel" role="dialog" aria-label="Lamela" hidden></aside>
+    </div>
   </div>
-  <div class="wrap">
+  <div class="wrap pz-after">
     <div class="kf">
       <div class="kf-side">
         <p class="eyebrow">Šta ovde može da bude</p><h3 class="kf-h">Jedan izlog — šest scenarija</h3><p class="kf-lede">Lokali su slobodnog plana: format bira vlasnik. Nekoliko ideja koje rade u velikom stambenom bloku.</p>
@@ -387,27 +407,27 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
       <div class="kf-media"><img class="kf-img is-on" src="img/lokali/f/empty.webp?v=1" srcset="img/lokali/f/empty-m.webp?v=1 960w, img/lokali/f/empty.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Bez opremanja" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/cafe.webp?v=1" srcset="img/lokali/f/cafe-m.webp?v=1 960w, img/lokali/f/cafe.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Kafić" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/bakery.webp?v=1" srcset="img/lokali/f/bakery-m.webp?v=1 960w, img/lokali/f/bakery.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Pekara" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/pharmacy.webp?v=1" srcset="img/lokali/f/pharmacy-m.webp?v=1 960w, img/lokali/f/pharmacy.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Apoteka" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/salon.webp?v=1" srcset="img/lokali/f/salon-m.webp?v=1 960w, img/lokali/f/salon.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Salon lepote" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/market.webp?v=1" srcset="img/lokali/f/market-m.webp?v=1 960w, img/lokali/f/market.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Prodavnica" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/office.webp?v=1" srcset="img/lokali/f/office-m.webp?v=1 960w, img/lokali/f/office.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Kancelarija ili ordinacija" loading="lazy" decoding="async"><span class="ill-tag">Ilustracija</span></div>
     </div>
     <p class="caption kf-note">Ilustracije-scenariji: lokali se prodaju bez zakupaca, format bira vlasnik.</p>
-    <div class="ka">
+    <div class="pz-aud">
       <p class="eyebrow">Publika ispred vrata</p>
-      <dl class="ka-nums"><div><dt>1.291</dt><dd>stan iznad izloga i oko dvorišta</dd></div><div><dt>1.605</dt><dd>parking mesta u podzemnoj garaži</dd></div><div><dt>T6</dt><dd>magistrala duž lamela 4 i 5</dd></div><div><dt>od 3,5 m</dt><dd>visina plafona u lokalima</dd></div></dl>
-      <button type="button" class="km-cta" data-km-req data-kind="Upit za lokal" data-id="Poslovni prostor" data-done="Zahtev za poslovni prostor je primljen">Zatražite osnove i cene lokala <span aria-hidden="true">→</span></button>
+      <dl class="pz-nums"><div><dt>1.291</dt><dd>stan iznad izloga i oko dvorišta</dd></div><div><dt>1.605</dt><dd>parking mesta u podzemnoj garaži</dd></div><div><dt>T6</dt><dd>magistrala duž lamela 4 i 5</dd></div><div><dt>od 3,5 m</dt><dd>visina plafona u lokalima</dd></div></dl>
+      <button type="button" class="pz-cta" data-pz-req>Zatražite osnove i cene lokala <span aria-hidden="true">→</span></button>
     </div>
-    <p class="caption km-note">Broj lokala, visina plafona i raspored — prema projektu (PGD). Površine i cene pojedinačnih lokala — na upit kod prodajnog tima.</p>
   </div>
 </section>
+
+<!-- 7 · IZBOR STANOVA — catalogue: same data and card as the 3D booking -->
 <section class="chapter ch-cat light" id="stanovi" aria-labelledby="cat-title" data-chapter>
   <div class="wrap">
     <div class="cat-head kat-head">
       <div class="cat-intro">
         <p class="eyebrow"><span class="num">05</span> Izbor stanova</p>
         <h2 id="cat-title" class="h2">Izaberite svoj stan</h2>
-        <p class="lede">Svi stanovi u lamelama 5 i 6 — od garsonjera do četvorosobnih. Filtrirajte po strukturi, površini, spratu i strani sveta ili pogledajte šahovnicu cele lamele.</p>
+        <p class="lede">Svi stanovi u lamelama 5 i 6 — od garsonjera do četvorosobnih. Filtrirajte po strukturi, površini, spratu i strani sveta ili pogledajte tabelu cele lamele.</p>
       </div>
     </div>
     <div class="kat">
       <div class="kat-controls"></div>
       <div class="kat-results"><p class="kat-loading">Učitavamo stanove…</p></div>
-      <p class="caption kat-note">Površine, struktura i orijentacija preuzeti su iz projekta (PGD). Cene i statusi stanova — na upit, kod prodajnog tima.</p>
     </div>
   </div>
 </section>
@@ -541,7 +561,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <dl class="ft-dl">
       <div><dt>Investitor</dt><dd>LOND BUILDING COMPANY d.o.o., Beograd, Zemun</dd></div>
       <div><dt>Projektant</dt><dd>BK TESLA d.o.o.</dd></div>
-      <div><dt>Naziv u PGD</dt><dd>Lakat krivina</dd></div>
     </dl>
     <div class="ft-bot">
       <p class="ft-legal">Podaci su preuzeti iz projekta arhitekture za građevinsku dozvolu (PGD) i mogu se menjati. Vizualizacije su preliminarne, a fotografije enterijera su ilustracije. Ovo nije javna ponuda.</p>
@@ -553,14 +572,15 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="app.js?v=kv20" defer></script>
+<script src="app.js?v=kv32" defer></script>
+<script src="js/komerc.js?v=k3" defer></script>
 <script src="js/dvoriste.js?v=d3" defer></script>
-<script src="js/komerc.js?v=k2" defer></script>
 <script src="js/galerija.js?v=g5" defer></script>
 <script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module" src="js/kvart.js?v=kv47"></script>
-<script>import('./js/katalog.js?v=k4').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
-<script>import('./js/lokacija.js?v=l22').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
+<script type="module">import('./js/prizemlje.js?v=20').then((m) => m.initPrizemlje()).catch((e) => console.warn('[prizemlje]', e));</script>
+<script>import('./js/katalog.js?v=k5').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l23').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>

@@ -152,19 +152,32 @@
     setTimeout(() => $('#f-name').focus({ preventScroll: true }), window.__lenis && !RM ? 1300 : 50);
   };
 
-  /* ---------- header CTA: two ways to pick an apartment ---------- */
+  /* ---------- header CTA: pick a property (apartment / commercial), then the way to choose (filter / 3D) ---------- */
   const ctaBtn = $('[data-cta]'), ctaMenu = $('#cta-menu');
   if (ctaBtn && ctaMenu) {
-    const setMenu = (on) => { ctaMenu.hidden = !on; ctaBtn.setAttribute('aria-expanded', String(on)); ctaMenu.classList.toggle('is-open', on); };
+    const steps = [...ctaMenu.querySelectorAll('.cta-step')];
+    const step = (name, focus) => {
+      steps.forEach((s) => { s.hidden = s.dataset.step !== name; s.classList.toggle('is-in', s.dataset.step === name && name !== 'root'); });
+      const cur = steps.find((s) => s.dataset.step === name);
+      if (focus && cur) (cur.querySelector('a') || cur.querySelector('button')).focus({ preventScroll: true });
+    };
+    const setMenu = (on) => { ctaMenu.hidden = !on; ctaBtn.setAttribute('aria-expanded', String(on)); ctaMenu.classList.toggle('is-open', on); if (on) step('root'); };
     ctaBtn.addEventListener('click', (e) => { e.preventDefault(); setMenu(ctaMenu.hidden); if (!ctaMenu.hidden) ctaMenu.querySelector('a').focus({ preventScroll: true }); });
+    ctaMenu.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); step(a.dataset.go, true); }));
     document.addEventListener('click', (e) => { if (!ctaMenu.hidden && !e.target.closest('.cta-wrap')) setMenu(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ctaMenu.hidden) { setMenu(false); ctaBtn.focus(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || ctaMenu.hidden) return;
+      const sub = steps.find((s) => !s.hidden && s.dataset.step !== 'root');
+      if (sub) { step('root'); ctaMenu.querySelector(`[data-go="${sub.dataset.step}"]`)?.focus({ preventScroll: true }); } else { setMenu(false); ctaBtn.focus(); }
+    });
     const goTo = (el, immediate) => {
       const y = el.getBoundingClientRect().top + window.scrollY;
       if (window.__lenis && !RM) window.__lenis.scrollTo(y, { duration: immediate ? 0 : 1.2, immediate, force: true }); else window.scrollTo(0, y);
     };
     ctaMenu.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault(); setMenu(false);
+      if (a.dataset.pick === 'pz-filter') { import('./js/poslovni.js?v=12').then((m) => m.open()).catch(() => goTo($('#lokali'))); return; }
+      if (a.dataset.pick === 'pz-3d') { if (window.__pz3d) window.__pz3d(); else goTo($('#lokali')); return; }
       if (a.dataset.pick === 'filter') {
         // leave any full-screen 3D mode first (booking / walk / free view lock the page scroll)
         const kv = window.__kv;

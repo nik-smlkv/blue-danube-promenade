@@ -10,10 +10,10 @@
 <link rel="alternate" hreflang="ru" href="ru.html">
 <link rel="preload" href="fonts/NotoSerifDisplay-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Onest-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/intro/facade-day.webp" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
-<link rel="preload" as="image" href="img/intro/facade-day-m.webp" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="img/intro/facade-day.webp?v=2" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="img/intro/facade-day-m.webp?v=2" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv59">
+<link rel="stylesheet" href="styles.css?v=kv79">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,10 +144,23 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
       <a href="index.html" hreflang="sr-Latn" lang="sr-Latn" title="Srpski (latinica)"><span class="sr">Srpski: </span>SR</a><span class="sep" aria-hidden="true">/</span><a href="ru.html" hreflang="ru" aria-current="page" title="Русский"><span class="sr">Русский: </span>RU</a>
     </nav>
     <div class="cta-wrap">
-      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Подобрать квартиру</span><span class="short">Квартиры</span></a>
+      <a class="btn btn-cta" href="#stanovi" data-cta aria-haspopup="true" aria-expanded="false" aria-controls="cta-menu"><span class="long">Выбрать недвижимость</span><span class="short">Выбор</span></a>
       <div class="cta-menu" id="cta-menu" hidden>
-        <a href="#stanovi" data-pick="filter"><span><b>Подбор по параметрам</b><small>Комнаты, площадь, этаж, стороны света</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
-        <a href="#kvart" data-pick="3d"><span><b>Визуальный выбор</b><small>Ламелла → этаж → квартира, в 3D-модели</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        <div class="cta-step" data-step="root">
+          <p class="cta-h">Что вы ищете?</p>
+          <a href="#stanovi" data-go="stan"><span><b>Квартира</b><small>От студий до 4-комнатных · ламеллы 5 и 6</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#lokali" data-go="lokal"><span><b>Коммерческое помещение</b><small>Первый этаж · от ≈ 21 до 1 720 м²</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+        <div class="cta-step" data-step="stan" hidden>
+          <button type="button" class="cta-back" data-go="root"><span aria-hidden="true">←</span> Квартира</button>
+          <a href="#stanovi" data-pick="filter"><span><b>По параметрам</b><small>Комнаты, площадь, этаж, стороны света</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#kvart" data-pick="3d"><span><b>Визуально в 3D</b><small>Ламелла → этаж → квартира, в 3D-модели</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+        <div class="cta-step" data-step="lokal" hidden>
+          <button type="button" class="cta-back" data-go="root"><span aria-hidden="true">←</span> Коммерческое помещение</button>
+          <a href="#lokali" data-pick="pz-filter"><span><b>По параметрам</b><small>Ламелла, назначение, площадь — с планировками из проекта</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+          <a href="#lokali" data-pick="pz-3d"><span><b>Визуально в 3D</b><small>Разрез первого этажа: ламелла → помещение</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -172,16 +185,16 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
   <div class="intro-pin">
     <div class="intro-media" aria-hidden="true">
       <picture class="intro-poster">
-        <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/facade-day-m.webp" type="image/webp">
-        <img src="img/intro/facade-day.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/intro/facade-day-m.webp?v=2" type="image/webp">
+        <img src="img/intro/facade-day.webp?v=2" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="intro-wx" data-wx="rain">
-        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-rain-m.webp" type="image/webp">
-        <img data-src="img/intro/facade-rain.webp" width="1600" height="900" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-sunset-m.webp?v=2" type="image/webp">
+        <img data-src="img/intro/facade-sunset.webp?v=2" width="1600" height="900" alt="" decoding="async">
       </picture>
       <picture class="intro-wx" data-wx="night">
-        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-night-m.webp" type="image/webp">
-        <img data-src="img/intro/facade-night.webp" width="1600" height="900" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/facade-night-m.webp?v=2" type="image/webp">
+        <img data-src="img/intro/facade-night.webp?v=2" width="1600" height="900" alt="" decoding="async">
       </picture>
       <canvas class="intro-canvas"></canvas>
       <div class="intro-scene" data-scene="0"><picture><source media="(max-aspect-ratio: 9/10)" data-srcset="img/intro/morning-m.webp?v=2"><img data-src="img/intro/morning-1600.webp?v=2" width="1600" height="900" alt="" decoding="async"></picture></div>
@@ -311,7 +324,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <li><span class="kv-num">1&nbsp;605</span><span class="kv-lbl">машино-мест</span></li>
     <li><span class="kv-num">40,4&nbsp;%</span><span class="kv-lbl">участка — свободные и зелёные площади</span></li>
   </ul>
-  <p class="caption kv-caption">Модель из FBX с частью исходных текстур; материалы и освещение адаптированы к браузеру, обозначения ламелл, двора и приземного этажа приблизительные. Схема окружения ориентировочная. Спутниковый снимок: Esri, Maxar, Earthstar Geographics. Соседние здания: © участники OpenStreetMap, высота условная.</p>
 </section>
 
 <!-- 2 · LOKACIJA — live map scroll story: Beograd → Altina → kvart -->
@@ -332,8 +344,7 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
           <a class="btn btn-ink" href="https://www.openstreetmap.org/?mlat=44.8508175&amp;mlon=20.372246#map=16/44.8508175/20.372246" target="_blank" rel="noopener">Открыть в OpenStreetMap</a>
         </div>
         <p class="body">Комплекс на краю района Алтина, у магистрали T6 и трассы Белград – Нови-Сад. Нажмите на точку, чтобы увидеть маршрут.</p>
-        <ul class="lok-dests"><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Центр Земуна</span><span class="lok-d-v"><b>≈ 7</b> мин · 3,9 км</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ушче · Нови-Белград</span><span class="lok-d-v"><b>≈ 11</b> мин · 9,4 км</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Аэропорт Никола Тесла</span><span class="lok-d-v"><b>≈ 12</b> мин · 11,4 км</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Площадь Республики</span><span class="lok-d-v"><b>≈ 15</b> мин · 11,8 км</span></button></li><li class="lok-d-far"><span class="lok-d-n">Нови-Сад</span><span class="lok-d-v">≈ 1 ч · 78 км по трассе</span></li></ul>
-        <p class="lok-note">На машине без пробок — оценка по маршрутам OpenStreetMap. В час пик дольше; точные данные подтверждает отдел продаж.</p>
+        <ul class="lok-dests"><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Мост Пупина · Дунай</span><span class="lok-d-v"><b>≈ 4</b> мин · 2,7 км</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Центр Земуна</span><span class="lok-d-v"><b>≈ 7</b> мин · 3,9 км</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ушче · Нови-Белград</span><span class="lok-d-v"><b>≈ 11</b> мин · 9,4 км</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Аэропорт Никола Тесла</span><span class="lok-d-v"><b>≈ 12</b> мин · 11,4 км</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Площадь Республики</span><span class="lok-d-v"><b>≈ 15</b> мин · 11,8 км</span></button></li><li class="lok-d-far"><span class="lok-d-n">Нови-Сад</span><span class="lok-d-v">≈ 1 ч · 78 км по трассе</span></li></ul>
       </div>
     </article>
     <article class="lok-step" data-step="2">
@@ -343,7 +354,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
         <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Магазины</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Школы и сады</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Здоровье</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Транспорт</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Спорт и парки</button></div>
         <p class="lok-note lok-iso-n"><i></i>Круги — 5, 10 и 15 минут пешком, по прямой.</p>
         <div class="lok-when" role="group" aria-label="Показ комплекса"><button type="button" data-lok-when="now" aria-pressed="false">Сейчас</button><button type="button" data-lok-when="built" aria-pressed="true">После завершения</button></div>
-        <p class="lok-note">Объекты на карте взяты из OpenStreetMap и могут быть неполными.</p>
       </div>
     </article>
   </div>
@@ -360,23 +370,33 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <div class="dv-card"><div class="dv-step is-on" data-i="0"><p class="dv-k"><span>01</span> Вход</p><h3>Три прохода — и вы во дворе</h3><p class="dv-p">Со всех сторон квартала во двор ведут пешеходные пассажи. Машин внутри нет: въезды в подземный паркинг — снаружи.</p><p class="dv-stat"><b>3</b><span>пешеходных прохода во двор</span></p></div><div class="dv-step" data-i="1"><p class="dv-k"><span>02</span> Сад</p><h3>Сад вместо парковки</h3><p class="dv-p">Деревья, газоны и цветники там, где в обычных дворах стоят машины. Дорожки связывают все подъезды.</p><p class="dv-stat"><b>40,4 %</b><span>участка — свободные и зелёные площади</span></p></div><div class="dv-step" data-i="2"><p class="dv-k"><span>03</span> Площадка</p><h3>Детская площадка под окнами</h3><p class="dv-p">Площадка в центре двора хорошо видна из квартир. Мягкое покрытие, горка, качели и песочница.</p></div><div class="dv-step" data-i="3"><p class="dv-k"><span>04</span> Вечер</p><h3>Вечером — свет и тишина</h3><p class="dv-p">Фонари вдоль дорожек, скамейки под деревьями. Двор открыт для прогулок, за порядком следят камеры видеонаблюдения.</p></div><div class="dv-step" data-i="4"><p class="dv-k"><span>05</span> Сверху</p><h3>Весь двор целиком</h3><p class="dv-p">Восемь ламелл замыкают двор по периметру, поэтому внутри тише, чем на улице. В ламелле 8 предусмотрено помещение под детское учреждение с отдельным двором.</p><p class="dv-stat"><b>1 293 м²</b><span>двор помещения под детское учреждение</span></p><a class="dv-cta" href="#stanovi">Выбрать квартиру <span aria-hidden="true">→</span></a></div></div>
     <ol class="dv-prog" aria-hidden="true"><li class="is-on"><span>Вход</span></li><li><span>Сад</span></li><li><span>Площадка</span></li><li><span>Вечер</span></li><li><span>Сверху</span></li></ol>
   </div>
-  <p class="caption dv-note wrap">Иллюстрации двора предварительные и могут отличаться от проекта. Благоустройство — по ситуационному плану проекта (PGD).</p>
 </section>
 
 
 
-<!-- 7 · ПОДБОР КВАРТИР — каталог: те же данные и карточка, что в 3D-бронировании -->
-<section class="chapter ch-km" id="lokali" aria-labelledby="km-title" data-chapter>
-  <div class="kh">
-    <div class="kh-stage"><span class="ill-tag kh-tag">Иллюстрация</span><picture><source media="(max-width: 760px)" srcset="img/lokali/lk-aerial-m.webp?v=2"><img class="kh-img" src="img/lokali/lk-aerial.webp?v=2" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>
-    <div class="kh-shade" aria-hidden="true"></div>
-    <div class="kh-pins"><button type="button" class="kh-pin" data-k="1" style="left:94.69%;top:39.54%" aria-label="Ламелла 1: 10 помещений"><b>L1</b><span>10</span><em class="kh-tip"><strong>Ламелла 1</strong><i>10 помещений</i>Вдоль улицы S126.</em></button><button type="button" class="kh-pin" data-k="2" style="left:70.63%;top:40.13%" aria-label="Ламелла 2: 14 помещений"><b>L2</b><span>14</span><em class="kh-tip"><strong>Ламелла 2</strong><i>14 помещений</i>Вдоль улицы S126.</em></button><button type="button" class="kh-pin" data-k="3" style="left:45.97%;top:40.90%" aria-label="Ламелла 3: 12 помещений"><b>L3</b><span>12</span><em class="kh-tip"><strong>Ламелла 3</strong><i>12 помещений</i>Вдоль улицы S126. Часть помещений двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="4" style="left:27.56%;top:39.35%" aria-label="Ламелла 4: 7 помещений"><b>L4</b><span>7</span><em class="kh-tip"><strong>Ламелла 4</strong><i>7 помещений</i>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="5" style="left:31.96%;top:21.62%" aria-label="Ламелла 5: 5 помещений"><b>L5</b><span>5</span><em class="kh-tip"><strong>Ламелла 5</strong><i>5 помещений</i>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</em></button><button type="button" class="kh-pin" data-k="6" style="left:48.54%;top:19.53%" aria-label="Ламелла 6: 12 помещений"><b>L6</b><span>12</span><em class="kh-tip"><strong>Ламелла 6</strong><i>12 помещений</i>Вдоль внутренней улицы квартала.</em></button><button type="button" class="kh-pin" data-k="7" style="left:69.79%;top:19.40%" aria-label="Ламелла 7: 15 помещений"><b>L7</b><span>15</span><em class="kh-tip"><strong>Ламелла 7</strong><i>15 помещений</i>Вдоль внутренней улицы квартала.</em></button><button type="button" class="kh-pin is-none" data-k="8" style="left:85.38%;top:23.84%" aria-label="Ламелла 8: детское учреждение"><b>L8</b><span>—</span><em class="kh-tip"><strong>Ламелла 8</strong><i>детское учреждение</i>Коммерческих помещений нет: на первом этаже — помещение под детское учреждение.</em></button><button type="button" class="kh-pin" data-k="a" style="left:47.00%;top:30.00%" aria-label="Анекс во дворе: 18 помещений"><b>A</b><span>18</span><em class="kh-tip"><strong>Анекс во дворе</strong><i>18 помещений</i>Отдельное здание во дворе, за ламеллой 3. Двухуровневые помещения со складом в подвале; самое большое — на двух этажах.</em></button></div></div>
-    <div class="kh-head"><p class="eyebrow"><span class="num">04</span> Коммерция</p><h2 id="km-title" class="kh-title">93 помещения на первом этаже</h2><p class="kh-lede">В продаже. Витрины выходят на улицы вокруг квартала и во двор, над ними — 1 291 квартира.</p></div>
-    <ul class="kh-chips"><li>Потолки от 3,5 м</li><li>Двухуровневые помещения со складом</li><li>Витрины на улицу и во двор</li></ul>
-    <ul class="kh-list"><li><b>L1</b><div><strong>Ламелла 1</strong> · <i>10 помещений</i><span>Вдоль улицы S126.</span></div></li><li><b>L2</b><div><strong>Ламелла 2</strong> · <i>14 помещений</i><span>Вдоль улицы S126.</span></div></li><li><b>L3</b><div><strong>Ламелла 3</strong> · <i>12 помещений</i><span>Вдоль улицы S126. Часть помещений двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L4</b><div><strong>Ламелла 4</strong> · <i>7 помещений</i><span>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L5</b><div><strong>Ламелла 5</strong> · <i>5 помещений</i><span>Вдоль магистрали T6. Двухуровневые: зал на первом этаже, склад в подвале.</span></div></li><li><b>L6</b><div><strong>Ламелла 6</strong> · <i>12 помещений</i><span>Вдоль внутренней улицы квартала.</span></div></li><li><b>L7</b><div><strong>Ламелла 7</strong> · <i>15 помещений</i><span>Вдоль внутренней улицы квартала.</span></div></li><li><b>A</b><div><strong>Анекс во дворе</strong> · <i>18 помещений</i><span>Отдельное здание во дворе, за ламеллой 3. Двухуровневые помещения со складом в подвале; самое большое — на двух этажах.</span></div></li><li><b>L8</b><div><strong>Ламелла 8</strong> · <i>детское учреждение</i><span>Коммерческих помещений нет: на первом этаже — помещение под детское учреждение.</span></div></li></ul>
-    <p class="kh-hint">Наведите на здание</p>
+<!-- 4 · LOKALI — the ground floor as one 3D presentation (js/prizemlje.js, js/pz-scene.js, js/pz-kit.js) -->
+<section class="chapter ch-pz" id="lokali" aria-labelledby="pz-title" data-chapter>
+  <div class="pz-run">
+    <div class="pz-stick">
+      <canvas class="pz-canvas" aria-hidden="true"></canvas>
+      <p class="pz-status" hidden>Загружаем модель…</p>
+      <div class="pz-labels" aria-hidden="true"></div>
+      <div class="pz-head">
+        <p class="eyebrow"><span class="num">04</span> Коммерция</p>
+        <h2 id="pz-title" class="pz-title">Первый этаж, который работает на весь квартал</h2>
+        <p class="pz-lede">Под 1 291 квартирой — коммерческие помещения с витринами на улицы и во двор. У каждой ламеллы своя роль: от медцентра до детского сада.</p>
+      </div>
+      <ol class="pz-steps" aria-hidden="true">
+        <li class="pz-step is-on"><span>01</span><b>Восемь ламелл и анекс</b>Прокрутите — снимем жилые этажи.</li>
+        <li class="pz-step"><span>02</span><b>Разрез по первому этажу</b>Остаются фасады, витрины и стены первого этажа — ровно как в проекте.</li>
+        <li class="pz-step"><span>03</span><b>Каждое помещение — обставлено</b>Выберите ламеллу и рассмотрите помещения вблизи.</li>
+      </ol>
+      <div class="pz-side"><p class="pz-side-h">Предлагаемое назначение по ламеллам</p><ul class="pz-legend"></ul></div>
+      <div class="pz-flat"></div>
+      <aside class="pz-panel" role="dialog" aria-label="Ламелла" hidden></aside>
+    </div>
   </div>
-  <div class="wrap">
+  <div class="wrap pz-after">
     <div class="kf">
       <div class="kf-side">
         <p class="eyebrow">Что здесь может быть</p><h3 class="kf-h">Одна витрина — шесть сценариев</h3><p class="kf-lede">Помещения со свободной планировкой: формат выбирает владелец. Несколько идей, которые работают в большом жилом квартале.</p>
@@ -386,14 +406,15 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
       <div class="kf-media"><img class="kf-img is-on" src="img/lokali/f/empty.webp?v=1" srcset="img/lokali/f/empty-m.webp?v=1 960w, img/lokali/f/empty.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Без отделки" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/cafe.webp?v=1" srcset="img/lokali/f/cafe-m.webp?v=1 960w, img/lokali/f/cafe.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Кофейня" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/bakery.webp?v=1" srcset="img/lokali/f/bakery-m.webp?v=1 960w, img/lokali/f/bakery.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Пекарня" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/pharmacy.webp?v=1" srcset="img/lokali/f/pharmacy-m.webp?v=1 960w, img/lokali/f/pharmacy.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Аптека" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/salon.webp?v=1" srcset="img/lokali/f/salon-m.webp?v=1 960w, img/lokali/f/salon.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Салон красоты" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/market.webp?v=1" srcset="img/lokali/f/market-m.webp?v=1 960w, img/lokali/f/market.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Магазин у дома" loading="lazy" decoding="async"><img class="kf-img" src="img/lokali/f/office.webp?v=1" srcset="img/lokali/f/office-m.webp?v=1 960w, img/lokali/f/office.webp?v=1 1600w" sizes="(max-width: 760px) 100vw, 64vw" width="1600" height="900" alt="Офис или кабинет" loading="lazy" decoding="async"><span class="ill-tag">Иллюстрация</span></div>
     </div>
     <p class="caption kf-note">Иллюстрации-сценарии: помещения продаются без арендаторов, формат выбирает владелец.</p>
-    <div class="ka">
+    <div class="pz-aud">
       <p class="eyebrow">Аудитория у двери</p>
-      <dl class="ka-nums"><div><dt>1 291</dt><dd>квартира над витринами и вокруг двора</dd></div><div><dt>1 605</dt><dd>машино-мест в подземном паркинге</dd></div><div><dt>T6</dt><dd>магистраль вдоль ламелл 4 и 5</dd></div><div><dt>от 3,5 м</dt><dd>высота потолков в помещениях</dd></div></dl>
-      <button type="button" class="km-cta" data-km-req data-kind="Запрос по помещению" data-id="Коммерческое помещение" data-done="Заявка по коммерческому помещению принята">Получить планировки и цены помещений <span aria-hidden="true">→</span></button>
+      <dl class="pz-nums"><div><dt>1 291</dt><dd>квартира над витринами и вокруг двора</dd></div><div><dt>1 605</dt><dd>машино-мест в подземном паркинге</dd></div><div><dt>T6</dt><dd>магистраль вдоль ламелл 4 и 5</dd></div><div><dt>от 3,5 м</dt><dd>высота потолков в помещениях</dd></div></dl>
+      <button type="button" class="pz-cta" data-pz-req>Запросить планировки и цены <span aria-hidden="true">→</span></button>
     </div>
-    <p class="caption km-note">Количество помещений, высота потолков и расположение — по проекту (PGD). Площади и цены отдельных помещений — по запросу в отделе продаж.</p>
   </div>
 </section>
+
+<!-- 7 · ПОДБОР КВАРТИР — каталог: те же данные и карточка, что в 3D-бронировании -->
 <section class="chapter ch-cat light" id="stanovi" aria-labelledby="cat-title" data-chapter>
   <div class="wrap">
     <div class="cat-head kat-head">
@@ -406,7 +427,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <div class="kat">
       <div class="kat-controls"></div>
       <div class="kat-results"><p class="kat-loading">Загружаем квартиры…</p></div>
-      <p class="caption kat-note">Этажи — по сербской нумерации: P — приземный этаж на уровне улицы, 1-й этаж — над ним, Ps — отступающий этаж. Площади, планировки и ориентация взяты из проекта (PGD). Цены и статусы — по запросу в отделе продаж.</p>
     </div>
   </div>
 </section>
@@ -540,7 +560,6 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
     <dl class="ft-dl">
       <div><dt>Инвестор</dt><dd>LOND BUILDING COMPANY d.o.o., Белград, Земун</dd></div>
       <div><dt>Проектировщик</dt><dd>BK TESLA d.o.o.</dd></div>
-      <div><dt>Название в PGD</dt><dd>Lakat krivina</dd></div>
     </dl>
     <div class="ft-bot">
       <p class="ft-legal">Данные — по проекту архитектуры для получения разрешения на строительство (PGD) и могут уточняться. Визуализации предварительные, фотографии интерьеров — иллюстрации. Не является публичной офертой.</p>
@@ -552,14 +571,15 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="app.js?v=kv20" defer></script>
+<script src="app.js?v=kv32" defer></script>
+<script src="js/komerc.js?v=k3" defer></script>
 <script src="js/dvoriste.js?v=d3" defer></script>
-<script src="js/komerc.js?v=k2" defer></script>
 <script src="js/galerija.js?v=g5" defer></script>
 <script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module" src="js/kvart.js?v=kv47"></script>
-<script>import('./js/katalog.js?v=k4').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
-<script>import('./js/lokacija.js?v=l22').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
+<script type="module">import('./js/prizemlje.js?v=20').then((m) => m.initPrizemlje()).catch((e) => console.warn('[prizemlje]', e));</script>
+<script>import('./js/katalog.js?v=k5').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l23').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>
