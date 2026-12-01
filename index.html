@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="img/intro/facade-day.webp?v=2" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/intro/facade-day-m.webp?v=2" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv79">
+<link rel="stylesheet" href="styles.css?v=kv81">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,20 +332,20 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
   <div class="lok-stage">
     <div class="lok-map" role="region" aria-label="Mapa lokacije"></div>
     <button type="button" class="lok-reset" data-lok-reset>Vrati prikaz</button>
-    <ol class="lok-prog" aria-hidden="true"><li></li><li></li></ol>
+    <ol class="lok-prog" aria-hidden="true"><li></li><li></li><li></li></ol>
   </div>
   <div class="lok-steps">
     <article class="lok-step" data-step="1">
       <div class="lok-card">
         <p class="eyebrow"><span class="num">02</span> Lokacija</p>
         <h2 id="lok-title" class="h2 lok-h2">Altina, Zemun.<br>Grad na dohvat ruke</h2>
-        <h3 class="lok-h3">Do grada za 15 minuta</h3>
+        <h3 class="lok-h3">Do centra Beograda za 20 minuta</h3>
         <div class="lok-offline">
           <p class="body">Mapa trenutno nije dostupna. Kompleks je na adresi Ratarski put 18, Altina, Zemun.</p>
           <a class="btn btn-ink" href="https://www.openstreetmap.org/?mlat=44.8508175&amp;mlon=20.372246#map=16/44.8508175/20.372246" target="_blank" rel="noopener">Otvori u OpenStreetMap-u</a>
         </div>
         <p class="body">Kompleks je na obodu naselja Altina, uz magistralu T6 i auto-put Beograd — Novi Sad. Kliknite na cilj da vidite rutu.</p>
-        <ul class="lok-dests"><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Pupinov most · Dunav</span><span class="lok-d-v"><b>≈ 4</b> min · 2,7 km</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 7</b> min · 3,9 km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom Nikola Tesla</span><span class="lok-d-v"><b>≈ 12</b> min · 11,4 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Trg Republike</span><span class="lok-d-v"><b>≈ 15</b> min · 11,8 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
+        <ul class="lok-dests"><li class="lok-d-far lok-d-metro"><span class="lok-d-n"><i>M</i>Planirana stanica metroa</span><span class="lok-d-v"><b>≈ 200</b> m</span></li><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Most „Mihajlo Pupin“</span><span class="lok-d-v"><b>≈ 3</b> min · 1,2 km</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Centar Zemuna</span><span class="lok-d-v"><b>≈ 8</b> min · 3,2 km</span></button></li><li><button type="button" data-lok-dest="kej"><span class="lok-d-n">Šetalište uz Dunav · Zemunski kej</span><span class="lok-d-v"><b>3,3</b> km</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ušće · Novi Beograd</span><span class="lok-d-v"><b>≈ 11</b> min · 9,4 km</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Aerodrom „Nikola Tesla“</span><span class="lok-d-v"><b>12–15</b> min · ≈ 10 km</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Centar Beograda · Trg Republike</span><span class="lok-d-v"><b>≈ 20</b> min · ≈ 10 km</span></button></li><li class="lok-d-far"><span class="lok-d-n">Novi Sad</span><span class="lok-d-v">≈ 1 h · 78 km auto-putem</span></li></ul>
       </div>
     </article>
     <article class="lok-step" data-step="2">
@@ -353,8 +353,16 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
         <h3 class="lok-h3">Šta je oko kuće</h3>
         <p class="body">Altina je naselje pretežno porodičnih kuća koje se ubrzano izgrađuje. Kompleks je na njenom obodu: sa zapada ulica Ratarski put (S133), sa severa S126 i auto-put, sa istoka magistrala T6. U blizini je Regionalni poštanski centar Pošte Srbije.</p>
         <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Prodavnice</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Škole i vrtići</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Zdravlje</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Prevoz</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Sport i parkovi</button></div>
-        <p class="lok-note lok-iso-n"><i></i>Krugovi — 5, 10 i 15 minuta pešice, vazdušnom linijom.</p>
+        <ul class="lok-key"><li><i class="k-ring"></i>Radijus 0,5 / 1 / 2 km od kompleksa</li><li><i class="k-kej"></i>Šetalište uz Dunav</li><li><i class="k-metro">M</i>Planirana stanica metroa</li></ul>
+        <details class="lok-near"><summary>Šta je u blizini <span>19 mesta</span></summary><ul class="lok-near-list"></ul></details>
         <div class="lok-when" role="group" aria-label="Prikaz kompleksa"><button type="button" data-lok-when="now" aria-pressed="false">Danas</button><button type="button" data-lok-when="built" aria-pressed="true">Po završetku</button></div>
+      </div>
+    </article>
+    <article class="lok-step" data-step="3">
+      <div class="lok-card">
+        <h3 class="lok-h3">Kolski pristup kompleksu</h3>
+        <p class="body">Do podzemne garaže vode dva prilaza: sa auto-puta i Saobraćajnice T-6 — do ulaza 1 sa severne strane, i iz Ratarskog puta, od donje raskrsnice — do ulaza 2 sa južne strane.</p>
+        <ul class="lok-key lok-acc-key"><li><i class="k-acc-o"></i><span><b>Prilaz sa autoputa</b>Autoput Novi Sad — Beograd / Saobraćajnica T-6</span></li><li><i class="k-acc-g"></i><span><b>Prilaz iz Ratarskog puta</b>Sa donje raskrsnice, iz unutrašnjosti bloka</span></li><li><i class="k-p">P</i><span><b>Ulaz 1 · garaža i ulaz 2</b>Isprekidana linija — kolski prolaz uz zgradu</span></li><li><i class="k-metro">M</i><span><b>Planirana stanica metroa</b>U neposrednoj blizini kompleksa</span></li></ul>
       </div>
     </article>
   </div>
@@ -572,15 +580,15 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="app.js?v=kv32" defer></script>
+<script src="app.js?v=kv33" defer></script>
 <script src="js/komerc.js?v=k3" defer></script>
 <script src="js/dvoriste.js?v=d3" defer></script>
 <script src="js/galerija.js?v=g5" defer></script>
 <script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/kvart.js?v=kv47"></script>
+<script type="module" src="js/kvart.js?v=kv48"></script>
 <script type="module">import('./js/prizemlje.js?v=20').then((m) => m.initPrizemlje()).catch((e) => console.warn('[prizemlje]', e));</script>
-<script>import('./js/katalog.js?v=k5').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
-<script>import('./js/lokacija.js?v=l23').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
+<script>import('./js/katalog.js?v=k6').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l25').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>

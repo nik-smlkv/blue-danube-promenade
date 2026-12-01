@@ -8,15 +8,19 @@ const MAP_TIMEOUT = 15000;
 
 const RU = document.documentElement.lang.startsWith('ru');
 const T = RU ? {
-  dest: { most: 'Мост Пупина · Дунай', zemun: 'Центр Земуна', usce: 'Ушче · Нови-Белград', aero: 'Аэропорт Никола Тесла', centar: 'Площадь Республики' },
+  dest: { most: 'Мост «Михайло Пупин»', zemun: 'Центр Земуна', kej: 'Набережная Дуная', usce: 'Ушче · Нови-Белград', aero: 'Аэропорт Никола Тесла', centar: 'Центр Белграда' },
   min: 'мин', project: 'Blue Danube Promenade', walk: (m) => `${m} мин пешком`,
+  ring: (m) => (m < 1000 ? `${m} м` : `${m / 1000} км`), metro: 'Планируемая станция метро', gate: (n, g) => `Въезд ${n}${g ? ' · паркинг' : ''}`,
+  cat: { bus: 'Транспорт', health: 'Здоровье', edu: 'Образование', park: 'Спорт, отдых, достопримечательности', shop: 'Покупки', adm: 'Администрация' },
   pts: { walk: 'Вход во двор', garage: 'Паркинг', car: 'Въезд', kids: 'Вход в детский сад' },
   lam: (n) => `Ламелла ${n}`, sale: 'В продаже', pick: 'Выбрать квартиру',
   coop: { WindowsHelpText: 'Ctrl + колесо — масштаб карты', MacHelpText: '⌘ + колесо — масштаб карты', MobileHelpText: 'Двумя пальцами — двигать карту' },
   site: 'Стройплощадка',
 } : {
-  dest: { most: 'Pupinov most · Dunav', zemun: 'Centar Zemuna', usce: 'Ušće · Novi Beograd', aero: 'Aerodrom Nikola Tesla', centar: 'Trg Republike' },
+  dest: { most: 'Most „Mihajlo Pupin“', zemun: 'Centar Zemuna', kej: 'Šetalište uz Dunav', usce: 'Ušće · Novi Beograd', aero: 'Aerodrom Nikola Tesla', centar: 'Centar Beograda' },
   min: 'min', project: 'Blue Danube Promenade', walk: (m) => `${m} min pešice`,
+  ring: (m) => (m < 1000 ? `${m} m` : `${m / 1000} km`), metro: 'Planirana stanica metroa', gate: (n, g) => `Ulaz ${n}${g ? ' · garaža' : ''}`,
+  cat: { bus: 'Saobraćaj', health: 'Zdravstvo', edu: 'Obrazovanje', park: 'Sport, rekreacija, znamenitosti', shop: 'Kupovina', adm: 'Administracija' },
   pts: { walk: 'Ulaz u dvorište', garage: 'Garaža', car: 'Kolski ulaz', kids: 'Ulaz u vrtić' },
   lam: (n) => `Lamela ${n}`, sale: 'U prodaji', pick: 'Izaberite stan',
   coop: { WindowsHelpText: 'Ctrl + točkić za zumiranje mape', MacHelpText: '⌘ + točkić za zumiranje mape', MobileHelpText: 'Pomerajte mapu sa dva prsta' },
@@ -27,6 +31,7 @@ const C = {
   bg: '#f1ebe1', land: '#ebe3d6', green: '#dfe4cf', water: '#c3d5e8', bldg: '#e2d8c8', road: '#ffffff', casing: '#e0d5c3',
   major: '#ecc3b1', text: '#56606c', halo: '#f6f1e8', cobalt: '#2f4f7a', peach: '#d9826a', ink: '#0e131b',
   lam: '#d9cdb8', lamTop: '#efe6d6', sale: '#3d5a80', court: '#c9d3b0', band: '#f7f2ea',
+  accO: '#e57f22', accG: '#2f9e4f', kej: '#1c9a97', metro: '#d8372b', adm: '#56606c',
 };
 const POI = {
   shop: { c: '#c97b5e', cls: ['grocery', 'supermarket', 'convenience', 'bakery'] },
@@ -138,7 +143,7 @@ async function boot(root, mapEl) {
     [ml, style, D] = await Promise.all([
       loadLib(),
       loadMapJSON(STYLE),
-      loadMapJSON(new URL('../data/lokacija.json?v=4', import.meta.url)),
+      loadMapJSON(new URL('../data/lokacija.json?v=6', import.meta.url)),
     ]);
     const touch = matchMedia('(pointer: coarse)').matches;
     map = new ml.Map({
@@ -169,9 +174,12 @@ async function boot(root, mapEl) {
   map.addSource('lk-lams', { type: 'geojson', data: lams });
   const hull = geo.features.find((f) => f.properties.kind === 'band').geometry.coordinates[0];
   map.addSource('lk-hull', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [hull] } } });
-  const iso = [400, 800, 1200];
+  const iso = [500, 1000, 2000];
   map.addSource('lk-iso', { type: 'geojson', data: { type: 'FeatureCollection', features: iso.map((m) => ({ type: 'Feature', properties: { m }, geometry: { type: 'LineString', coordinates: circle(D.block, m) } })) } });
   map.addSource('lk-routes', { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: Object.entries(D.routes).map(([id, c]) => ({ type: 'Feature', properties: { id }, geometry: { type: 'LineString', coordinates: c } })) } });
+  map.addSource('lk-kej', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: D.kej || [] } } });
+  const acc = (D.access && D.access.routes) || [];
+  map.addSource('lk-acc', { type: 'geojson', data: { type: 'FeatureCollection', features: acc.map((r) => ({ type: 'Feature', properties: { c: r.c, d: r.d }, geometry: { type: 'LineString', coordinates: r.p } })) } });
 
   const firstSym = (map.getStyle().layers.find((l) => l.type === 'symbol') || {}).id;
   const add = (l, before = firstSym) => map.addLayer(l, before);
@@ -184,6 +192,14 @@ async function boot(root, mapEl) {
   add({ id: 'lk-sale-ring', type: 'line', source: 'lk-lams', filter: ['==', ['get', 'sale'], true], paint: { 'line-color': C.cobalt, 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 2, 18, 6], 'line-blur': 2, 'line-opacity': 0 } });
   add({ id: 'lk-route-casing', type: 'line', source: 'lk-routes', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': 0 } });
   add({ id: 'lk-route', type: 'line', source: 'lk-routes', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': 3.5, 'line-gradient': grad(0) } });
+  // Danube promenade (Zemunski kej) and the vehicle access routes: orange from the motorway / T-6, green from Ratarski put
+  add({ id: 'lk-kej', type: 'line', source: 'lk-kej', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.kej, 'line-width': 3.5, 'line-dasharray': [2, 1.4], 'line-opacity': 0, 'line-width-transition': { duration: 300 } } });
+  const accC = ['match', ['get', 'c'], 'o', C.accO, C.accG];
+  add({ id: 'lk-acc-casing', type: 'line', source: 'lk-acc', filter: ['==', ['get', 'd'], 0], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 8, 18, 14], 'line-opacity': 0 } });
+  add({ id: 'lk-acc', type: 'line', source: 'lk-acc', filter: ['==', ['get', 'd'], 0], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': accC, 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 5, 18, 10], 'line-opacity': 0 } });
+  add({ id: 'lk-acc-d', type: 'line', source: 'lk-acc', filter: ['==', ['get', 'd'], 1], paint: { 'line-color': accC, 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 4, 18, 8], 'line-dasharray': [1.2, 1], 'line-opacity': 0 } });
+  map.addLayer({ id: 'lk-acc-arrow', type: 'symbol', source: 'lk-acc', filter: ['==', ['get', 'd'], 0], layout: { visibility: 'none', 'symbol-placement': 'line', 'symbol-spacing': 60, 'text-field': '›', 'text-font': font, 'text-size': ['interpolate', ['linear'], ['zoom'], 15, 17, 18, 30], 'text-keep-upright': false, 'text-allow-overlap': true, 'text-ignore-placement': true, 'text-offset': [0, -0.08] },
+    paint: { 'text-color': '#fff' } });
   map.addLayer({ id: 'lk-ext', type: 'fill-extrusion', source: 'lk-lams', paint: {
     'fill-extrusion-color': ['case', ['==', ['get', 'sale'], true], C.sale, ['==', ['get', 'kind'], 'annex'], '#e4d9c6', C.lam], 'fill-extrusion-height': 0, 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.94,
     'fill-extrusion-vertical-gradient': true } });
@@ -203,8 +219,15 @@ async function boot(root, mapEl) {
     const m = new ml.Marker({ element: el, anchor }).setLngLat(ll).addTo(map); return { el, m };
   };
   const pin = mk('lok-pin', `<span class="lok-pin-dot"></span><span class="lok-pin-t">${T.project}</span>`, D.block, 'bottom');
-  const dests = D.dest.map((d) => ({ ...d, ...mk('lok-dest', `<b>${d.min} ${T.min}</b><span>${T.dest[d.id]}</span>`, d.ll, 'bottom') }));
-  const isoL = iso.map((m, i) => mk('lok-iso-t', T.walk(5 * (i + 1)), [D.block[0], D.block[1] + m / 110574], 'center'));
+  const dests = D.dest.map((d) => ({ ...d, ...mk('lok-dest' + (d.id === 'kej' ? ' is-kej' : ''), `<b>${d.lbl || `${d.min} ${T.min}`}</b><span>${T.dest[d.id]}</span>`, d.ll, 'bottom') }));
+  // ring labels sit on the east side, clear of the project pin above and the metro below
+  const isoL = iso.map((m) => mk('lok-iso-t', T.ring(m), [D.block[0] + m / (111320 * Math.cos(D.block[1] * Math.PI / 180)), D.block[1]], 'center'));
+  // planned metro station, the two garage gates (P) and the numbered nearby places
+  const metroM = D.metro ? mk('lok-metro', `<i>M</i><span>${T.metro}</span>`, D.metro.ll) : null;
+  const gates = ((D.access && D.access.gates) || []).map((g) => mk('lok-gate is-g' + g.n, `<span>${T.gate(g.n, g.garage)}</span><b>P</b>`, g.ll));
+  let nn = 0;
+  const near = (D.near || []).map((p) => ({ ...p, no: p.is === 'metro' ? 'M' : String(++nn), name: RU ? p.ru : p.sr }));
+  const nearM = near.filter((p) => p.ll).map((p) => ({ p, ...mk('lok-nr is-' + p.cat, `<b>${p.no}</b><span>${p.name} · ${p.d}</span>`, p.ll) }));
   // markers float at the height of what they mark (passage openings, roofs) so the 3D model does not swallow them
   const ALT = { garage: 2, car: 2, lam: 42 };
   const ICON = {
@@ -446,6 +469,7 @@ async function boot(root, mapEl) {
   };
   const highlight = (id) => {
     op('lk-route', 'line-width', id ? ['case', ['==', ['get', 'id'], id], 5.5, 2.5] : 3.5);
+    op('lk-kej', 'line-width', id === 'kej' ? 6 : 3.5);
     dests.forEach((d) => d.el.classList.toggle('is-active', d.id === id));
     root.querySelectorAll('[data-lok-dest]').forEach((b) => b.classList.toggle('is-active', b.dataset.lokDest === id));
   };
@@ -461,23 +485,26 @@ async function boot(root, mapEl) {
   };
   const applyComplex = () => {
     const built = done === 'built';
-    const s2 = step === 2, s3 = step === 3;
-    op('lk-hull', 'fill-opacity', step >= 2 && !built ? 0.08 : 0);
-    op('lk-hull-line', 'line-opacity', step >= 1 && (!built || step === 1) ? 0.9 : 0);
+    // step 3 is the vehicle-access plan (always the finished complex); step 4 is the 3D model view (no HTML step uses it now)
+    const s2 = step === 2, sa = step === 3, s3 = step === 4;
+    op('lk-hull', 'fill-opacity', s2 && !built ? 0.08 : 0);
+    op('lk-hull-line', 'line-opacity', step === 1 || (s2 && !built) ? 0.9 : 0);
     const real = modelOn && built && s3;
-    op('lk-band', 'fill-opacity', built && step >= 2 && !real ? 0.95 : 0);
-    op('lk-court', 'fill-opacity', built && step >= 2 && !real ? 0.9 : 0);
-    op('lk-foot', 'fill-opacity', built && s2 ? 0.85 : 0);
+    op('lk-band', 'fill-opacity', ((built && step >= 2) || sa) && !real ? 0.95 : 0);
+    op('lk-court', 'fill-opacity', ((built && step >= 2) || sa) && !real ? 0.9 : 0);
+    op('lk-foot', 'fill-opacity', (built && s2) || sa ? 0.85 : 0);
     extrude(built && s3 && !modelOn);
     vis('lk-model', real); op('lk-sale-ring', 'line-opacity', real ? 0.9 : 0);
     if (s3 && built && !modelOn) addModel();
     want3 = built && s3; setPts(); showPaths(built && s3);
-    pin.el.classList.toggle('is-site', !built && step >= 2);
-    pin.el.querySelector('.lok-pin-t').textContent = !built && step >= 2 ? T.site : T.project;
+    pin.el.classList.toggle('is-site', !built && s2);
+    pin.el.querySelector('.lok-pin-t').textContent = !built && s2 ? T.site : T.project;
     root.querySelectorAll('[data-lok-when]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lokWhen === done)));
   };
   const applyCats = () => {
     for (const k of Object.keys(POI)) { const on = step === 2 && cats.has(k); vis('lk-poi-' + k, on); vis('lk-poit-' + k, on); }
+    nearM.forEach((o) => o.el.classList.toggle('is-on', step === 2 && (o.p.cat === 'adm' || cats.has(o.p.cat))));
+    root.querySelectorAll('.lok-near-list li[data-cat]').forEach((li) => li.classList.toggle('is-off', li.dataset.cat !== 'adm' && !cats.has(li.dataset.cat)));
     root.querySelectorAll('[data-lok-cat]').forEach((b) => b.setAttribute('aria-pressed', String(cats.has(b.dataset.lokCat))));
   };
 
@@ -490,13 +517,22 @@ async function boot(root, mapEl) {
       return map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), bearing: 0, pitch: 0 });
     }
     const p = pad();
-    if (s === 2) return { center: D.block, zoom: narrow() ? 13.7 : 14.4, pitch: 0, bearing: 0, padding: p };
+    if (s === 2) {
+      // the 2 km ring and the numbered places around it
+      const b = bboxOf([...circle(D.block, 2000, 24), ...near.filter((q) => q.ll).map((q) => q.ll)]);
+      return map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: p, bearing: 0, pitch: 0 });
+    }
+    if (s === 3) {
+      // both gates, the roads they are reached from and the planned metro station
+      const b = bboxOf([...(D.access.gates || []).map((g) => g.ll), D.metro.ll, [20.3702, 44.8519], [20.3747, 44.8519], [20.3731, 44.8467]]);
+      return map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: p, bearing: 0, pitch: 0, maxZoom: 17.2 });
+    }
     return { center: D.block, zoom: narrow() ? 16.4 : 17.3, pitch: 58, bearing: -38, padding: p };
   };
   const go = (s, instant) => {
     const c = camFor(s); if (!c) return;
     map.stop();
-    if (instant || RM) map.jumpTo(c); else map.flyTo({ ...c, duration: s === 3 || step === 3 ? 2200 : 1800, essential: false, curve: 1.3 });
+    if (instant || RM) map.jumpTo(c); else map.flyTo({ ...c, duration: s === 4 || step === 4 ? 2200 : 1800, essential: false, curve: 1.3 });
   };
   const setStep = (s, instant) => {
     if (s === step && !instant) return;
@@ -505,8 +541,12 @@ async function boot(root, mapEl) {
     drawRoutes(s === 1); show(dests, s === 1);
     if (s !== 1) { active = null; highlight(null); }
     op('lk-iso', 'line-opacity', s === 2 ? 0.55 : 0); show(isoL, s === 2);
+    op('lk-kej', 'line-opacity', s === 1 || s === 2 ? 0.95 : 0);
+    ['lk-acc', 'lk-acc-d'].forEach((id) => op(id, 'line-opacity', s === 3 ? 1 : 0)); op('lk-acc-casing', 'line-opacity', s === 3 ? 0.95 : 0); vis('lk-acc-arrow', s === 3);
+    if (metroM) { show([metroM], s === 2 || s === 3); metroM.el.classList.toggle('is-lbl', s === 3); }
+    show(gates, s === 3);
     pin.el.classList.toggle('is-on', s === 1 || s === 2);
-    if (s === 3 && prev !== 3) done = 'built';
+    if (s === 4 && prev !== 4) done = 'built';
     applyComplex(); applyCats();
   };
 
@@ -518,7 +558,7 @@ async function boot(root, mapEl) {
       const d = D.dest.find((x) => x.id === b.dataset.lokDest); if (!d || step !== 1) return;
       active = active === d.id ? null : d.id;
       highlight(active);
-      if (active) { const bb = bboxOf([D.block, d.ll, ...(D.routes[d.id] || [])]); map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: pad(), duration: RM ? 0 : 1200, maxZoom: 13.5 }); } else go(1);
+      if (active) { const bb = bboxOf([D.block, d.ll, ...(D.routes[d.id] || []), ...(d.id === 'kej' ? D.kej : [])]); map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: pad(), duration: RM ? 0 : 1200, maxZoom: 13.5 }); } else go(1);
     });
   });
   root.querySelectorAll('[data-lok-cat]').forEach((b) => b.addEventListener('click', () => {
@@ -528,6 +568,17 @@ async function boot(root, mapEl) {
   }));
   root.querySelectorAll('[data-lok-when]').forEach((b) => b.addEventListener('click', () => { done = b.dataset.lokWhen; applyComplex(); }));
   root.querySelector('[data-lok-reset]')?.addEventListener('click', () => go(step || 1));
+  // «Šta je u blizini»: the numbered list in the step-2 card; hovering a row lights its marker
+  const nl = $('.lok-near-list', root);
+  if (nl && near.length) {
+    nl.innerHTML = [...new Set(near.map((p) => p.cat))].map((c) => `<li class="lok-near-h" data-cat="${c}">${T.cat[c]}</li>` + near.filter((p) => p.cat === c)
+      .map((p) => `<li data-cat="${c}" data-no="${p.no}"><i class="is-${p.is === 'metro' ? 'metro' : c}">${p.no}</i><span>${p.name}</span><em>${p.d}</em></li>`).join('')).join('');
+    nl.querySelectorAll('li[data-no]').forEach((li) => {
+      const o = li.dataset.no === 'M' ? metroM : nearM.find((q) => q.p.no === li.dataset.no); if (!o) return;
+      li.addEventListener('mouseenter', () => o.el.classList.add('is-hot'));
+      li.addEventListener('mouseleave', () => o.el.classList.remove('is-hot'));
+    });
+  }
 
   const steps = [...root.querySelectorAll('.lok-step')];
   const sio = new IntersectionObserver((es) => {

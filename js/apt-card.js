@@ -2,7 +2,7 @@
    Data: data/l{5,6}-floor{1..10}.json → apts[]: id, n, lamela, floor, area "64,27", rooms, ori [[sr, ru]], status, plan, card, spec[]. */
 export const LAMS = [5, 6];
 export const FLOORS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-export const DATA_V = 'd2';
+export const DATA_V = 'd3';
 export const area = (a) => parseFloat(String(a.area).replace(',', '.'));
 export const floorShort = (f) => (f === 10 ? 'Ps' : String(f));
 
@@ -43,7 +43,7 @@ export function cardHTML(a, o) {
     <p class="kvb-sub">${T.spec}</p>
     <ol class="kvb-spec">${a.spec.map((r, k) => `<li><i>${k + 1}</i><span>${o.SR ? r.sr : r.ru}</span><em>≈ ${r.dim} m</em><b>${r.a}</b></li>`).join('')}
       <li class="tot"><span>${T.total}</span><b>${a.area} m²</b></li></ol>
-    <div class="kvb-cta"><button type="button" class="kvb-req">${T.req}</button><a class="kvb-dl" href="${a.card || `plans/cards/${a.id}.webp`}" download="${a.id}.webp">${T.dl}</a></div>
+    <div class="kvb-cta"><button type="button" class="kvb-req">${T.req}</button><a class="kvb-dl" href="${a.card || `plans/cards/${a.id}.webp?v=r3`}" download="${a.id}.webp">${T.dl}</a></div>
     ${o.facade ? `<button type="button" class="kvb-alt" data-act="facade">${T.facade} →</button>` : ''}
     ${o.similar ? `<button type="button" class="kvb-alt" data-act="similar">${T.similar} →</button>` : ''}
     ${nav ? `<p class="kvb-count">${o.idx + 1} / ${o.total}</p>` : ''}`;

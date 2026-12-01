@@ -2562,3 +2562,58 @@ html.pf-lock, html.pf-lock body { overflow: hidden; }
 /* 04 · Lokali 3D — a soft paper wash behind the title so it reads over the model; fades with the head */
 .pz-stick::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: min(68vw, 1000px); height: 78%; pointer-events: none; background: radial-gradient(ellipse 100% 100% at 0 0, rgba(239, 233, 223, .96) 0%, rgba(239, 233, 223, .82) 38%, rgba(239, 233, 223, 0) 72%); opacity: clamp(0, calc(1 - var(--pz-p) * 3.4), 1); }
 .ch-pz.is-flat .pz-stick::before, .ch-pz.is-in .pz-stick::before { display: none; }
+
+/* 02 · Lokacija — metro, Danube promenade, vehicle access, nearby places */
+.lok-d-metro .lok-d-n { display: inline-flex; align-items: center; gap: 9px; color: var(--p-text); }
+.lok-d-metro .lok-d-n i, .lok-key .k-metro, .lok-near-list i.is-metro { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #d8372b; color: #fff; font: 700 11px/1 var(--font-body); font-style: normal; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(216, 55, 43, .25); }
+.lok-d-metro .lok-d-v b { color: #d8372b; }
+.lok-key { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: 0.82rem; color: var(--p-dim); }
+.lok-key li { display: flex; align-items: center; gap: 10px; }
+.lok-key i { flex: none; width: 28px; height: 0; font-style: normal; }
+.lok-key .k-ring { border-top: 2px dashed #2f4f7a; opacity: .7; }
+.lok-key .k-kej { border-top: 3px dashed #1c9a97; }
+.lok-key .k-metro { width: 20px; height: 20px; margin: 0 4px; }
+.lok-acc-key { gap: 11px; font-size: 0.8rem; }
+.lok-acc-key li { align-items: flex-start; }
+.lok-acc-key li > i { margin-top: 8px; }
+.lok-acc-key span { display: grid; gap: 1px; line-height: 1.35; }
+.lok-acc-key b { font-weight: 600; font-size: 0.88rem; color: var(--p-text); }
+.lok-key .k-acc-o, .lok-key .k-acc-g { height: 5px; border-radius: 3px; background: #e57f22; box-shadow: 0 0 0 2px #fff; }
+.lok-key .k-acc-g { background: #2f9e4f; }
+.lok-key .k-p { display: grid; place-items: center; width: 22px; height: 22px; margin: 0 3px; border-radius: 50%; background: #1f2f4d; color: #fff; font: 700 12px/1 var(--font-body); box-shadow: 0 0 0 2px #fff; }
+.lok-acc-key li > .k-p, .lok-acc-key li > .k-metro { margin-top: 0; }
+.lok-near { margin-top: 14px; border-top: 1px solid var(--p-line); }
+.lok-near summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 4px 4px; cursor: pointer; list-style: none; font: 600 0.9rem/1.2 var(--font-body); color: var(--p-text); }
+.lok-near summary::-webkit-details-marker { display: none; }
+.lok-near summary span { font-weight: 500; font-size: 0.78rem; color: var(--p-dim); }
+.lok-near summary span::after { content: '▾'; display: inline-block; margin-left: 8px; transition: transform .25s; }
+.lok-near[open] summary span::after { transform: rotate(180deg); }
+.lok-near-list { list-style: none; margin: 6px 0 0; padding: 0 4px 0 0; max-height: min(34vh, 300px); overflow: auto; overscroll-behavior: contain; }
+.lok-near-list li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 0.8rem; color: var(--p-text); }
+.lok-near-list li.is-off { display: none; }
+.lok-near-list li em { margin-left: auto; padding-left: 8px; font-style: normal; white-space: nowrap; color: var(--p-dim); font-variant-numeric: tabular-nums; }
+.lok-near-list .lok-near-h { padding: 10px 0 2px; font: 700 0.66rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--p-dim); }
+.lok-near-list li i { flex: none; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; font: 700 10px/1 var(--font-body); font-style: normal; color: #fff; }
+.lok-near-list li:hover span { color: #2f4f7a; }
+.lok-near-list i.is-metro { width: 19px; height: 19px; box-shadow: none; }
+.lok-near-list i.is-bus, .lok-nr.is-bus b { background: #3d5a80; } .lok-near-list i.is-health, .lok-nr.is-health b { background: #b4566b; }
+.lok-near-list i.is-edu, .lok-nr.is-edu b { background: #6b7fb3; } .lok-near-list i.is-park, .lok-nr.is-park b { background: #7d9363; }
+.lok-near-list i.is-shop, .lok-nr.is-shop b { background: #c97b5e; } .lok-near-list i.is-adm, .lok-nr.is-adm b { background: #56606c; }
+/* map markers */
+.lok-metro { display: flex; align-items: center; gap: 7px; }
+.lok-metro i { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #d8372b; color: #fff; font: 800 13px/1 var(--font-body); font-style: normal; box-shadow: 0 0 0 3px #fff, 0 6px 16px -4px rgba(216, 55, 43, .6); }
+.lok-metro i::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #d8372b; animation: lokPulse 2.4s ease-out infinite; }
+.lok-metro span { position: absolute; left: 34px; padding: 5px 10px; border-radius: 8px; background: #d8372b; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(30, 40, 52, .5); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.lok-metro.is-lbl span, .lok-metro:hover span, .lok-metro.is-hot span { opacity: 1; }
+.lok-gate { position: relative; }
+.lok-gate b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1f2f4d; color: #fff; font: 700 14px/1 var(--font-body); box-shadow: 0 0 0 3px #fff, 0 6px 14px -4px rgba(30, 40, 52, .55); }
+.lok-gate span { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); padding: 5px 10px; border-radius: 8px; background: #1f2f4d; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(30, 40, 52, .5); }
+.lok-gate.is-g2 span { bottom: auto; top: 36px; }
+.lok-nr { position: relative; }
+.lok-nr b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 11px/1 var(--font-body); box-shadow: 0 0 0 2px #fff, 0 4px 10px -3px rgba(30, 40, 52, .5); transition: transform .2s; }
+.lok-nr span { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); padding: 4px 9px; border-radius: 8px; background: rgba(251, 248, 242, .97); color: var(--p-text); font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(30, 40, 52, .45); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.lok-nr:hover span, .lok-nr.is-hot span { opacity: 1; }
+.lok-nr:hover, .lok-nr.is-hot { z-index: 3; } .lok-nr.is-hot b { transform: scale(1.25); }
+.lok-dest.is-kej b { color: #1c9a97; }
+@media (max-width: 759px) { .lok-metro span { display: none; left: 50%; top: 34px; transform: translateX(-50%); font-size: 10px; } .lok-metro.is-lbl span { display: block; } .lok-gate span { font-size: 11px; padding: 4px 8px; } }
+@media (prefers-reduced-motion: reduce) { .lok-metro i::after { animation: none; } }

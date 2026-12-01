@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="img/intro/facade-day.webp?v=2" type="image/webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/intro/facade-day-m.webp?v=2" type="image/webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=kv79">
+<link rel="stylesheet" href="styles.css?v=kv81">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e131b'/%3E%3Cpath d='M7 9h18l-3 14H10z' fill='none' stroke='%23c9b396' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -331,20 +331,20 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
   <div class="lok-stage">
     <div class="lok-map" role="region" aria-label="Карта локации"></div>
     <button type="button" class="lok-reset" data-lok-reset>Вернуть вид</button>
-    <ol class="lok-prog" aria-hidden="true"><li></li><li></li></ol>
+    <ol class="lok-prog" aria-hidden="true"><li></li><li></li><li></li></ol>
   </div>
   <div class="lok-steps">
     <article class="lok-step" data-step="1">
       <div class="lok-card">
         <p class="eyebrow"><span class="num">02</span> Локация</p>
         <h2 id="lok-title" class="h2 lok-h2">Алтина, Земун.<br>Город рядом</h2>
-        <h3 class="lok-h3">До города за 15 минут</h3>
+        <h3 class="lok-h3">До центра Белграда за 20 минут</h3>
         <div class="lok-offline">
           <p class="body">Карта сейчас недоступна. Адрес комплекса: Ratarski put 18, Алтина, Земун.</p>
           <a class="btn btn-ink" href="https://www.openstreetmap.org/?mlat=44.8508175&amp;mlon=20.372246#map=16/44.8508175/20.372246" target="_blank" rel="noopener">Открыть в OpenStreetMap</a>
         </div>
         <p class="body">Комплекс на краю района Алтина, у магистрали T6 и трассы Белград – Нови-Сад. Нажмите на точку, чтобы увидеть маршрут.</p>
-        <ul class="lok-dests"><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Мост Пупина · Дунай</span><span class="lok-d-v"><b>≈ 4</b> мин · 2,7 км</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Центр Земуна</span><span class="lok-d-v"><b>≈ 7</b> мин · 3,9 км</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ушче · Нови-Белград</span><span class="lok-d-v"><b>≈ 11</b> мин · 9,4 км</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Аэропорт Никола Тесла</span><span class="lok-d-v"><b>≈ 12</b> мин · 11,4 км</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Площадь Республики</span><span class="lok-d-v"><b>≈ 15</b> мин · 11,8 км</span></button></li><li class="lok-d-far"><span class="lok-d-n">Нови-Сад</span><span class="lok-d-v">≈ 1 ч · 78 км по трассе</span></li></ul>
+        <ul class="lok-dests"><li class="lok-d-far lok-d-metro"><span class="lok-d-n"><i>M</i>Планируемая станция метро</span><span class="lok-d-v"><b>≈ 200</b> м</span></li><li><button type="button" data-lok-dest="most"><span class="lok-d-n">Мост «Михайло Пупин»</span><span class="lok-d-v"><b>≈ 3</b> мин · 1,2 км</span></button></li><li><button type="button" data-lok-dest="zemun"><span class="lok-d-n">Центр Земуна</span><span class="lok-d-v"><b>≈ 8</b> мин · 3,2 км</span></button></li><li><button type="button" data-lok-dest="kej"><span class="lok-d-n">Набережная Дуная · Земунски кей</span><span class="lok-d-v"><b>3,3</b> км</span></button></li><li><button type="button" data-lok-dest="usce"><span class="lok-d-n">Ушче · Нови-Белград</span><span class="lok-d-v"><b>≈ 11</b> мин · 9,4 км</span></button></li><li><button type="button" data-lok-dest="aero"><span class="lok-d-n">Аэропорт «Никола Тесла»</span><span class="lok-d-v"><b>12–15</b> мин · ≈ 10 км</span></button></li><li><button type="button" data-lok-dest="centar"><span class="lok-d-n">Центр Белграда · пл. Республики</span><span class="lok-d-v"><b>≈ 20</b> мин · ≈ 10 км</span></button></li><li class="lok-d-far"><span class="lok-d-n">Нови-Сад</span><span class="lok-d-v">≈ 1 ч · 78 км по трассе</span></li></ul>
       </div>
     </article>
     <article class="lok-step" data-step="2">
@@ -352,8 +352,16 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
         <h3 class="lok-h3">Что вокруг дома</h3>
         <p class="body">Алтина — район преимущественно частных домов, который быстро застраивается. Комплекс на его краю: с запада улица Ратарски-пут (S133), с севера S126 и трасса, с востока магистраль T6. Рядом — Региональный почтовый центр Почты Сербии.</p>
         <div class="lok-chips"><button type="button" class="lok-chip is-shop" data-lok-cat="shop" aria-pressed="true"><i></i>Магазины</button><button type="button" class="lok-chip is-edu" data-lok-cat="edu" aria-pressed="true"><i></i>Школы и сады</button><button type="button" class="lok-chip is-health" data-lok-cat="health" aria-pressed="true"><i></i>Здоровье</button><button type="button" class="lok-chip is-bus" data-lok-cat="bus" aria-pressed="true"><i></i>Транспорт</button><button type="button" class="lok-chip is-park" data-lok-cat="park" aria-pressed="true"><i></i>Спорт и парки</button></div>
-        <p class="lok-note lok-iso-n"><i></i>Круги — 5, 10 и 15 минут пешком, по прямой.</p>
+        <ul class="lok-key"><li><i class="k-ring"></i>Радиус 0,5 / 1 / 2 км от комплекса</li><li><i class="k-kej"></i>Набережная вдоль Дуная</li><li><i class="k-metro">M</i>Планируемая станция метро</li></ul>
+        <details class="lok-near"><summary>Что рядом <span>19 мест</span></summary><ul class="lok-near-list"></ul></details>
         <div class="lok-when" role="group" aria-label="Показ комплекса"><button type="button" data-lok-when="now" aria-pressed="false">Сейчас</button><button type="button" data-lok-when="built" aria-pressed="true">После завершения</button></div>
+      </div>
+    </article>
+    <article class="lok-step" data-step="3">
+      <div class="lok-card">
+        <h3 class="lok-h3">Подъезд к комплексу на машине</h3>
+        <p class="body">К подземному паркингу ведут два подъезда: с трассы и магистрали T-6 — к въезду 1 с северной стороны, и с улицы Ратарски-пут, от нижнего перекрёстка — к въезду 2 с южной стороны.</p>
+        <ul class="lok-key lok-acc-key"><li><i class="k-acc-o"></i><span><b>Подъезд с трассы</b>Трасса Нови-Сад — Белград / магистраль T-6</span></li><li><i class="k-acc-g"></i><span><b>Подъезд с Ратарски-пут</b>От нижнего перекрёстка, изнутри квартала</span></li><li><i class="k-p">P</i><span><b>Въезд 1 · паркинг и въезд 2</b>Пунктир — проезд вдоль здания к въезду</span></li><li><i class="k-metro">M</i><span><b>Планируемая станция метро</b>В непосредственной близости от комплекса</span></li></ul>
       </div>
     </article>
   </div>
@@ -571,15 +579,15 @@ html.bd-loading, html.bd-loading body { overflow: hidden; }
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="app.js?v=kv32" defer></script>
+<script src="app.js?v=kv33" defer></script>
 <script src="js/komerc.js?v=k3" defer></script>
 <script src="js/dvoriste.js?v=d3" defer></script>
 <script src="js/galerija.js?v=g5" defer></script>
 <script src="js/intro.js?v=20261119c-pl" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/kvart.js?v=kv47"></script>
+<script type="module" src="js/kvart.js?v=kv48"></script>
 <script type="module">import('./js/prizemlje.js?v=20').then((m) => m.initPrizemlje()).catch((e) => console.warn('[prizemlje]', e));</script>
-<script>import('./js/katalog.js?v=k5').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
-<script>import('./js/lokacija.js?v=l23').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
+<script>import('./js/katalog.js?v=k6').then((m) => m.initKatalog()).catch((e) => console.warn('[katalog]', e));</script>
+<script>import('./js/lokacija.js?v=l25').then((m) => m.initLokacija()).catch((e) => console.warn('[lokacija]', e));</script>
 </body>
 </html>

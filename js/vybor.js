@@ -2,7 +2,7 @@
    Quarter photo (L5 / L6 highlighted) → lamella facade photo with floor bands → floor «cut-away» → floor plan → apartment card.
    Photos are AI renders made from the project's 3D model at fixed cameras; img/vybor/overlay.json holds the building
    outlines and floor bands projected from that same model, so the overlays sit exactly on the photos. */
-import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c3';
+import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c4';
 import { floorSvg, unitPath, planTurn, rotQ, NORTH, SIDES, compassSVG } from './floor-svg.js?v=s1';
 
 const SR = document.documentElement.lang !== 'ru';
@@ -79,7 +79,7 @@ function build() {
 
 async function loadLam(l) {
   if (data[l]) return data[l];
-  const fl = await Promise.all(Array.from({ length: 10 }, (_, i) => fetch(`data/l${l}-floor${i + 1}.json?v=d2`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  const fl = await Promise.all(Array.from({ length: 10 }, (_, i) => fetch(`data/l${l}-floor${i + 1}.json?v=d3`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   data[l] = {}; fl.forEach((d, i) => { if (d) data[l][i + 1] = d; });
   return data[l];
 }
