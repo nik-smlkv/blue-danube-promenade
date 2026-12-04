@@ -611,7 +611,7 @@ function init(root) {
     const openBook = async (l = 5) => {
       if (tour && tour.mode !== 'off') tour.close();
       if (!book) {
-        const { createBooking } = await import('./kvart-book.js?v=d11');
+        const { createBooking } = await import('./kvart-book.js?v=d13');
         book = createBooking({ THREE, scene, camera, controls, renderer, canvas, stage, root, SR, data, setFree, flyTo, fly, frameHooks, markDirty: () => { dirty = true; } });
       }
       setFree(true); book.open(l);

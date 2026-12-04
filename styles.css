@@ -970,7 +970,7 @@ html:not(.js) .intro-hint, html:not(.js) .intro-bar { display: none; }
   .intro-step[data-step="0"] { left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + 5vh); max-width: none; }
   .intro-sub { max-width: 34ch; margin-top: 16px; }
   .intro-card { bottom: 10vh; padding: 18px 20px 20px; border-radius: 18px; }
-  .intro-end { padding: 24px 20px 26px; }
+  .intro-end { bottom: auto; padding: 24px 20px 26px; }
   .intro-day { top: calc(var(--header-h) + 12px); }
   .intro-day li { padding: 7px 12px; }
   .intro-cap { bottom: 14px; }
@@ -978,6 +978,21 @@ html:not(.js) .intro-hint, html:not(.js) .intro-bar { display: none; }
 }
 @media (max-width: 860px) and (min-aspect-ratio: 9/10) {
   .intro-step[data-step="0"] { right: auto; max-width: 60vw; }
+}
+/* low screens: the pinned scene is never taller than the screen (its bottom, with the cards, was cut off); the last card is centred below the header; a phone on its side also gets a compact card */
+@media (max-height: 600px) {
+  .js .intro-pin { min-height: 0; }
+  .intro-end { top: calc(50% + var(--header-h) / 2); }
+}
+@media (max-height: 560px) { .intro-hint { display: none; } }
+@media (max-height: 480px) {
+  .intro-step[data-step="0"] { top: calc(var(--header-h) + 12px); }
+  .intro-title { font-size: 2.5rem; }
+  .intro-sub { margin-top: 12px; }
+  .intro-end { padding: 14px 24px 16px; }
+  .intro-end .intro-kicker { display: none; }
+  .intro-end .intro-h2 { font-size: 1.625rem; margin-bottom: 6px; }
+  .intro-end .offer-pill { margin: 10px 0; }
 }
 
 /* reduced motion: discrete crossfades between still frames, no scrub, no ambience */

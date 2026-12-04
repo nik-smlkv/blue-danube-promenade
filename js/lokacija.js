@@ -143,7 +143,7 @@ async function boot(root, mapEl) {
     [ml, style, D] = await Promise.all([
       loadLib(),
       loadMapJSON(STYLE),
-      loadMapJSON(new URL('../data/lokacija.json?v=6', import.meta.url)),
+      loadMapJSON(new URL('../data/lokacija.json?v=7', import.meta.url)),
     ]);
     const touch = matchMedia('(pointer: coarse)').matches;
     map = new ml.Map({

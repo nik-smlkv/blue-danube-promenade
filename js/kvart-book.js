@@ -3,7 +3,7 @@
    Loaded on demand from kvart.js; works on the live 3D scene (free view). Data: data/l5-floor5.json. */
 
 // lamella 5 frame (same as the project model): V out of the south-east facade, U along the lamella (towards L6)
-import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c4';
+import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c6';
 import { floorSvg, unitPath, planTurn, rotQ, NORTH, SIDES, compassSVG } from './floor-svg.js?v=s1';
 
 const VX = 0.86948219, VZ = 0.49396429;
@@ -13,7 +13,7 @@ const BOX = { 5: { v0: 82.0, v1: 104.2, u0: 2.0, u1: 45.4 }, 6: { v0: 19.4, v1: 
 const LEVEL = (f) => 0.35 + (f === 0 ? 0 : f === 1 ? 3.4 : 6.4 + (f - 2) * 2.9);
 const COUNTS = { 5: { 1: 13, 2: 13, 3: 13, 4: 13, 5: 13, 6: 13, 7: 11, 8: 11, 9: 11, 10: 9 }, 6: { 1: 19, 2: 19, 3: 19, 4: 19, 5: 19, 6: 19, 7: 18, 8: 18, 9: 18, 10: 15 } };
 const FLOOR_IDS = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
-const LIVE = Object.fromEntries([5, 6].map((l) => [l, Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((f) => [f, `data/l${l}-floor${f}.json?v=d3`]))])); // lamella → floor → data
+const LIVE = Object.fromEntries([5, 6].map((l) => [l, Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((f) => [f, `data/l${l}-floor${f}.json?v=d5`]))])); // lamella → floor → data
 
 export function createBooking(ctx) {
   const { THREE, scene, camera, controls, canvas, stage, root, SR } = ctx;
