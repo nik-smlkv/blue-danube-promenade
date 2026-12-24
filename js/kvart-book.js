@@ -3,7 +3,7 @@
    Loaded on demand from kvart.js; works on the live 3D scene (free view). Data: data/l5-floor5.json. */
 
 // lamella 5 frame (same as the project model): V out of the south-east facade, U along the lamella (towards L6)
-import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c6';
+import { cardHTML, bindCard, requestApt } from './apt-card.js?v=c7';
 import { floorSvg, unitPath, planTurn, rotQ, NORTH, SIDES, compassSVG } from './floor-svg.js?v=s1';
 
 const VX = 0.86948219, VZ = 0.49396429;

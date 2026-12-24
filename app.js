@@ -186,7 +186,7 @@
         setTimeout(() => goTo($('#stanovi')), 80); return;
       }
       // visual: full-screen photo picker (quarter → lamella facade → floor cut-away → plan → apartment)
-      import('./js/vybor.js?v=13').then((m) => m.open()).catch(() => goTo($('#stanovi')));
+      import('./js/vybor.js?v=14').then((m) => m.open()).catch(() => goTo($('#stanovi')));
     }));
   }
 

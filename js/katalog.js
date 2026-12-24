@@ -1,6 +1,6 @@
 /* Blue Danube Promenade — 06 · Izbor stanova (catalogue)
    Same data and card as the 3D booking. Two views: list (cards) and «šahovnica» (floor × apartment grid per lamella). */
-import { cardHTML, bindCard, requestApt, loadAll, texts, area, floorShort } from './apt-card.js?v=c6';
+import { cardHTML, bindCard, requestApt, loadAll, texts, area, floorShort } from './apt-card.js?v=c7';
 
 const SR = !document.documentElement.lang.startsWith('ru');
 const T = SR ? {

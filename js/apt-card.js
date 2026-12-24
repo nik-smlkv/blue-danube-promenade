@@ -13,14 +13,14 @@ export function texts(SR) {
     kind: (r) => (r === 1 ? 'Garsonjera' : r === 2 ? 'Dvosoban' : r === 3 ? 'Trosoban' : 'Četvorosoban'),
     ori: 'Orijentacija', area: 'Ukupna površina', spec: 'Specifikacija prostorija', total: 'Ukupno', terrace: 'Terasa',
     sprat: 'Sprat', sobe: 'Sobe', req: 'Zatražite cenu i ponudu', dl: 'Preuzmite osnovu', close: 'Zatvori',
-    facade: 'Pogledajte na fasadi u 3D', similar: 'Slični stanovi u katalogu', price: 'Cena na upit',
+    tour: '3D šetnja kroz stan', facade: 'Pogledajte na fasadi u 3D', similar: 'Slični stanovi u katalogu', price: 'Cena na upit',
   } : {
     lam: 'Ламелла', floor: (f) => (f === 0 ? 'Приземный этаж (P)' : f === 10 ? 'Отступающий этаж' : `${f}-й этаж`),
     status: { free: 'Свободна', res: 'Забронирована', sold: 'Продана' },
     kind: (r) => (r === 1 ? 'Студия' : r === 2 ? 'Двухкомнатная' : r === 3 ? 'Трёхкомнатная' : 'Четырёхкомнатная'),
     ori: 'Ориентация', area: 'Общая площадь', spec: 'Экспликация помещений', total: 'Итого', terrace: 'Терраса',
     sprat: 'Этаж', sobe: 'Комнаты', req: 'Запросить цену и предложение', dl: 'Скачать планировку', close: 'Закрыть',
-    facade: 'Показать на фасаде в 3D', similar: 'Похожие квартиры в каталоге', price: 'Цена по запросу',
+    tour: '3D-тур по квартире', facade: 'Показать на фасаде в 3D', similar: 'Похожие квартиры в каталоге', price: 'Цена по запросу',
   };
 }
 
@@ -32,6 +32,14 @@ export function cardHTML(a, o) {
   const ori = a.ori.map((x) => (o.SR ? x[0] : x[1])).join(' · ');
   const ter = terraceOf(a);
   const nav = o.total > 1;
+  let tourLink = '';
+  if (a.id === 'L5-115') {
+    const tour = new URL('../3d/l5-115/', import.meta.url);
+    const back = new URL('#stanovi', window.location.href);
+    tour.searchParams.set('lang', o.SR ? 'sr' : 'ru');
+    tour.searchParams.set('back', back.pathname + back.search + back.hash);
+    tourLink = `<a class="kvb-dl" href="${tour.href.replaceAll('&', '&amp;')}">${T.tour}</a>`;
+  }
   return `
     <div class="kvb-apt-top">${nav ? '<button type="button" class="kvb-nav" data-d="-1" aria-label="←">‹</button>' : ''}
       <p><span class="kvb-pill is-${a.status}">${T.status[a.status]}</span> <span class="kvb-price">${T.price}</span></p>
@@ -43,7 +51,7 @@ export function cardHTML(a, o) {
     <p class="kvb-sub">${T.spec}</p>
     <ol class="kvb-spec">${a.spec.map((r, k) => `<li><i>${k + 1}</i><span>${o.SR ? r.sr : r.ru}</span><em>≈ ${r.dim} m</em><b>${r.a}</b></li>`).join('')}
       <li class="tot"><span>${T.total}</span><b>${a.area} m²</b></li></ol>
-    <div class="kvb-cta"><button type="button" class="kvb-req">${T.req}</button><a class="kvb-dl" href="${a.card || `plans/cards/${a.id}.webp?v=r5`}" download="${a.id}.webp">${T.dl}</a></div>
+    <div class="kvb-cta"><button type="button" class="kvb-req">${T.req}</button>${tourLink}<a class="kvb-dl" href="${a.card || `plans/cards/${a.id}.webp?v=r5`}" download="${a.id}.webp">${T.dl}</a></div>
     ${o.facade ? `<button type="button" class="kvb-alt" data-act="facade">${T.facade} →</button>` : ''}
     ${o.similar ? `<button type="button" class="kvb-alt" data-act="similar">${T.similar} →</button>` : ''}
     ${nav ? `<p class="kvb-count">${o.idx + 1} / ${o.total}</p>` : ''}`;
